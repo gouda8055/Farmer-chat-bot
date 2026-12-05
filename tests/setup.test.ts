@@ -27,3 +27,31 @@ describe("project setup", () => {
     expect(Language.safeParse("xx").success).toBe(false);
   });
 });
+
+describe("secrets safety", () => {
+  it("keeps .env.local out of git", async () => {
+    const { execFileSync } = await import("node:child_process");
+    const out = execFileSync("git", ["check-ignore", ".env.local"], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    expect(out.trim()).toBe(".env.local");
+  });
+
+  it("lists every required key in .env.example", async () => {
+    const { readFileSync } = await import("node:fs");
+    const text = readFileSync(path.join(root, ".env.example"), "utf8");
+    for (const key of [
+      "NEXT_PUBLIC_SUPABASE_URL",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "SESSION_HASH_SALT",
+      "SARVAM_API_KEY",
+      "GEMINI_API_KEY",
+      "DATA_GOV_IN_API_KEY",
+      "CRON_SECRET",
+    ]) {
+      expect(text).toMatch(new RegExp(`^${key}=$`, "m"));
+    }
+  });
+});
