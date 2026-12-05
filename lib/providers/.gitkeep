@@ -1,0 +1,1 @@
+# Adapters for all AI services (speech-to-text, text-to-speech, LLM, embeddings). Sarvam first; switch provider via env variables.
