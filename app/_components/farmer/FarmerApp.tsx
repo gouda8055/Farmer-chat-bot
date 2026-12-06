@@ -5,7 +5,7 @@ import type { AskReply, PublicAnswer } from "@/lib/ladder/api";
 import type { Menu } from "@/lib/ladder/menu";
 import type { Choice, Section } from "@/lib/ladder/types";
 import AudioBar from "./AudioBar";
-import { playSpeech, sessionId, stopSpeech } from "./speech";
+import { playSpeech, sessionId, stopSpeech, unlockAudio } from "./speech";
 import { Bi, Icon, Logo, t, telHref, TEXT, type Lang, type TextKey } from "./ui";
 import VoiceAsk from "./VoiceAsk";
 
@@ -98,6 +98,8 @@ export default function FarmerApp() {
 
   async function ask(body: { text?: string; choice?: Choice; label?: string; voice?: boolean }, opts: { step?: number; replace?: boolean } = {}) {
     if (busy) return;
+    // Runs inside the farmer's tap: lets the phone play the answer aloud later.
+    unlockAudio();
     setBusy(true);
     setFailed(false);
     try {
@@ -284,7 +286,10 @@ function Welcome(props: { lang: Lang; languages: Lang[]; onLang: (l: Lang) => vo
           <h2 className="text-lg font-bold">{t("consentTitle", lang)}</h2>
           <button
             type="button"
-            onClick={() => void playSpeech({ ui_key: "consent", language: lang }).catch(() => undefined)}
+            onClick={() => {
+              unlockAudio();
+              void playSpeech({ ui_key: "consent", language: lang }).catch(() => undefined);
+            }}
             className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-sm font-semibold"
           >
             <Icon name="speaker" size={18} color="#1B6B3A" /> {t("listen", lang)}
@@ -459,7 +464,10 @@ function Diagnose(props: {
         {reply.answerId && (
           <button
             type="button"
-            onClick={() => void playSpeech({ session_id: sessionId(), answer_id: reply.answerId! }).catch(() => undefined)}
+            onClick={() => {
+              unlockAudio();
+              void playSpeech({ session_id: sessionId(), answer_id: reply.answerId! }).catch(() => undefined);
+            }}
             className="flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-line bg-white px-3 text-sm font-semibold"
           >
             <Icon name="speaker" size={18} color="#1B6B3A" /> {t("hearQuestion", lang)}

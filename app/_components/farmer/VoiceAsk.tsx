@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { startRecording, type Recording } from "@/lib/audio/recorder";
 import { MAX_SECONDS } from "@/lib/audio/wav";
-import { playSpeech } from "./speech";
+import { playSpeech, unlockAudio } from "./speech";
 import { Bi, Icon, t, TEXT, type Lang } from "./ui";
 
 type State =
@@ -57,6 +57,7 @@ export default function VoiceAsk(props: {
   }
 
   async function stop() {
+    unlockAudio();
     const r = rec.current;
     rec.current = null;
     clearTimer();
