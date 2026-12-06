@@ -8,11 +8,13 @@
  *  L3 FAQ match           ready-made reviewed answers
  *  L4 card lookup         scheme / disease card by name, crop and signs
  *  L5 decision tree       ask yes/no questions to narrow a crop problem down
- *  L6 AI routing          Sarvam picks one published card (never writes the answer)
+ *  L6 AI routing          Sarvam picks one published card; if none fits, its short
+ *                         general advice is shown, labelled as unchecked (advice.ts)
  *  L7 validators          final safety checks on whatever was chosen
- *  L8 escalation          "I am not sure" + helpline
+ *  L8 escalation          "I am not sure" + helpline (only if the AI cannot answer safely)
  */
 import type { LlmProvider } from "@/lib/providers/llm";
+import { adviceProblems, renderAdvice } from "./advice";
 import { matchDisease, matchFaq, matchScheme, matchTree, treeForCrop } from "./match";
 import { blocksCrop, sameIngredient } from "./pesticide-check";
 import {
@@ -184,16 +186,43 @@ export async function answerQuestion(kb: Knowledge, q: Question, language: strin
   }
 
   // L6
+  let advice: string | undefined;
   if (deps.llm) {
     try {
-      const routed = await routeWithAi(deps.llm, kb, text, { crops: u.crops });
+      const routed = await routeWithAi(deps.llm, kb, text, { crops: u.crops, language });
       trace.push({ level: "L6", note: `${deps.llm.name}: ${routed.note}` });
       if (routed.item) return finish(kb, render(kb, routed.item, language, "L6"), language, trace, `AI picked ${routed.item.id}`);
+      advice = routed.advice;
     } catch (err) {
       trace.push({ level: "L6", note: `AI unavailable: ${(err as Error).message.slice(0, 160)}` });
     }
   } else {
     trace.push({ level: "L6", note: "no AI model configured" });
+  }
+
+  // A scheme we have no card for: show the scheme list (AI must not guess eligibility or amounts).
+  if (u.intent === "scheme") {
+    const picker = renderSchemePicker(kb, language);
+    if (picker) {
+      picker.trace = [...trace, { level: "L2", note: "scheme not known: showing scheme buttons" }];
+      return picker;
+    }
+  }
+
+  // L6 general advice: no card fits, so Sarvam's short general answer, labelled as unchecked.
+  if (advice) {
+    const problems = adviceProblems(kb, advice);
+    if (problems.length === 0) {
+      const a = renderAdvice(kb, advice, language, "L6");
+      const v = validateAnswer(kb, a);
+      if (v.length === 0) {
+        a.trace = [...trace, { level: "L6", note: "general advice from AI (no card fits)" }, { level: "L7", note: "advice checks passed" }];
+        return a;
+      }
+      trace.push({ level: "L7", note: `advice rejected: ${v.join("; ")}` });
+    } else {
+      trace.push({ level: "L7", note: `advice rejected: ${problems.join("; ")}` });
+    }
   }
 
   // Helpful menus before giving up.
@@ -204,14 +233,6 @@ export async function answerQuestion(kb: Knowledge, q: Question, language: strin
       return picker;
     }
   }
-  if (u.intent === "scheme") {
-    const picker = renderSchemePicker(kb, language);
-    if (picker) {
-      picker.trace = [...trace, { level: "L2", note: "scheme not known: showing scheme buttons" }];
-      return picker;
-    }
-  }
-
   // L8
   return escalate(kb, language, "no published card matches", trace);
 }

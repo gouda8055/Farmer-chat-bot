@@ -13,6 +13,15 @@ const M = {
     en: "Sorry, I did not catch that. Please say or type your question again, or tap a button below.",
     kn: "ಕ್ಷಮಿಸಿ, ನನಗೆ ಅರ್ಥವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಮತ್ತೆ ಹೇಳಿ ಅಥವಾ ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ.",
   },
+  ai_title: { en: "General advice", kn: "ಸಾಮಾನ್ಯ ಸಲಹೆ" },
+  ai_note: {
+    en: "This is general advice from AI, not checked by experts. For your field, confirm with the {kcc_name} on {kcc} (free) or your Raitha Samparka Kendra.",
+    kn: "ಇದು ಎಐ ನೀಡಿದ ಸಾಮಾನ್ಯ ಸಲಹೆ, ತಜ್ಞರು ಪರಿಶೀಲಿಸಿಲ್ಲ. ನಿಮ್ಮ ಹೊಲಕ್ಕಾಗಿ {kcc_name} {kcc} (ಉಚಿತ) ಅಥವಾ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+  },
+  ai_note_spoken: {
+    en: "This is general advice, not checked by experts. Please confirm with the {kcc_name}.",
+    kn: "ಇದು ಸಾಮಾನ್ಯ ಸಲಹೆ, ತಜ್ಞರು ಪರಿಶೀಲಿಸಿಲ್ಲ. ದಯವಿಟ್ಟು {kcc_name} ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+  },
   not_sure_title: { en: "I am not sure about this", kn: "ಇದರ ಬಗ್ಗೆ ನನಗೆ ಖಚಿತವಿಲ್ಲ" },
   not_sure: {
     en: "I do not have checked information to answer this safely. Please call the {kcc_name} on {kcc} (free), or visit your nearest Raitha Samparka Kendra or KVK.",

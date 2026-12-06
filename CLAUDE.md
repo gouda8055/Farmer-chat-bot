@@ -41,6 +41,10 @@ through adapters in lib/providers/ — Sarvam first, others swappable by env var
 L0 normalise → L1 rules → L2 intent+entities → L3 FAQ match → L4 card
 lookup → L5 decision tree → L6 retrieval + constrained LLM → L7 validators
 → L8 escalation. Every answer records its level and a trace.
+When no published card fits, L6 shows Sarvam's short general advice (owner's
+decision, 6 Dec 2026), labelled "not checked by experts" with the helpline.
+It is discarded if it names a chemical, dose, ₹ amount, date, phone number or
+web address; unknown schemes get the scheme list, never AI eligibility.
 
 ## Security & privacy
 Secrets only in .env.local / Vercel env. Never expose service-role keys

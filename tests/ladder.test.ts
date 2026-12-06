@@ -325,3 +325,63 @@ describe("privacy", () => {
     expect(hashSessionId(id, "salt-2")).not.toBe(h);
   });
 });
+
+describe("L6 general advice (no card fits)", () => {
+  const advise = (advice: string) => fakeLlm(JSON.stringify({ id: null, confident: false, advice }));
+  // Like the live site today: question trees are still drafts.
+  const live = knowledgeFromPack(pack, "ka", (id) => !id.startsWith("TREE-"));
+
+  it("answers with Sarvam's general advice instead of 'not sure', labelled as unchecked", async () => {
+    const a = await ask("What is the temperature required to grow paddy?", "en", live, advise("Paddy grows best in warm weather, roughly 20 to 35 degrees. Keep the field wet and avoid cold nights at flowering."));
+    expect(a.escalated).toBe(false);
+    expect(a.rule).toBe("ai_general_advice");
+    expect(a.level).toBe("L6");
+    expect(a.title).toBe("General advice");
+    expect(a.sections.at(-1)?.style).toBe("warning");
+    expect(a.sections.at(-1)?.items[0]).toContain("not checked by experts");
+    expect(a.sources[0].source_name).toContain("Sarvam AI");
+    expect(a.spoken.length).toBeLessThanOrEqual(SPOKEN_LIMIT);
+    expect(a.spoken).toContain("twenty to thirty-five");
+  });
+
+  it("answers in Kannada when asked in Kannada", async () => {
+    const a = await ask("ಭತ್ತ ಬೆಳೆಯಲು ಎಷ್ಟು ಬಿಸಿ ಬೇಕು?", "kn", live, advise("ಭತ್ತಕ್ಕೆ ಬೆಚ್ಚನೆಯ ಹವಾಮಾನ ಒಳ್ಳೆಯದು."));
+    expect(a.title).toBe("ಸಾಮಾನ್ಯ ಸಲಹೆ");
+    expect(a.sections[0].items[0]).toBe("ಭತ್ತಕ್ಕೆ ಬೆಚ್ಚನೆಯ ಹವಾಮಾನ ಒಳ್ಳೆಯದು.");
+  });
+
+  it.each([
+    ["a pesticide name", "Spray mancozeb on the leaves."],
+    ["a dose", "Use 2 ml in one litre of water."],
+    ["a fertiliser amount per acre", "Apply 50 kg per acre."],
+    ["money", "The subsidy is ₹5000."],
+    ["a date", "Apply before 15 June."],
+    ["a phone number", "Call 98450 12345 for help."],
+    ["a web address", "See www.example.com for details."],
+    ["a Kannada dose in Kannada digits", "೨ ಮಿಲಿ ಬಳಸಿ."],
+  ])("throws the advice away if it has %s, and escalates", async (_, advice) => {
+    const a = await ask("What is the temperature required to grow paddy?", "en", live, advise(advice));
+    expect(a.rule).not.toBe("ai_general_advice");
+    expect(a.escalated).toBe(true);
+  });
+
+  it("never lets the AI describe a scheme it has no card for: shows the scheme list", async () => {
+    const a = await ask("tell me about the tractor scheme", "en", live, advise("You can get a tractor at half price."));
+    expect(a.rule).not.toBe("ai_general_advice");
+    expect(a.buttons.length).toBeGreaterThan(0);
+  });
+
+  it("a published card still wins over AI advice", async () => {
+    const a = await ask("something only the AI understands", "en", kb, fakeLlm('{"id": "C-PM-KISAN", "confident": true, "advice": ""}'));
+    expect(a.matched).toBe("card:C-PM-KISAN");
+  });
+
+  it("safety rules still come first (politics is not sent to the AI)", async () => {
+    const a = await ask("which party should I vote for", "en", live, advise("Vote for anyone."));
+    expect(a.rule).toBe("refuse_political");
+  });
+
+  it("reads advice with Kannada text and braces from the JSON reply", () => {
+    expect(parseRoute('{"id": null, "confident": false, "advice": "ಭತ್ತ {ಬೆಳೆ} ಒಳ್ಳೆಯದು"}')).toEqual({ id: null, confident: false, advice: "ಭತ್ತ {ಬೆಳೆ} ಒಳ್ಳೆಯದು" });
+  });
+});
