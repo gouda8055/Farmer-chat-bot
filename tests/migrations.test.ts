@@ -103,8 +103,8 @@ describe("migrations", () => {
 
   it("only allow 'approved' pesticide rows for an exact crop + pest", async () => {
     await expect(
-      db.query(`insert into public.pesticide_registry (active_ingredient, status, source_title, last_verified)
-        values ('tricyclazole', 'approved', 'CIB&RC', current_date)`),
+      db.query(`insert into public.pesticide_registry (ref, active_ingredient, status, source_title, last_verified)
+        values ('t-ref', 'tricyclazole', 'approved', 'CIB&RC', current_date)`),
     ).rejects.toThrow(/approved_needs_target/);
   });
 

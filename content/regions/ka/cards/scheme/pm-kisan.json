@@ -1,0 +1,59 @@
+{
+  "type": "scheme",
+  "slug": "pm-kisan",
+  "region_code": "ka",
+  "status": "draft",
+  "reviewer": null,
+  "last_verified": null,
+  "body": {
+    "notice": "SAMPLE — NOT VERIFIED",
+    "level": "central",
+    "department": {
+      "en": "Ministry of Agriculture and Farmers Welfare, Government of India",
+      "kn": "ಕೃಷಿ ಮತ್ತು ರೈತ ಕಲ್ಯಾಣ ಸಚಿವಾಲಯ, ಭಾರತ ಸರ್ಕಾರ"
+    },
+    "names": { "en": "PM-KISAN", "kn": "ಪಿಎಂ-ಕಿಸಾನ್" },
+    "summary": {
+      "en": "Income support paid directly into the bank accounts of eligible farmer families.",
+      "kn": "ಅರ್ಹ ರೈತ ಕುಟುಂಬಗಳ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ನೇರವಾಗಿ ಆದಾಯ ಬೆಂಬಲ."
+    },
+    "benefits": [
+      {
+        "description": { "en": "Yearly income support (SAMPLE amount — verify)", "kn": "ವಾರ್ಷಿಕ ಆದಾಯ ಬೆಂಬಲ (ಮಾದರಿ ಮೊತ್ತ — ಪರಿಶೀಲಿಸಿ)" },
+        "amount": 6000,
+        "unit": "rupees",
+        "period": "per_year"
+      },
+      {
+        "description": { "en": "Paid in instalments (SAMPLE amount — verify)", "kn": "ಕಂತುಗಳಲ್ಲಿ ಪಾವತಿ (ಮಾದರಿ ಮೊತ್ತ — ಪರಿಶೀಲಿಸಿ)" },
+        "amount": 2000,
+        "unit": "rupees",
+        "period": "per_installment"
+      }
+    ],
+    "eligibility": [
+      {
+        "en": "SAMPLE — copy eligibility rules exactly from the official guidelines.",
+        "kn": "ಮಾದರಿ — ಅಧಿಕೃತ ಮಾರ್ಗಸೂಚಿಯಿಂದ ಅರ್ಹತೆ ನಿಯಮಗಳನ್ನು ನಿಖರವಾಗಿ ನಕಲಿಸಿ."
+      }
+    ],
+    "documents": [
+      { "en": "Aadhaar card", "kn": "ಆಧಾರ್ ಕಾರ್ಡ್" },
+      { "en": "Land records", "kn": "ಜಮೀನಿನ ದಾಖಲೆಗಳು" },
+      { "en": "Bank account details", "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರ" }
+    ],
+    "how_to_apply": [
+      { "en": "Go to the official portal or your nearest Common Service Centre.", "kn": "ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಅಥವಾ ಹತ್ತಿರದ ಸಾಮಾನ್ಯ ಸೇವಾ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ." },
+      { "en": "Register with Aadhaar and land details.", "kn": "ಆಧಾರ್ ಮತ್ತು ಜಮೀನಿನ ವಿವರದೊಂದಿಗೆ ನೋಂದಾಯಿಸಿ." },
+      { "en": "Complete e-KYC.", "kn": "ಇ-ಕೆವೈಸಿ ಪೂರ್ಣಗೊಳಿಸಿ." }
+    ],
+    "portal": { "name": "PM-KISAN portal", "url": "https://pmkisan.gov.in" },
+    "helpline": null,
+    "scheme_status": "active",
+    "conflicts": [],
+    "sources": [
+      { "title": "SAMPLE — replace with PM-KISAN operational guidelines", "url": "https://pmkisan.gov.in", "page": "to be filled" }
+    ],
+    "review_cycle_days": 90
+  }
+}

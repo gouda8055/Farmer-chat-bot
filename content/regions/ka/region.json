@@ -1,0 +1,59 @@
+{
+  "code": "ka",
+  "notice": "SAMPLE — NOT VERIFIED. Check helplines, mandis and voices before going live.",
+  "name": { "en": "Karnataka", "kn": "ಕರ್ನಾಟಕ" },
+  "languages": [
+    { "code": "kn", "name": "ಕನ್ನಡ", "default_voice": "anushka" },
+    { "code": "en", "name": "English", "default_voice": "anushka" }
+  ],
+  "helplines": [
+    {
+      "id": "kisan-call-centre",
+      "name": { "en": "Kisan Call Centre", "kn": "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್" },
+      "number": "1800-180-1551",
+      "hours": "6 AM – 10 PM"
+    }
+  ],
+  "districts": [
+    { "slug": "bagalkote", "names": { "en": "Bagalkote", "kn": "ಬಾಗಲಕೋಟೆ" } },
+    { "slug": "ballari", "names": { "en": "Ballari", "kn": "ಬಳ್ಳಾರಿ" } },
+    { "slug": "belagavi", "names": { "en": "Belagavi", "kn": "ಬೆಳಗಾವಿ" } },
+    { "slug": "bengaluru-rural", "names": { "en": "Bengaluru Rural", "kn": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ" } },
+    { "slug": "bengaluru-urban", "names": { "en": "Bengaluru Urban", "kn": "ಬೆಂಗಳೂರು ನಗರ" } },
+    { "slug": "bengaluru-south", "names": { "en": "Bengaluru South (Ramanagara)", "kn": "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ (ರಾಮನಗರ)" } },
+    { "slug": "bidar", "names": { "en": "Bidar", "kn": "ಬೀದರ್" } },
+    { "slug": "chamarajanagar", "names": { "en": "Chamarajanagar", "kn": "ಚಾಮರಾಜನಗರ" } },
+    { "slug": "chikkaballapura", "names": { "en": "Chikkaballapura", "kn": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ" } },
+    { "slug": "chikkamagaluru", "names": { "en": "Chikkamagaluru", "kn": "ಚಿಕ್ಕಮಗಳೂರು" } },
+    { "slug": "chitradurga", "names": { "en": "Chitradurga", "kn": "ಚಿತ್ರದುರ್ಗ" } },
+    { "slug": "dakshina-kannada", "names": { "en": "Dakshina Kannada", "kn": "ದಕ್ಷಿಣ ಕನ್ನಡ" } },
+    { "slug": "davanagere", "names": { "en": "Davanagere", "kn": "ದಾವಣಗೆರೆ" } },
+    { "slug": "dharwad", "names": { "en": "Dharwad", "kn": "ಧಾರವಾಡ" } },
+    { "slug": "gadag", "names": { "en": "Gadag", "kn": "ಗದಗ" } },
+    { "slug": "hassan", "names": { "en": "Hassan", "kn": "ಹಾಸನ" } },
+    { "slug": "haveri", "names": { "en": "Haveri", "kn": "ಹಾವೇರಿ" } },
+    { "slug": "kalaburagi", "names": { "en": "Kalaburagi", "kn": "ಕಲಬುರಗಿ" } },
+    { "slug": "kodagu", "names": { "en": "Kodagu", "kn": "ಕೊಡಗು" } },
+    { "slug": "kolar", "names": { "en": "Kolar", "kn": "ಕೋಲಾರ" } },
+    { "slug": "koppal", "names": { "en": "Koppal", "kn": "ಕೊಪ್ಪಳ" } },
+    { "slug": "mandya", "names": { "en": "Mandya", "kn": "ಮಂಡ್ಯ" } },
+    { "slug": "mysuru", "names": { "en": "Mysuru", "kn": "ಮೈಸೂರು" } },
+    { "slug": "raichur", "names": { "en": "Raichur", "kn": "ರಾಯಚೂರು" } },
+    { "slug": "shivamogga", "names": { "en": "Shivamogga", "kn": "ಶಿವಮೊಗ್ಗ" } },
+    { "slug": "tumakuru", "names": { "en": "Tumakuru", "kn": "ತುಮಕೂರು" } },
+    { "slug": "udupi", "names": { "en": "Udupi", "kn": "ಉಡುಪಿ" } },
+    { "slug": "uttara-kannada", "names": { "en": "Uttara Kannada", "kn": "ಉತ್ತರ ಕನ್ನಡ" } },
+    { "slug": "vijayapura", "names": { "en": "Vijayapura", "kn": "ವಿಜಯಪುರ" } },
+    { "slug": "vijayanagara", "names": { "en": "Vijayanagara", "kn": "ವಿಜಯನಗರ" } },
+    { "slug": "yadgir", "names": { "en": "Yadgir", "kn": "ಯಾದಗಿರಿ" } }
+  ],
+  "mandis": [
+    { "slug": "mysuru-apmc", "names": { "en": "Mysuru APMC", "kn": "ಮೈಸೂರು ಎಪಿಎಂಸಿ" }, "district_slug": "mysuru", "agmarknet_name": "Mysore (Bandipalya)" },
+    { "slug": "davanagere-apmc", "names": { "en": "Davanagere APMC", "kn": "ದಾವಣಗೆರೆ ಎಪಿಎಂಸಿ" }, "district_slug": "davanagere", "agmarknet_name": "Davangere" },
+    { "slug": "hubballi-apmc", "names": { "en": "Hubballi APMC", "kn": "ಹುಬ್ಬಳ್ಳಿ ಎಪಿಎಂಸಿ" }, "district_slug": "dharwad", "agmarknet_name": "Hubli (Amaragol)" }
+  ],
+  "weather_source": {
+    "provider": "open-meteo",
+    "notes": "Free forecast API, no key needed. IMD district advisories can be added later."
+  }
+}

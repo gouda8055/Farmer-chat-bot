@@ -1,0 +1,70 @@
+{
+  "type": "scheme",
+  "slug": "pmfby",
+  "region_code": "ka",
+  "status": "draft",
+  "reviewer": null,
+  "last_verified": null,
+  "body": {
+    "notice": "SAMPLE — NOT VERIFIED",
+    "level": "central",
+    "department": {
+      "en": "Ministry of Agriculture and Farmers Welfare; run in Karnataka with the state government",
+      "kn": "ಕೃಷಿ ಮತ್ತು ರೈತ ಕಲ್ಯಾಣ ಸಚಿವಾಲಯ; ಕರ್ನಾಟಕದಲ್ಲಿ ರಾಜ್ಯ ಸರ್ಕಾರದೊಂದಿಗೆ ಜಾರಿ"
+    },
+    "names": {
+      "en": "Pradhan Mantri Fasal Bima Yojana (crop insurance)",
+      "kn": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಫಸಲ್ ಬಿಮಾ ಯೋಜನೆ (ಬೆಳೆ ವಿಮೆ)"
+    },
+    "summary": {
+      "en": "Crop insurance against loss from natural calamities, pests and diseases.",
+      "kn": "ನೈಸರ್ಗಿಕ ವಿಕೋಪ, ಕೀಟ ಮತ್ತು ರೋಗಗಳಿಂದಾಗುವ ಬೆಳೆ ನಷ್ಟಕ್ಕೆ ಬೆಳೆ ವಿಮೆ."
+    },
+    "benefits": [
+      {
+        "description": { "en": "Farmer premium share for kharif crops (SAMPLE — verify)", "kn": "ಮುಂಗಾರು ಬೆಳೆಗಳಿಗೆ ರೈತರ ಪ್ರೀಮಿಯಂ ಪಾಲು (ಮಾದರಿ — ಪರಿಶೀಲಿಸಿ)" },
+        "amount": 2,
+        "unit": "percent",
+        "period": "per_season"
+      },
+      {
+        "description": { "en": "Farmer premium share for rabi crops (SAMPLE — verify)", "kn": "ಹಿಂಗಾರು ಬೆಳೆಗಳಿಗೆ ರೈತರ ಪ್ರೀಮಿಯಂ ಪಾಲು (ಮಾದರಿ — ಪರಿಶೀಲಿಸಿ)" },
+        "amount": 1.5,
+        "unit": "percent",
+        "period": "per_season"
+      }
+    ],
+    "eligibility": [
+      {
+        "en": "SAMPLE — copy eligibility rules exactly from the official guidelines and Karnataka notification.",
+        "kn": "ಮಾದರಿ — ಅಧಿಕೃತ ಮಾರ್ಗಸೂಚಿ ಮತ್ತು ಕರ್ನಾಟಕ ಅಧಿಸೂಚನೆಯಿಂದ ಅರ್ಹತೆ ನಿಯಮಗಳನ್ನು ನಿಖರವಾಗಿ ನಕಲಿಸಿ."
+      }
+    ],
+    "documents": [
+      { "en": "Aadhaar card", "kn": "ಆಧಾರ್ ಕಾರ್ಡ್" },
+      { "en": "Land records (RTC / pahani)", "kn": "ಜಮೀನಿನ ದಾಖಲೆ (ಆರ್‌ಟಿಸಿ / ಪಹಣಿ)" },
+      { "en": "Bank passbook", "kn": "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್" },
+      { "en": "Sowing certificate", "kn": "ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ" }
+    ],
+    "how_to_apply": [
+      { "en": "Apply before the last date for your crop season and district.", "kn": "ನಿಮ್ಮ ಬೆಳೆ ಹಂಗಾಮು ಮತ್ತು ಜಿಲ್ಲೆಯ ಕೊನೆಯ ದಿನಾಂಕದ ಮೊದಲು ಅರ್ಜಿ ಸಲ್ಲಿಸಿ." },
+      { "en": "Apply through your bank, a Common Service Centre or the official portal.", "kn": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್, ಸಾಮಾನ್ಯ ಸೇವಾ ಕೇಂದ್ರ ಅಥವಾ ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಮೂಲಕ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ." }
+    ],
+    "portal": { "name": "PMFBY portal", "url": "https://pmfby.gov.in" },
+    "helpline": null,
+    "scheme_status": "active",
+    "conflicts": [
+      {
+        "description": {
+          "en": "SAMPLE — last dates differ by district and season; the state notification decides.",
+          "kn": "ಮಾದರಿ — ಕೊನೆಯ ದಿನಾಂಕಗಳು ಜಿಲ್ಲೆ ಮತ್ತು ಹಂಗಾಮಿನ ಪ್ರಕಾರ ಬದಲಾಗುತ್ತವೆ; ರಾಜ್ಯ ಅಧಿಸೂಚನೆಯೇ ಅಂತಿಮ."
+        },
+        "source_titles": ["PMFBY operational guidelines", "Karnataka season notification"]
+      }
+    ],
+    "sources": [
+      { "title": "SAMPLE — replace with PMFBY operational guidelines", "url": "https://pmfby.gov.in", "page": "to be filled" }
+    ],
+    "review_cycle_days": 60
+  }
+}

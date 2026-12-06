@@ -1,0 +1,26 @@
+[
+  {
+    "ref": "sample-tricyclazole-rice-blast",
+    "active_ingredient": "tricyclazole",
+    "crop_slug": "rice",
+    "pest_slug": "rice-blast",
+    "status": "approved",
+    "formulation": "75 WP",
+    "region_code": null,
+    "source": { "title": "SAMPLE — verify against the CIB&RC major uses list", "page": "to be filled" },
+    "last_verified": "2026-12-06",
+    "notes": "SAMPLE — NOT VERIFIED"
+  },
+  {
+    "ref": "sample-emamectin-benzoate-maize-faw",
+    "active_ingredient": "emamectin benzoate",
+    "crop_slug": "maize",
+    "pest_slug": "fall-armyworm",
+    "status": "approved",
+    "formulation": "5 SG",
+    "region_code": null,
+    "source": { "title": "SAMPLE — verify against the CIB&RC major uses list", "page": "to be filled" },
+    "last_verified": "2026-12-06",
+    "notes": "SAMPLE — NOT VERIFIED"
+  }
+]

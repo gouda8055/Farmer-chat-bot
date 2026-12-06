@@ -1,0 +1,106 @@
+{
+  "type": "disease",
+  "slug": "rice-blast",
+  "region_code": "ka",
+  "status": "draft",
+  "reviewer": null,
+  "last_verified": null,
+  "body": {
+    "notice": "SAMPLE — NOT VERIFIED",
+    "crop": {
+      "slug": "rice",
+      "names": { "en": "Rice (paddy)", "kn": "ಭತ್ತ" },
+      "aliases": { "en": ["paddy"], "kn": ["ಬತ್ತ", "ಅಕ್ಕಿ ಬೆಳೆ"] }
+    },
+    "pest_slug": "rice-blast",
+    "problem_type": "disease",
+    "names": { "en": "Rice blast", "kn": "ಭತ್ತದ ಬೆಂಕಿ ರೋಗ" },
+    "local_names": { "en": ["leaf blast", "neck blast"], "kn": ["ಬೆಂಕಿ ರೋಗ", "ಕುತ್ತಿಗೆ ಬೆಂಕಿ ರೋಗ"] },
+    "cause": {
+      "en": "A fungus (Magnaporthe oryzae). Spreads fast in cool nights, dew and cloudy humid weather.",
+      "kn": "ಒಂದು ಶಿಲೀಂಧ್ರ (ಮ್ಯಾಗ್ನಪೋರ್ಥೆ ಒರೈಜೆ). ತಂಪಾದ ರಾತ್ರಿ, ಇಬ್ಬನಿ ಮತ್ತು ಮೋಡ ಕವಿದ ತೇವಾಂಶದ ವಾತಾವರಣದಲ್ಲಿ ಬೇಗ ಹರಡುತ್ತದೆ."
+    },
+    "symptoms": [
+      {
+        "en": "Spindle or eye shaped spots on leaves with grey centre and brown edge.",
+        "kn": "ಎಲೆಗಳ ಮೇಲೆ ಕಣ್ಣಿನ ಆಕಾರದ ಕಲೆಗಳು; ನಡುವೆ ಬೂದು ಬಣ್ಣ, ಅಂಚಿನಲ್ಲಿ ಕಂದು ಬಣ್ಣ."
+      },
+      {
+        "en": "The neck of the panicle turns black and the panicle breaks or stays empty.",
+        "kn": "ತೆನೆಯ ಕುತ್ತಿಗೆ ಕಪ್ಪಾಗಿ, ತೆನೆ ಮುರಿಯುತ್ತದೆ ಅಥವಾ ಕಾಳು ಕಟ್ಟುವುದಿಲ್ಲ."
+      }
+    ],
+    "lookalikes": [
+      {
+        "name": { "en": "Brown spot", "kn": "ಕಂದು ಚುಕ್ಕೆ ರೋಗ" },
+        "how_to_tell_apart": {
+          "en": "Brown spot makes small round brown spots without a grey centre.",
+          "kn": "ಕಂದು ಚುಕ್ಕೆ ರೋಗದಲ್ಲಿ ಸಣ್ಣ ದುಂಡನೆಯ ಕಂದು ಕಲೆಗಳು ಇರುತ್ತವೆ; ನಡುವೆ ಬೂದು ಬಣ್ಣ ಇರುವುದಿಲ್ಲ."
+        }
+      }
+    ],
+    "decision_questions": [
+      {
+        "id": "eye-shaped-spots",
+        "question": {
+          "en": "Are the spots shaped like an eye, with a grey centre?",
+          "kn": "ಕಲೆಗಳು ಕಣ್ಣಿನ ಆಕಾರದಲ್ಲಿ, ನಡುವೆ ಬೂದು ಬಣ್ಣ ಹೊಂದಿವೆಯೇ?"
+        },
+        "if_yes": { "en": "This looks like blast.", "kn": "ಇದು ಬೆಂಕಿ ರೋಗದಂತೆ ಕಾಣುತ್ತದೆ." },
+        "if_no": { "en": "It may be another leaf spot. Send a photo to an expert.", "kn": "ಇದು ಬೇರೆ ಎಲೆ ಚುಕ್ಕೆ ರೋಗ ಇರಬಹುದು. ತಜ್ಞರಿಗೆ ಫೋಟೋ ಕಳುಹಿಸಿ." }
+      }
+    ],
+    "etl": null,
+    "ipm": {
+      "cultural": [
+        {
+          "en": "Use a resistant variety recommended for your area.",
+          "kn": "ನಿಮ್ಮ ಪ್ರದೇಶಕ್ಕೆ ಶಿಫಾರಸು ಮಾಡಿದ ರೋಗ ನಿರೋಧಕ ತಳಿ ಬಳಸಿ."
+        },
+        {
+          "en": "Do not give too much nitrogen fertiliser; split it into parts.",
+          "kn": "ಹೆಚ್ಚು ಸಾರಜನಕ ಗೊಬ್ಬರ ಕೊಡಬೇಡಿ; ಹಂತ ಹಂತವಾಗಿ ಕೊಡಿ."
+        }
+      ],
+      "mechanical": [
+        {
+          "en": "Remove and destroy infected stubble and weeds around the field.",
+          "kn": "ರೋಗ ತಗುಲಿದ ಕೂಳೆ ಮತ್ತು ಹೊಲದ ಸುತ್ತಲಿನ ಕಳೆಗಳನ್ನು ತೆಗೆದು ನಾಶಮಾಡಿ."
+        }
+      ],
+      "biological": [
+        {
+          "en": "Ask your KVK about Pseudomonas fluorescens seed treatment.",
+          "kn": "ಸ್ಯೂಡೋಮೋನಾಸ್ ಫ್ಲೋರೆಸೆನ್ಸ್ ಬೀಜೋಪಚಾರದ ಬಗ್ಗೆ ನಿಮ್ಮ ಕೆವಿಕೆಯನ್ನು ಕೇಳಿ."
+        }
+      ],
+      "chemical": [
+        {
+          "active_ingredient": "tricyclazole",
+          "formulation": "75 WP",
+          "dose_text": "SAMPLE — copy the dose word-for-word from the approved label / CIB&RC source before review.",
+          "registry_ref": "sample-tricyclazole-rice-blast"
+        }
+      ]
+    },
+    "do_not": [
+      {
+        "en": "Do not mix several fungicides together on your own.",
+        "kn": "ನೀವೇ ಹಲವು ಶಿಲೀಂಧ್ರನಾಶಕಗಳನ್ನು ಒಟ್ಟಿಗೆ ಬೆರೆಸಬೇಡಿ."
+      }
+    ],
+    "escalate_if": [
+      {
+        "en": "The neck of the panicles is turning black in many places.",
+        "kn": "ಹಲವು ಕಡೆ ತೆನೆಯ ಕುತ್ತಿಗೆ ಕಪ್ಪಾಗುತ್ತಿದ್ದರೆ."
+      },
+      {
+        "en": "Spots keep spreading after one round of treatment.",
+        "kn": "ಒಂದು ಬಾರಿ ಚಿಕಿತ್ಸೆ ನಂತರವೂ ಕಲೆಗಳು ಹರಡುತ್ತಿದ್ದರೆ."
+      }
+    ],
+    "sources": [
+      { "title": "SAMPLE — replace with UAS / ICAR-NRRI rice blast advisory", "page": "to be filled" }
+    ]
+  }
+}

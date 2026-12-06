@@ -1,1 +1,0 @@
-# Answer ladder L0-L8 (normalise -> rules -> intent -> FAQ -> card -> tree -> retrieval+LLM -> validators -> escalation). One file per level, each with tests.

@@ -1,0 +1,8 @@
+[
+  { "region_code": "ka", "language": "kn", "term": "ಭತ್ತ", "canonical": "rice", "kind": "crop", "notes": "SAMPLE" },
+  { "region_code": "ka", "language": "kn", "term": "ಬತ್ತ", "canonical": "rice", "kind": "crop", "notes": "SAMPLE — common spelling variant" },
+  { "region_code": "ka", "language": "kn", "term": "ಮೆಕ್ಕೆಜೋಳ", "canonical": "maize", "kind": "crop", "notes": "SAMPLE" },
+  { "region_code": "ka", "language": "kn", "term": "ಬೆಂಕಿ ರೋಗ", "canonical": "rice-blast", "kind": "disease", "notes": "SAMPLE" },
+  { "region_code": "ka", "language": "kn", "term": "ಲದ್ದಿ ಹುಳು", "canonical": "fall-armyworm", "kind": "pest", "notes": "SAMPLE" },
+  { "region_code": "ka", "language": "en", "term": "paddy", "canonical": "rice", "kind": "crop", "notes": "SAMPLE" }
+]
