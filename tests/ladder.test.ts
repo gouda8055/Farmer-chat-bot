@@ -128,6 +128,11 @@ describe("L4 card lookup", () => {
     expect(matchDisease(kb, u("ಭತ್ತಕ್ಕೆ ಬೆಂಕಿ ರೋಗ ಬಂದಿದೆ")).match?.item.id).toBe("PADDY-BLAST");
     expect(matchDisease(kb, u("Maize whorl has holes and sawdust")).match?.item.id).toBe("MAIZE-FALL-ARMYWORM");
   });
+  it("finds the right nutrient card even though all are called '... deficiency'", () => {
+    expect(matchDisease(kb, u("zinc deficiency in paddy")).match?.item.id).toBe("DEF-ZINC");
+    expect(matchDisease(kb, u("ಸತು ಕೊರತೆ")).match?.item.id).toBe("DEF-ZINC");
+    expect(matchDisease(kb, u("deficiency")).match).toBeNull();
+  });
   it("never shows a card for a different crop than the one named", () => {
     expect(matchDisease(kb, u("cotton blast")).match).toBeNull();
   });

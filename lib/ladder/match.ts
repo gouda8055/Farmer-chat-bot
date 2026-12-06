@@ -47,18 +47,22 @@ const WEAK = new Set(
     "scheme", "schemes", "yojana", "yojane", "pm", "pradhan", "mantri", "krishi", "kisan", "karnataka", "raitha", "raita",
     "farmer", "farmers", "card", "programme", "program", "mission", "national", "ಯೋಜನೆ", "ಕಿಸಾನ್", "ರೈತ", "ಕೃಷಿ", "ಪಿಎಂ",
     "disease", "pest", "ರೋಗ", "ಹುಳು", "roga", "hula", "hulu",
+    "deficiency", "deficient", "shortage", "ಕೊರತೆ", "korate", "korathe",
   ].map((w) => w.normalize("NFC")),
 );
 
 const strongTokens = (phrase: string) => contentTokens(normalise(phrase)).filter((t) => !WEAK.has(t));
 
-/** Name phrases of a card: "Blast (leaf and neck)" -> ["Blast (leaf and neck)", "Blast", "leaf and neck"]. */
+/**
+ * Name phrases of a card: "Blast (leaf and neck)" -> ["Blast (leaf and neck)", "Blast", "leaf and neck"].
+ * A piece made only of common words ("deficiency" from "Zinc (Zn) deficiency") is not a name on its own.
+ */
 function namePhrases(names: readonly string[]): string[] {
   const out = new Set<string>();
   for (const n of names) {
     if (!n) continue;
     out.add(n);
-    for (const part of n.split(/[()/]/)) if (part.trim()) out.add(part.trim());
+    for (const part of n.split(/[()/]/)) if (part.trim() && strongTokens(part).length > 0) out.add(part.trim());
   }
   return [...out];
 }
