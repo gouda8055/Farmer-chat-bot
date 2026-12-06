@@ -47,11 +47,15 @@ describe("secrets safety", () => {
       "SUPABASE_SERVICE_ROLE_KEY",
       "SESSION_HASH_SALT",
       "SARVAM_API_KEY",
-      "GEMINI_API_KEY",
       "DATA_GOV_IN_API_KEY",
       "CRON_SECRET",
     ]) {
       expect(text).toMatch(new RegExp(`^${key}=$`, "m"));
     }
+  });
+
+  it("does not ask for a Gemini key (all AI goes through Sarvam)", async () => {
+    const { readFileSync } = await import("node:fs");
+    expect(readFileSync(path.join(root, ".env.example"), "utf8")).not.toMatch(/GEMINI/);
   });
 });
