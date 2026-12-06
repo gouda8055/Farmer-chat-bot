@@ -22,7 +22,8 @@
   },
   "cause": {
     "type": "fungus",
-    "en": "Soil fungus; worse under terminal drought."
+    "en": "Soil fungus; worse under terminal drought.",
+    "kn": "ಮಣ್ಣಿನ ಶಿಲೀಂಧ್ರ; ಬೆಳೆಯ ಕೊನೆಯ ಹಂತದಲ್ಲಿ ಬರ ಬಂದರೆ ಹೆಚ್ಚಾಗುತ್ತದೆ."
   },
   "seasons": [
     "rabi"

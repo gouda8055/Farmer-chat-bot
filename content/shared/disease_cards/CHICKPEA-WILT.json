@@ -22,7 +22,8 @@
   },
   "cause": {
     "type": "fungus",
-    "en": "Soil-borne fungus."
+    "en": "Soil-borne fungus.",
+    "kn": "ಮಣ್ಣಿನಿಂದ ಹರಡುವ ಶಿಲೀಂಧ್ರ."
   },
   "seasons": [
     "rabi"
@@ -58,6 +59,7 @@
       },
       {
         "en": "Soil application of T. viride multiplied on FYM",
+        "kn": "ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರದಲ್ಲಿ ವೃದ್ಧಿಸಿದ ಟ್ರೈಕೋಡರ್ಮಾ ವಿರಿಡೆ (T. viride) ಅನ್ನು ಮಣ್ಣಿಗೆ ಹಾಕಿ",
         "source_ref": "niphm_chickpea",
         "dose_text": "5 kg per ha multiplied on 100 kg FYM"
       }

@@ -188,6 +188,7 @@
     "benefits": [
       {
         "en": "Interest 7%; effective 4% with prompt repayment",
+        "kn": "ಬಡ್ಡಿ 7%; ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಮರುಪಾವತಿಸಿದರೆ ನಿಜವಾದ ಬಡ್ಡಿ 4%",
         "amounts": [
           {
             "value": 7,
@@ -201,6 +202,7 @@
       },
       {
         "en": "Subvention limit raised from ₹3 lakh to ₹5 lakh (Budget 2025-26)",
+        "kn": "ಬಡ್ಡಿ ರಿಯಾಯಿತಿ ಮಿತಿ ₹3 ಲಕ್ಷದಿಂದ ₹5 ಲಕ್ಷಕ್ಕೆ ಏರಿಕೆ (ಬಜೆಟ್ 2025-26)",
         "amounts": [
           {
             "value": 300000,
@@ -214,6 +216,7 @@
       },
       {
         "en": "Collateral-free loans up to ₹2 lakh from 1 Jan 2025",
+        "kn": "1 ಜನವರಿ 2025 ರಿಂದ ₹2 ಲಕ್ಷದವರೆಗೆ ಅಡಮಾನವಿಲ್ಲದ ಸಾಲ",
         "amounts": [
           {
             "value": 200000,
@@ -223,19 +226,43 @@
       }
     ],
     "eligibility": [
-      "Farmers (owner and tenant)",
-      "SHGs / JLGs",
-      "Animal husbandry and fisheries farmers"
+      {
+        "en": "Farmers (owner and tenant)",
+        "kn": "ರೈತರು (ಜಮೀನಿನ ಮಾಲೀಕರು ಮತ್ತು ಗೇಣಿದಾರರು)"
+      },
+      {
+        "en": "SHGs / JLGs",
+        "kn": "ಸ್ವಸಹಾಯ ಗುಂಪುಗಳು (SHG) / ಜಂಟಿ ಹೊಣೆಗಾರಿಕೆ ಗುಂಪುಗಳು (JLG)"
+      },
+      {
+        "en": "Animal husbandry and fisheries farmers",
+        "kn": "ಪಶುಸಂಗೋಪನೆ ಮತ್ತು ಮೀನುಗಾರಿಕೆ ರೈತರು"
+      }
     ],
     "documents": [
-      "Aadhaar",
-      "Land records",
-      "Photo"
+      {
+        "en": "Aadhaar",
+        "kn": "ಆಧಾರ್"
+      },
+      {
+        "en": "Land records",
+        "kn": "ಜಮೀನಿನ ದಾಖಲೆಗಳು"
+      },
+      {
+        "en": "Photo",
+        "kn": "ಭಾವಚಿತ್ರ"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Apply at any bank branch or PACS",
-        "Or via JanSamarth portal"
+        {
+          "en": "Apply at any bank branch or PACS",
+          "kn": "ಯಾವುದೇ ಬ್ಯಾಂಕ್ ಶಾಖೆ ಅಥವಾ ಪ್ರಾಥಮಿಕ ಕೃಷಿ ಪತ್ತಿನ ಸಹಕಾರ ಸಂಘದಲ್ಲಿ (PACS) ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"
+        },
+        {
+          "en": "Or via JanSamarth portal",
+          "kn": "ಅಥವಾ ಜನಸಮರ್ಥ್ (JanSamarth) ಪೋರ್ಟಲ್ ಮೂಲಕ"
+        }
       ]
     },
     "portal_url": "https://www.jansamarth.in",
@@ -285,22 +312,44 @@
     "benefits": [
       {
         "en": "Solar pumps and grid-connected solar (components A/B/C) with central + state subsidy",
+        "kn": "ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸಹಾಯಧನದೊಂದಿಗೆ ಸೌರ ಪಂಪ್‌ಗಳು ಮತ್ತು ಗ್ರಿಡ್‌ಗೆ ಜೋಡಿಸಿದ ಸೌರ ವಿದ್ಯುತ್ (ಘಟಕ A/B/C)",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Individual farmers",
-      "FPOs",
-      "Panchayats"
+      {
+        "en": "Individual farmers",
+        "kn": "ವೈಯಕ್ತಿಕ ರೈತರು"
+      },
+      {
+        "en": "FPOs",
+        "kn": "ರೈತ ಉತ್ಪಾದಕ ಸಂಸ್ಥೆಗಳು (FPO)"
+      },
+      {
+        "en": "Panchayats",
+        "kn": "ಪಂಚಾಯಿತಿಗಳು"
+      }
     ],
     "documents": [
-      "Aadhaar",
-      "RTC",
-      "Bank details"
+      {
+        "en": "Aadhaar",
+        "kn": "ಆಧಾರ್"
+      },
+      {
+        "en": "RTC",
+        "kn": "ಪಹಣಿ (RTC)"
+      },
+      {
+        "en": "Bank details",
+        "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Apply via state nodal agency (KREDL in Karnataka) or pmkusum.mnre.gov.in"
+        {
+          "en": "Apply via state nodal agency (KREDL in Karnataka) or pmkusum.mnre.gov.in",
+          "kn": "ರಾಜ್ಯದ ನೋಡಲ್ ಸಂಸ್ಥೆ (ಕರ್ನಾಟಕದಲ್ಲಿ KREDL) ಮೂಲಕ ಅಥವಾ pmkusum.mnre.gov.in ನಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"
+        }
       ]
     },
     "portal_url": "https://pmkusum.mnre.gov.in",
@@ -341,20 +390,36 @@
     "benefits": [
       {
         "en": "Free soil testing with fertiliser recommendations",
+        "kn": "ಗೊಬ್ಬರ ಶಿಫಾರಸಿನೊಂದಿಗೆ ಉಚಿತ ಮಣ್ಣು ಪರೀಕ್ಷೆ",
         "amounts": []
       }
     ],
     "eligibility": [
-      "All farmers"
+      {
+        "en": "All farmers",
+        "kn": "ಎಲ್ಲಾ ರೈತರು"
+      }
     ],
     "documents": [
-      "Aadhaar",
-      "Land survey number"
+      {
+        "en": "Aadhaar",
+        "kn": "ಆಧಾರ್"
+      },
+      {
+        "en": "Land survey number",
+        "kn": "ಜಮೀನಿನ ಸರ್ವೆ ನಂಬರ್"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Contact local agriculture office / soil testing lab",
-        "View card at soilhealth.dac.gov.in"
+        {
+          "en": "Contact local agriculture office / soil testing lab",
+          "kn": "ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿ / ಮಣ್ಣು ಪರೀಕ್ಷಾ ಪ್ರಯೋಗಾಲಯವನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        },
+        {
+          "en": "View card at soilhealth.dac.gov.in",
+          "kn": "soilhealth.dac.gov.in ನಲ್ಲಿ ಕಾರ್ಡ್ ನೋಡಿ"
+        }
       ]
     },
     "portal_url": "https://soilhealth.dac.gov.in",
@@ -456,21 +521,40 @@
     "benefits": [
       {
         "en": "Online trading across APMCs",
+        "kn": "ಎಪಿಎಂಸಿ (APMC) ಮಾರುಕಟ್ಟೆಗಳ ನಡುವೆ ಆನ್‌ಲೈನ್ ವ್ಯಾಪಾರ",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Farmers",
-      "FPOs",
-      "Traders"
+      {
+        "en": "Farmers",
+        "kn": "ರೈತರು"
+      },
+      {
+        "en": "FPOs",
+        "kn": "ರೈತ ಉತ್ಪಾದಕ ಸಂಸ್ಥೆಗಳು (FPO)"
+      },
+      {
+        "en": "Traders",
+        "kn": "ವ್ಯಾಪಾರಿಗಳು"
+      }
     ],
     "documents": [
-      "Aadhaar",
-      "Bank details"
+      {
+        "en": "Aadhaar",
+        "kn": "ಆಧಾರ್"
+      },
+      {
+        "en": "Bank details",
+        "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Register at enam.gov.in or at the APMC"
+        {
+          "en": "Register at enam.gov.in or at the APMC",
+          "kn": "enam.gov.in ನಲ್ಲಿ ಅಥವಾ ಎಪಿಎಂಸಿಯಲ್ಲಿ ನೋಂದಾಯಿಸಿ"
+        }
       ]
     },
     "portal_url": "https://enam.gov.in",
@@ -511,22 +595,44 @@
     "benefits": [
       {
         "en": "3% interest subvention on loans for post-harvest/community farm infrastructure",
+        "kn": "ಕೊಯ್ಲಿನ ನಂತರದ / ಸಮುದಾಯ ಕೃಷಿ ಮೂಲಸೌಕರ್ಯ ಸಾಲಗಳಿಗೆ 3% ಬಡ್ಡಿ ರಿಯಾಯಿತಿ",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Farmers",
-      "FPOs",
-      "PACS",
-      "Agri-entrepreneurs"
+      {
+        "en": "Farmers",
+        "kn": "ರೈತರು"
+      },
+      {
+        "en": "FPOs",
+        "kn": "ರೈತ ಉತ್ಪಾದಕ ಸಂಸ್ಥೆಗಳು (FPO)"
+      },
+      {
+        "en": "PACS",
+        "kn": "ಪ್ರಾಥಮಿಕ ಕೃಷಿ ಪತ್ತಿನ ಸಹಕಾರ ಸಂಘಗಳು (PACS)"
+      },
+      {
+        "en": "Agri-entrepreneurs",
+        "kn": "ಕೃಷಿ ಉದ್ಯಮಿಗಳು"
+      }
     ],
     "documents": [
-      "Project report",
-      "KYC"
+      {
+        "en": "Project report",
+        "kn": "ಯೋಜನಾ ವರದಿ"
+      },
+      {
+        "en": "KYC",
+        "kn": "ಕೆವೈಸಿ (KYC)"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Apply via agriinfra.dac.gov.in and a bank"
+        {
+          "en": "Apply via agriinfra.dac.gov.in and a bank",
+          "kn": "agriinfra.dac.gov.in ಮತ್ತು ಬ್ಯಾಂಕ್ ಮೂಲಕ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"
+        }
       ]
     },
     "portal_url": "https://agriinfra.dac.gov.in",
@@ -567,20 +673,36 @@
     "benefits": [
       {
         "en": "₹3,000/month pension at 60 with matching government contribution",
+        "kn": "60 ವರ್ಷದ ನಂತರ ತಿಂಗಳಿಗೆ ₹3,000 ಪಿಂಚಣಿ; ನಿಮ್ಮ ವಂತಿಗೆಯಷ್ಟೇ ಮೊತ್ತವನ್ನು ಸರ್ಕಾರವೂ ಕಟ್ಟುತ್ತದೆ",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Small and marginal farmers aged 18–40"
+      {
+        "en": "Small and marginal farmers aged 18–40",
+        "kn": "18–40 ವಯಸ್ಸಿನ ಸಣ್ಣ ಮತ್ತು ಅತಿ ಸಣ್ಣ ರೈತರು"
+      }
     ],
     "documents": [
-      "Aadhaar",
-      "Bank details",
-      "Land records"
+      {
+        "en": "Aadhaar",
+        "kn": "ಆಧಾರ್"
+      },
+      {
+        "en": "Bank details",
+        "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು"
+      },
+      {
+        "en": "Land records",
+        "kn": "ಜಮೀನಿನ ದಾಖಲೆಗಳು"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Enrol at a CSC or maandhan.in"
+        {
+          "en": "Enrol at a CSC or maandhan.in",
+          "kn": "ಸಾಮಾನ್ಯ ಸೇವಾ ಕೇಂದ್ರ (CSC) ಅಥವಾ maandhan.in ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ"
+        }
       ]
     },
     "portal_url": "https://maandhan.in",
@@ -622,22 +744,44 @@
     "benefits": [
       {
         "en": "Machinery subsidy; Custom Hiring Centres",
+        "kn": "ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳಿಗೆ ಸಹಾಯಧನ; ಬಾಡಿಗೆ ಯಂತ್ರ ಕೇಂದ್ರಗಳು (Custom Hiring Centres)",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Farmers",
-      "FPOs"
+      {
+        "en": "Farmers",
+        "kn": "ರೈತರು"
+      },
+      {
+        "en": "FPOs",
+        "kn": "ರೈತ ಉತ್ಪಾದಕ ಸಂಸ್ಥೆಗಳು (FPO)"
+      }
     ],
     "documents": [
-      "Aadhaar",
-      "RTC",
-      "Bank details",
-      "Quotation"
+      {
+        "en": "Aadhaar",
+        "kn": "ಆಧಾರ್"
+      },
+      {
+        "en": "RTC",
+        "kn": "ಪಹಣಿ (RTC)"
+      },
+      {
+        "en": "Bank details",
+        "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು"
+      },
+      {
+        "en": "Quotation",
+        "kn": "ದರಪಟ್ಟಿ (ಕೊಟೇಶನ್)"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Apply via state agriculture department (Karnataka: RSK with FRUITS ID)"
+        {
+          "en": "Apply via state agriculture department (Karnataka: RSK with FRUITS ID)",
+          "kn": "ರಾಜ್ಯ ಕೃಷಿ ಇಲಾಖೆ ಮೂಲಕ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ (ಕರ್ನಾಟಕ: FRUITS ID ಯೊಂದಿಗೆ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ)"
+        }
       ]
     },
     "portal_url": "https://agrimachinery.nic.in",
@@ -777,16 +921,23 @@
     "benefits": [
       {
         "en": "State-flexible funding; umbrella for PDMC, SMAM, PKVY, SHC etc.",
+        "kn": "ರಾಜ್ಯಗಳು ತಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಬಳಸಬಹುದಾದ ಅನುದಾನ; PDMC, SMAM, PKVY, SHC ಮುಂತಾದ ಯೋಜನೆಗಳನ್ನು ಒಳಗೊಂಡಿದೆ.",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Via state"
+      {
+        "en": "Via state",
+        "kn": "ರಾಜ್ಯದ ಮೂಲಕ"
+      }
     ],
     "documents": [],
     "how_to_apply": {
       "steps": [
-        "Contact state agriculture department"
+        {
+          "en": "Contact state agriculture department",
+          "kn": "ರಾಜ್ಯ ಕೃಷಿ ಇಲಾಖೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        }
       ]
     },
     "portal_url": null,
@@ -827,16 +978,23 @@
     "benefits": [
       {
         "en": "Area expansion, protected cultivation, post-harvest subsidies",
+        "kn": "ಪ್ರದೇಶ ವಿಸ್ತರಣೆ, ಸಂರಕ್ಷಿತ ಕೃಷಿ ಮತ್ತು ಕೊಯ್ಲಿನ ನಂತರದ ಕೆಲಸಗಳಿಗೆ ಸಹಾಯಧನ",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Horticulture farmers"
+      {
+        "en": "Horticulture farmers",
+        "kn": "ತೋಟಗಾರಿಕೆ ರೈತರು"
+      }
     ],
     "documents": [],
     "how_to_apply": {
       "steps": [
-        "Apply at state horticulture department"
+        {
+          "en": "Apply at state horticulture department",
+          "kn": "ರಾಜ್ಯ ತೋಟಗಾರಿಕೆ ಇಲಾಖೆಯಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"
+        }
       ]
     },
     "portal_url": null,
@@ -878,20 +1036,36 @@
     "benefits": [
       {
         "en": "MSP procurement / price support for pulses and oilseeds",
+        "kn": "ಬೇಳೆಕಾಳು ಮತ್ತು ಎಣ್ಣೆಕಾಳುಗಳಿಗೆ ಕನಿಷ್ಠ ಬೆಂಬಲ ಬೆಲೆ (MSP) ಖರೀದಿ / ಬೆಲೆ ಬೆಂಬಲ",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Registered farmers (Karnataka: FRUITS ID)"
+      {
+        "en": "Registered farmers (Karnataka: FRUITS ID)",
+        "kn": "ನೋಂದಾಯಿತ ರೈತರು (ಕರ್ನಾಟಕ: FRUITS ID)"
+      }
     ],
     "documents": [
-      "FRUITS ID/Aadhaar",
-      "RTC",
-      "Bank details"
+      {
+        "en": "FRUITS ID/Aadhaar",
+        "kn": "FRUITS ID / ಆಧಾರ್"
+      },
+      {
+        "en": "RTC",
+        "kn": "ಪಹಣಿ (RTC)"
+      },
+      {
+        "en": "Bank details",
+        "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Register at the notified procurement centre during the window"
+        {
+          "en": "Register at the notified procurement centre during the window",
+          "kn": "ಖರೀದಿ ಅವಧಿಯಲ್ಲಿ ಅಧಿಸೂಚಿತ ಖರೀದಿ ಕೇಂದ್ರದಲ್ಲಿ ನೋಂದಾಯಿಸಿ"
+        }
       ]
     },
     "portal_url": null,
@@ -931,16 +1105,23 @@
     "benefits": [
       {
         "en": "₹24,000 crore/year; 100 districts; 36 schemes across 11 departments (approved 16 Jul 2025, launched 11 Oct 2025)",
+        "kn": "ವರ್ಷಕ್ಕೆ ₹24,000 ಕೋಟಿ; 100 ಜಿಲ್ಲೆಗಳು; 11 ಇಲಾಖೆಗಳ 36 ಯೋಜನೆಗಳು (16 ಜುಲೈ 2025 ರಂದು ಅನುಮೋದನೆ, 11 ಅಕ್ಟೋಬರ್ 2025 ರಂದು ಆರಂಭ)",
         "amounts": []
       }
     ],
     "eligibility": [
-      "Farmers in the 100 selected districts"
+      {
+        "en": "Farmers in the 100 selected districts",
+        "kn": "ಆಯ್ಕೆಯಾದ 100 ಜಿಲ್ಲೆಗಳ ರೈತರು"
+      }
     ],
     "documents": [],
     "how_to_apply": {
       "steps": [
-        "Contact district agriculture office"
+        {
+          "en": "Contact district agriculture office",
+          "kn": "ಜಿಲ್ಲಾ ಕೃಷಿ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+        }
       ]
     },
     "portal_url": null,
@@ -1028,19 +1209,32 @@
     "benefits": [
       {
         "en": "National farmer registry ID",
+        "kn": "ರಾಷ್ಟ್ರೀಯ ರೈತ ನೋಂದಣಿ ಸಂಖ್ಯೆ (ID)",
         "amounts": []
       }
     ],
     "eligibility": [
-      "All farmers"
+      {
+        "en": "All farmers",
+        "kn": "ಎಲ್ಲಾ ರೈತರು"
+      }
     ],
     "documents": [
-      "Aadhaar",
-      "Land records"
+      {
+        "en": "Aadhaar",
+        "kn": "ಆಧಾರ್"
+      },
+      {
+        "en": "Land records",
+        "kn": "ಜಮೀನಿನ ದಾಖಲೆಗಳು"
+      }
     ],
     "how_to_apply": {
       "steps": [
-        "Register at state camps / local agriculture office"
+        {
+          "en": "Register at state camps / local agriculture office",
+          "kn": "ರಾಜ್ಯದ ನೋಂದಣಿ ಶಿಬಿರಗಳಲ್ಲಿ / ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿಯಲ್ಲಿ ನೋಂದಾಯಿಸಿ"
+        }
       ]
     },
     "portal_url": null,
@@ -1132,16 +1326,23 @@
     "benefits": [
       {
         "en": "Free AI advisory on schemes, weather, prices, pests",
+        "kn": "ಯೋಜನೆಗಳು, ಹವಾಮಾನ, ಬೆಲೆಗಳು ಮತ್ತು ಕೀಟಗಳ ಬಗ್ಗೆ ಉಚಿತ ಎಐ (AI) ಸಲಹೆ",
         "amounts": []
       }
     ],
     "eligibility": [
-      "All"
+      {
+        "en": "All",
+        "kn": "ಎಲ್ಲರೂ"
+      }
     ],
     "documents": [],
     "how_to_apply": {
       "steps": [
-        "Call 155261"
+        {
+          "en": "Call 155261",
+          "kn": "155261 ಗೆ ಕರೆ ಮಾಡಿ"
+        }
       ]
     },
     "portal_url": null,

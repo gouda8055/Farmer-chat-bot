@@ -18,7 +18,8 @@
   },
   "cause": {
     "type": "nutrient",
-    "en": "Nutrient shortage in soil or poor uptake."
+    "en": "Nutrient shortage in soil or poor uptake.",
+    "kn": "ಮಣ್ಣಿನಲ್ಲಿ ಪೋಷಕಾಂಶದ ಕೊರತೆ ಅಥವಾ ಬೆಳೆ ಸರಿಯಾಗಿ ಹೀರಿಕೊಳ್ಳದಿರುವುದು."
   },
   "seasons": [],
   "symptoms": [
