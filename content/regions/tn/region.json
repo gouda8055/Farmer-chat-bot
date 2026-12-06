@@ -1,0 +1,75 @@
+{
+  "code": "tn",
+  "name": {
+    "en": "Tamil Nadu"
+  },
+  "status": "stub",
+  "languages": [
+    {
+      "code": "ta",
+      "default": true
+    },
+    {
+      "code": "en"
+    }
+  ],
+  "helplines": [
+    {
+      "name_en": "Kisan Call Centre",
+      "name_kn": "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್",
+      "number": "1800-180-1551",
+      "type": "agri_advice",
+      "toll_free": true
+    },
+    {
+      "name_en": "Bharat-VISTAAR AI advisory",
+      "name_kn": "ಭಾರತ್-ವಿಸ್ತಾರ್",
+      "number": "155261",
+      "type": "agri_advice"
+    },
+    {
+      "name_en": "PMFBY crop insurance helpline",
+      "name_kn": "ಬೆಳೆ ವಿಮೆ ಸಹಾಯವಾಣಿ",
+      "number": "14447",
+      "type": "insurance"
+    },
+    {
+      "name_en": "Emergency / poisoning",
+      "name_kn": "ತುರ್ತು ಸೇವೆ",
+      "number": "108",
+      "type": "emergency"
+    },
+    {
+      "name_en": "Tele-MANAS mental health",
+      "name_kn": "ಟೆಲಿ-ಮಾನಸ್",
+      "number": "14416",
+      "type": "distress"
+    }
+  ],
+  "districts": [],
+  "mandis": {
+    "list": []
+  },
+  "price_source": {
+    "source_ref": "agmarknet_api",
+    "resource_id": "9ef84268-d588-465a-a308-a864a43d0070",
+    "state_filter": "Tamil Nadu"
+  },
+  "weather_source": {
+    "primary": "TODO",
+    "fallback": "Open-Meteo lat/long model forecast"
+  },
+  "crops_priority": [],
+  "todo": [
+    "Add state agriculture helpline(s) from official state portal",
+    "List districts",
+    "List APMC markets (Agmarknet spelling)",
+    "Weather source for the state",
+    "Priority crops + crop calendar",
+    "State scheme cards (from official portals, with last_verified)",
+    "Lexicon: local crop/pest/disease names and dialect terms",
+    "Translate shared disease card summaries into the state language (native reviewer)",
+    "Choose TTS voice; record 100+ local voice clips for ASR testing",
+    "Gold test questions (50+)"
+  ]
+}

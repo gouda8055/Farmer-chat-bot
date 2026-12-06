@@ -27,7 +27,7 @@ describe("generated form", () => {
 
   it("starts a new disease card with empty lists and texts, ready to fill", () => {
     const body = defaultFor(diseaseSchema) as Record<string, unknown>;
-    expect(body.names).toEqual({});
+    expect(body.name).toEqual({});
     expect(body.symptoms).toEqual([]);
     expect(body.etl).toBeNull();
     expect(body.ipm).toEqual({ cultural: [], mechanical: [], biological: [], chemical: [] });
@@ -41,18 +41,18 @@ describe("generated form", () => {
   });
 
   it("labels error paths with the field titles people see", () => {
-    expect(labelForPath(diseaseSchema, "crop.slug")).toBe("Crop › ID (slug)");
+    expect(labelForPath(diseaseSchema, "crop.id")).toBe("Crop › Crop ID");
     expect(labelForPath(diseaseSchema, "ipm.chemical.0.dose_text")).toBe(
-      "Integrated pest management (IPM) › Chemical options (only if registry allows) › #1 › Dose (copied word-for-word from the source)",
+      "Integrated pest management (IPM) › Chemical options (only if the registry allows) › #1 › Dose (copied word-for-word from the source)",
     );
-    expect(labelForPath(diseaseSchema, "names.kn")).toBe("Problem name › kn");
+    expect(labelForPath(diseaseSchema, "name.kn")).toBe("Problem name › kn");
   });
 
   it("finds the real schema inside 'X or empty' fields", () => {
     const etl = unwrapNullable(diseaseSchema.properties!.etl);
     expect(etl.nullable).toBe(true);
-    expect(etl.schema.widget).toBe("localized");
     expect(etl.schema.title).toBe("Economic threshold level (ETL)");
+    expect(etl.schema.properties!.text.widget).toBe("localized");
   });
 
   it("updates nested values without changing the original", () => {
@@ -69,17 +69,19 @@ describe("generated form", () => {
 
   it("marks scheme benefit amounts as numbers", () => {
     const s = z.toJSONSchema(SchemeCardBody, { unrepresentable: "any" }) as JsonSchema;
-    const amount = unwrapNullable(s.properties!.benefits.items!.properties!.amount);
+    const amount = unwrapNullable(s.properties!.benefits.items!.properties!.amounts.items!.properties!.value);
     expect(amount.schema.type).toBe("number");
   });
 });
 
 describe("card helpers", () => {
   it("builds titles in each language", () => {
-    const body = { names: { en: "Rice blast", kn: "ಬೆಂಕಿ ರೋಗ" }, crop: { names: { en: "Rice", kn: "ಭತ್ತ" } } };
+    const body = { name: { en: "Rice blast", kn: "ಬೆಂಕಿ ರೋಗ" }, crop: { id: "paddy", name: { en: "Rice", kn: "ಭತ್ತ" } } };
     expect(cardTitle("disease", body)).toBe("Rice blast (Rice)");
     expect(cardTitle("disease", body, "kn")).toBe("ಬೆಂಕಿ ರೋಗ (ಭತ್ತ)");
-    expect(cardTitle("faq", { questions: { en: ["What is blast?"] } })).toBe("What is blast?");
+    expect(cardTitle("faq", { question: { en: "What is blast?" } })).toBe("What is blast?");
+    expect(cardTitle("scheme", { name: { en: "PM-KISAN" } })).toBe("PM-KISAN");
+    expect(cardTitle("decision_tree", { crop: "tur", nodes: [{ question: { en: "Wilting?" } }] })).toBe("tur: Wilting?");
     expect(cardTitle("scheme", {})).toBe("Untitled");
   });
 

@@ -1,0 +1,84 @@
+{
+  "card_id": "GROUNDNUT-RUST",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "groundnut",
+    "en": "Groundnut",
+    "kn": "ಶೇಂಗಾ",
+    "aliases": [
+      "shenga",
+      "kadalekayi",
+      "peanut"
+    ]
+  },
+  "name": {
+    "en": "Rust",
+    "kn": "ತುಕ್ಕು ರೋಗ",
+    "scientific": "Puccinia arachidis",
+    "local_names": []
+  },
+  "cause": {
+    "type": "fungus",
+    "en": "Fungal rust."
+  },
+  "seasons": [],
+  "symptoms": [
+    {
+      "en": "Orange-brown powdery pustules on the leaf underside.",
+      "kn": "ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿ ಕಿತ್ತಳೆ-ಕಂದು ಪುಡಿಯ ಗುಳ್ಳೆಗಳು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Rotation and intercropping as for leaf spot.",
+        "source_ref": "ncipm_groundnut"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Groundnut rust: orange powdery pustules under leaves. Same field practices as leaf spot; fungicide only as advised locally.",
+    "kn": "ಶೇಂಗಾ ತುಕ್ಕು ರೋಗ: ಎಲೆಯ ಕೆಳಗೆ ಕಿತ್ತಳೆ ಬಣ್ಣದ ಪುಡಿ ಗುಳ್ಳೆ."
+  },
+  "sources": [
+    "ncipm_groundnut",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "partial",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

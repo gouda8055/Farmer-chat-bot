@@ -1,0 +1,91 @@
+{
+  "card_id": "JOWAR-CHARCOAL-ROT",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "jowar",
+    "en": "Sorghum (jowar)",
+    "kn": "ಜೋಳ",
+    "aliases": [
+      "jola",
+      "jowar",
+      "bili jola"
+    ]
+  },
+  "name": {
+    "en": "Charcoal rot",
+    "kn": "ಇದ್ದಿಲು ಕೊಳೆ ರೋಗ",
+    "scientific": "Macrophomina phaseolina",
+    "local_names": []
+  },
+  "cause": {
+    "type": "fungus",
+    "en": "Soil fungus; worse under terminal drought."
+  },
+  "seasons": [
+    "rabi"
+  ],
+  "symptoms": [
+    {
+      "en": "Plants lodge (fall over).",
+      "kn": "ಗಿಡಗಳು ಬಾಗಿ ಬೀಳುತ್ತವೆ."
+    },
+    {
+      "en": "Stalk hollow inside with black specks.",
+      "kn": "ಕಾಂಡದ ಒಳಗೆ ಟೊಳ್ಳು, ಕಪ್ಪು ಚುಕ್ಕೆಗಳು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Moisture conservation.",
+        "kn": "ತೇವಾಂಶ ಸಂರಕ್ಷಣೆ.",
+        "source_ref": "uasr_pop"
+      },
+      {
+        "en": "Tolerant varieties.",
+        "kn": "ಸಹಿಷ್ಣು ತಳಿ.",
+        "source_ref": "uasr_pop"
+      },
+      {
+        "en": "Balanced potassium.",
+        "kn": "ಸಮತೋಲಿತ ಪೊಟ್ಯಾಷ್.",
+        "source_ref": "uasr_pop"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": []
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Charcoal rot: plants fall and the stalk is hollow with black specks inside. Conserve soil moisture, use tolerant varieties and balanced potash.",
+    "kn": "ಇದ್ದಿಲು ಕೊಳೆ: ಗಿಡ ಬೀಳುತ್ತದೆ, ಕಾಂಡದೊಳಗೆ ಟೊಳ್ಳು ಮತ್ತು ಕಪ್ಪು ಚುಕ್ಕೆ. ಮಣ್ಣಿನ ತೇವ ಸಂರಕ್ಷಿಸಿ, ಸಹಿಷ್ಣು ತಳಿ ಬಳಸಿ."
+  },
+  "sources": [
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

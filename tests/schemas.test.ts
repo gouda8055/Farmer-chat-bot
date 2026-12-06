@@ -1,161 +1,176 @@
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { loadContent } from "@/lib/db/content";
 import {
-  CardFile, DecisionTreeBody, DiseaseCardBody, FaqItemBody, LexiconEntry,
-  PesticideRegistryEntry, RegionPack, SchemeCardBody, formatIssues, isSample, reviewCycleDays,
+  CardId,
+  ChemicalOption,
+  DecisionTreeBody,
+  DiseaseCardBody,
+  FaqItemBody,
+  LexiconEntry,
+  PesticideRegistryEntry,
+  RegionPack,
+  SchemeCardBody,
+  formatIssues,
+  isSample,
+  reviewCycleDays,
 } from "@/lib/db/schemas";
 
-const ka = path.resolve(import.meta.dirname, "../content/regions/ka");
-const json = (f: string) => JSON.parse(readFileSync(path.join(ka, f), "utf8"));
+const pack = loadContent(path.resolve(import.meta.dirname, "../content"));
+const bodyOf = (id: string) => structuredClone(pack.cards.find((c) => c.id === id)!.body) as unknown as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const errorsOf = (r: { success: boolean; error?: unknown }) =>
   r.success ? [] : formatIssues(r.error as Parameters<typeof formatIssues>[0]);
+const paths = (r: { success: boolean; error?: unknown }) => errorsOf(r).map((e) => e.path);
+
+describe("card IDs", () => {
+  it("are CAPITALS with dashes", () => {
+    expect(CardId.safeParse("PADDY-BLAST").success).toBe(true);
+    expect(CardId.safeParse("C-PM-KISAN").success).toBe(true);
+    for (const bad of ["paddy-blast", "PADDY BLAST", "-PADDY", "PADDY--BLAST", ""]) expect(CardId.safeParse(bad).success).toBe(false);
+  });
+});
 
 describe("region pack schema", () => {
-  it("accepts the Karnataka pack", () => {
-    expect(errorsOf(RegionPack.safeParse(json("region.json")))).toEqual([]);
+  const ka = () => structuredClone(pack.regions.find((r) => r.code === "ka")!);
+  it("accepts Karnataka", () => {
+    expect(errorsOf(RegionPack.safeParse(ka()))).toEqual([]);
   });
-  it("rejects a mandi in an unknown district", () => {
-    const pack = json("region.json");
-    pack.mandis[0].district_slug = "atlantis";
-    expect(errorsOf(RegionPack.safeParse(pack))).toContainEqual({
-      path: "mandis.0.district_slug",
-      message: expect.stringContaining("atlantis"),
-    });
+  it("rejects an active region with no helplines, and a region with no languages", () => {
+    expect(paths(RegionPack.safeParse({ ...ka(), helplines: [] }))).toContain("helplines");
+    expect(RegionPack.safeParse({ ...ka(), status: "stub", helplines: [] }).success).toBe(true);
+    expect(RegionPack.safeParse({ ...ka(), languages: [] }).success).toBe(false);
   });
-  it("rejects a pack with no helplines", () => {
-    const pack = json("region.json");
-    pack.helplines = [];
-    expect(RegionPack.safeParse(pack).success).toBe(false);
+  it("only allows known region statuses", () => {
+    expect(RegionPack.safeParse({ ...ka(), status: "live" }).success).toBe(false);
   });
 });
 
 describe("disease card schema", () => {
-  const card = () => json("cards/disease/rice-blast.json");
-  it("accepts the sample card", () => {
-    expect(errorsOf(CardFile.safeParse(card()))).toEqual([]);
+  it("accepts a converted card", () => {
+    expect(errorsOf(DiseaseCardBody.safeParse(bodyOf("PADDY-BLAST")))).toEqual([]);
   });
-  it("gives a clear error for a bad slug", () => {
-    const c = card();
-    c.body.crop.slug = "Rice Paddy";
-    expect(errorsOf(DiseaseCardBody.safeParse(c.body))).toContainEqual({
-      path: "crop.slug",
-      message: expect.stringContaining("lowercase"),
-    });
+  it("requires a dose text for every chemical, and a registry link field", () => {
+    const b = bodyOf("PADDY-BLAST");
+    delete b.ipm.chemical[0].registry_ref;
+    b.ipm.chemical[0].dose_text = "  ";
+    expect(paths(DiseaseCardBody.safeParse(b))).toEqual(
+      expect.arrayContaining(["ipm.chemical.0.registry_ref", "ipm.chemical.0.dose_text"]),
+    );
   });
-  it("requires a dose text and registry ref for every chemical", () => {
-    const c = card();
-    delete c.body.ipm.chemical[0].registry_ref;
-    c.body.ipm.chemical[0].dose_text = "  ";
-    const paths = errorsOf(DiseaseCardBody.safeParse(c.body)).map((e) => e.path);
-    expect(paths).toContain("ipm.chemical.0.registry_ref");
-    expect(paths).toContain("ipm.chemical.0.dose_text");
-  });
-  it("requires lowercase active ingredients", () => {
-    const c = card();
-    c.body.ipm.chemical[0].active_ingredient = "Tricyclazole";
-    expect(DiseaseCardBody.safeParse(c.body).success).toBe(false);
-  });
-  it("requires at least one source and one escalation rule", () => {
-    const c = card();
-    c.body.sources = [];
-    c.body.escalate_if = [];
-    const paths = errorsOf(DiseaseCardBody.safeParse(c.body)).map((e) => e.path);
-    expect(paths).toEqual(expect.arrayContaining(["sources", "escalate_if"]));
+  it("requires at least one source, symptom and escalation rule", () => {
+    const b = bodyOf("PADDY-BLAST");
+    b.sources = [];
+    b.symptoms = [];
+    b.escalate_if = [];
+    expect(paths(DiseaseCardBody.safeParse(b))).toEqual(expect.arrayContaining(["sources", "symptoms", "escalate_if"]));
   });
   it("rejects empty translations", () => {
-    const c = card();
-    c.body.names = {};
-    expect(errorsOf(DiseaseCardBody.safeParse(c.body)).map((e) => e.path)).toContain("names");
+    const b = bodyOf("PADDY-BLAST");
+    b.name = {};
+    expect(paths(DiseaseCardBody.safeParse(b))).toContain("name");
+  });
+});
+
+describe("chemical option", () => {
+  const chem = { active: "Tricyclazole 75 WP", ingredient: "tricyclazole", dose_text: "0.6 g per litre", source_ref: "niphm_rice", registry_ref: null, cibrc_label_verified: false, pop_match_verified: false };
+  it("accepts a chemical with no registry link yet", () => {
+    expect(errorsOf(ChemicalOption.safeParse(chem))).toEqual([]);
+  });
+  it("requires the ingredient to be the start of the product name, in lowercase", () => {
+    expect(paths(ChemicalOption.safeParse({ ...chem, ingredient: "carbendazim" }))).toContain("ingredient");
+    expect(ChemicalOption.safeParse({ ...chem, ingredient: "Tricyclazole" }).success).toBe(false);
   });
 });
 
 describe("scheme card schema", () => {
-  it("accepts the sample cards", () => {
-    for (const f of ["pm-kisan", "pmfby"]) {
-      expect(errorsOf(CardFile.safeParse(json(`cards/scheme/${f}.json`)))).toEqual([]);
-    }
+  it("accepts a converted card", () => {
+    expect(errorsOf(SchemeCardBody.safeParse(bodyOf("C-PM-KISAN")))).toEqual([]);
   });
   it("requires benefit amounts to be numbers", () => {
-    const c = json("cards/scheme/pm-kisan.json");
-    c.body.benefits[0].amount = "six thousand";
-    expect(errorsOf(SchemeCardBody.safeParse(c.body)).map((e) => e.path)).toContain("benefits.0.amount");
+    const b = bodyOf("C-PM-KISAN");
+    b.benefits[0].amounts = [{ value: "six thousand", unit: "INR" }];
+    expect(paths(SchemeCardBody.safeParse(b))).toContain("benefits.0.amounts.0.value");
   });
   it("only allows known scheme statuses", () => {
-    const c = json("cards/scheme/pm-kisan.json");
-    c.body.scheme_status = "maybe";
-    expect(SchemeCardBody.safeParse(c.body).success).toBe(false);
+    const b = bodyOf("C-PM-KISAN");
+    b.scheme_status = "maybe";
+    expect(SchemeCardBody.safeParse(b).success).toBe(false);
   });
 });
 
 describe("FAQ item schema", () => {
-  const faq = {
-    questions: { en: ["What is blast?"] },
-    answer_display: { en: "Blast is a fungal disease of rice." },
-    answer_spoken: { en: "Blast is a fungal disease of rice." },
-    card_refs: [{ card_type: "disease", slug: "rice-blast" }],
-    tags: [],
-  };
-  it("accepts a valid item", () => {
-    expect(FaqItemBody.safeParse(faq).success).toBe(true);
+  it("accepts a converted item", () => {
+    expect(errorsOf(FaqItemBody.safeParse(bodyOf("FAQ-PMKISAN-AMOUNT")))).toEqual([]);
   });
   it("rejects spoken answers longer than 400 characters", () => {
-    const r = FaqItemBody.safeParse({ ...faq, answer_spoken: { en: "a".repeat(401) } });
-    expect(errorsOf(r)[0]).toEqual({ path: "answer_spoken.en", message: expect.stringContaining("400") });
-  });
-  it("requires at least one source card", () => {
-    expect(FaqItemBody.safeParse({ ...faq, card_refs: [] }).success).toBe(false);
+    const b = bodyOf("FAQ-PMKISAN-AMOUNT");
+    b.answer_spoken = { en: "a".repeat(401) };
+    expect(errorsOf(FaqItemBody.safeParse(b))[0]).toEqual({ path: "answer_spoken.en", message: expect.stringContaining("400") });
   });
 });
 
 describe("decision tree schema", () => {
   const tree = () => ({
-    title: { en: "Rice leaf spots" },
-    crop_slug: "rice",
-    start_node: "q1",
+    crop: "paddy",
+    trigger: { crop: "paddy" },
     nodes: [
       {
-        id: "q1",
+        id: "n1",
         question: { en: "Eye-shaped spots?" },
         options: [
-          { label: { en: "Yes" }, result: { card_type: "disease", slug: "rice-blast" } },
-          { label: { en: "No" }, escalate: true },
+          { label: { en: "Yes" }, next: "card:PADDY-BLAST" },
+          { label: { en: "No" }, next: "n2" },
+        ],
+      },
+      {
+        id: "n2",
+        question: { en: "Leaves yellow?" },
+        options: [
+          { label: { en: "Yes" }, next: "set_crop:paddy" },
+          { label: { en: "No" }, next: "escalate" },
         ],
       },
     ],
+    native_review: [],
   });
   it("accepts a valid tree", () => {
     expect(errorsOf(DecisionTreeBody.safeParse(tree()))).toEqual([]);
   });
-  it("rejects a missing start question and broken links", () => {
+  it("rejects a link to a question that does not exist, and unknown actions", () => {
     const t = tree();
-    t.start_node = "nope";
-    (t.nodes[0].options[1] as Record<string, unknown>) = { label: { en: "No" }, next: "q9" };
-    const paths = errorsOf(DecisionTreeBody.safeParse(t)).map((e) => e.path);
-    expect(paths).toEqual(expect.arrayContaining(["start_node", "nodes.0.options.1.next"]));
+    t.nodes[0].options[1].next = "n9";
+    t.nodes[1].options[0].next = "card:paddy blast";
+    expect(paths(DecisionTreeBody.safeParse(t))).toEqual(
+      expect.arrayContaining(["nodes.0.options.1.next", "nodes.1.options.0.next"]),
+    );
   });
-  it("rejects an answer that does two things at once", () => {
+  it("rejects a question with only one answer, and duplicate question IDs", () => {
     const t = tree();
-    (t.nodes[0].options[0] as Record<string, unknown>).escalate = true;
-    expect(errorsOf(DecisionTreeBody.safeParse(t)).map((e) => e.path)).toContain("nodes.0.options.0");
+    t.nodes[1].id = "n1";
+    t.nodes[0].options.pop();
+    expect(paths(DecisionTreeBody.safeParse(t))).toEqual(expect.arrayContaining(["nodes", "nodes.0.options"]));
   });
 });
 
-describe("pesticide registry and lexicon schemas", () => {
-  it("accepts the sample registry", () => {
-    for (const e of json("pesticide_registry.json")) expect(PesticideRegistryEntry.safeParse(e).success).toBe(true);
+describe("pesticide registry schema", () => {
+  const ban = () => structuredClone(pack.registry.find((r) => r.status === "banned")!);
+  it("accepts every research entry", () => {
+    for (const e of pack.registry) expect(errorsOf(PesticideRegistryEntry.safeParse(e))).toEqual([]);
   });
-  it("rejects an approved entry without exact crop + pest", () => {
-    const e = { ...json("pesticide_registry.json")[0], pest_slug: null };
-    expect(errorsOf(PesticideRegistryEntry.safeParse(e))[0].message).toMatch(/exact crop and pest/);
+  it("an approved entry needs a person's check, a date and the exact crop + card", () => {
+    const e = { ...ban(), status: "approved", verified: false, cibrc_checked_on: null, approved_uses: [] };
+    expect(paths(PesticideRegistryEntry.safeParse(e))).toEqual(
+      expect.arrayContaining(["verified", "cibrc_checked_on", "approved_uses"]),
+    );
   });
-  it("allows a ban that covers all crops", () => {
-    const e = { ...json("pesticide_registry.json")[0], ref: "x-ban", status: "banned", crop_slug: null, pest_slug: null };
-    expect(PesticideRegistryEntry.safeParse(e).success).toBe(true);
-  });
-  it("accepts the sample lexicon and rejects unknown kinds", () => {
-    for (const e of json("lexicon.json")) expect(LexiconEntry.safeParse(e).success).toBe(true);
-    expect(LexiconEntry.safeParse({ ...json("lexicon.json")[0], kind: "vegetable" }).success).toBe(false);
+});
+
+describe("lexicon schema", () => {
+  it("accepts every research word and rejects unknown kinds or empty meanings", () => {
+    for (const l of pack.lexicon) expect(LexiconEntry.safeParse(l.entry).success).toBe(true);
+    const e = pack.lexicon[0].entry;
+    expect(LexiconEntry.safeParse({ ...e, type: "vegetable" }).success).toBe(false);
+    expect(LexiconEntry.safeParse({ ...e, maps_to: {} }).success).toBe(false);
   });
 });
 

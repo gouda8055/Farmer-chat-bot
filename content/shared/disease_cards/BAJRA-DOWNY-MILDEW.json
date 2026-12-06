@@ -1,0 +1,77 @@
+{
+  "card_id": "BAJRA-DOWNY-MILDEW",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "bajra",
+    "en": "Pearl millet (bajra)",
+    "kn": "ಸಜ್ಜೆ",
+    "aliases": [
+      "sajje",
+      "bajra"
+    ]
+  },
+  "name": {
+    "en": "Downy mildew (green ear)",
+    "kn": "ಕೇದಿಗೆ ರೋಗ",
+    "scientific": "Sclerospora graminicola",
+    "local_names": []
+  },
+  "cause": {
+    "type": "TODO",
+    "en": "TODO"
+  },
+  "seasons": [],
+  "symptoms": [
+    {
+      "en": "Yellow streaks on leaves; ears turn into leafy green structures.",
+      "kn": "ಎಲೆಗಳಲ್ಲಿ ಹಳದಿ ಗೆರೆ; ತೆನೆ ಹಸಿರು ಎಲೆಯಂತಾಗುವುದು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Downy mildew (green ear) in pearl millet (bajra): Yellow streaks on leaves; ears turn into leafy green structures. Management advice will be added after verification; please contact your local agriculture office or KVK.",
+    "kn": "ಸಜ್ಜೆ ಕೇದಿಗೆ ರೋಗ: ಎಲೆಗಳಲ್ಲಿ ಹಳದಿ ಗೆರೆ; ತೆನೆ ಹಸಿರು ಎಲೆಯಂತಾಗುವುದು. ನಿರ್ವಹಣಾ ಮಾಹಿತಿ ಪರಿಶೀಲನೆ ನಂತರ ಸೇರಿಸಲಾಗುವುದು; ನಿಮ್ಮ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಅಥವಾ ಕೆವಿಕೆ ಸಂಪರ್ಕಿಸಿ."
+  },
+  "sources": [
+    "uasr_pop"
+  ],
+  "notes": "STUB: symptom text is general agronomy knowledge, written by the drafting model, not from a cited source. Verify symptoms and add management from POP.",
+  "content_depth": "stub",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

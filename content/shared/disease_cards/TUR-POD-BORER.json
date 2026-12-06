@@ -1,0 +1,115 @@
+{
+  "card_id": "TUR-POD-BORER",
+  "type": "pest",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "tur",
+    "en": "Pigeonpea / Red gram (tur)",
+    "kn": "ತೊಗರಿ",
+    "aliases": [
+      "togari",
+      "tur",
+      "arhar",
+      "redgram"
+    ]
+  },
+  "name": {
+    "en": "Pod borer complex (Helicoverpa, Maruca, pod fly)",
+    "kn": "ಕಾಯಿ ಕೊರಕ",
+    "scientific": "Helicoverpa armigera; Maruca vitrata; Melanagromyza obtusa",
+    "local_names": [
+      "kayi koraka"
+    ]
+  },
+  "cause": {
+    "type": "insect",
+    "en": "Caterpillars and fly maggots feeding on flowers, pods and seeds."
+  },
+  "seasons": [
+    "kharif",
+    "rabi"
+  ],
+  "symptoms": [
+    {
+      "en": "Round holes in pods; caterpillars inside or on pods.",
+      "kn": "ಕಾಯಿಗಳಲ್ಲಿ ದುಂಡನೆ ರಂಧ್ರ; ಒಳಗೆ ಅಥವಾ ಮೇಲೆ ಹುಳು."
+    },
+    {
+      "en": "Flowers and pods webbed together (Maruca).",
+      "kn": "ಹೂವು-ಕಾಯಿಗಳು ಬಲೆಯಿಂದ ಅಂಟಿಕೊಂಡಿರುತ್ತವೆ (ಮರುಕಾ)."
+    },
+    {
+      "en": "Shrivelled seeds with small exit holes (pod fly).",
+      "kn": "ಕಾಳುಗಳು ಸುಕ್ಕು, ಸಣ್ಣ ರಂಧ್ರ (ಕಾಯಿ ನೊಣ)."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": {
+    "text_en": "TODO: ETL from UAS POP",
+    "source_ref": "uasr_pop"
+  },
+  "ipm": {
+    "cultural": [],
+    "mechanical": [
+      {
+        "en": "Pheromone traps",
+        "kn": "ಮೋಹಕ ಬಲೆ",
+        "source_ref": "niphm_redgram",
+        "dose_text": "4–5 per acre"
+      },
+      {
+        "en": "Bird perches in the field",
+        "kn": "ಪಕ್ಷಿ ಕೂರುವ ಕಡ್ಡಿ",
+        "source_ref": "niphm_redgram"
+      }
+    ],
+    "biological": [
+      {
+        "en": "HaNPV 2.0% AS",
+        "kn": "ಎಚ್‌ಎಎನ್‌ಪಿವಿ",
+        "source_ref": "niphm_redgram",
+        "dose_text": "100–200 ml per acre in 200–300 L water"
+      }
+    ],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Pod borer: holes in pods and webbed flowers. Put 4–5 pheromone traps per acre and bird perches, use HaNPV, and spray chemicals only above the threshold as advised locally.",
+    "kn": "ಕಾಯಿ ಕೊರಕ: ಕಾಯಿಗಳಲ್ಲಿ ರಂಧ್ರ, ಹೂವುಗಳಲ್ಲಿ ಬಲೆ. ಎಕರೆಗೆ 4–5 ಮೋಹಕ ಬಲೆ, ಪಕ್ಷಿ ಕೂರುವ ಕಡ್ಡಿ ಹಾಕಿ, ಎಚ್‌ಎಎನ್‌ಪಿವಿ ಬಳಸಿ."
+  },
+  "sources": [
+    "niphm_redgram",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

@@ -1,0 +1,101 @@
+{
+  "card_id": "JOWAR-SHOOT-FLY",
+  "type": "pest",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "jowar",
+    "en": "Sorghum (jowar)",
+    "kn": "ಜೋಳ",
+    "aliases": [
+      "jola",
+      "jowar",
+      "bili jola"
+    ]
+  },
+  "name": {
+    "en": "Shoot fly",
+    "kn": "ಚಿಗುರು ನೊಣ",
+    "scientific": "Atherigona soccata",
+    "local_names": []
+  },
+  "cause": {
+    "type": "insect",
+    "en": "Fly maggot that kills the central shoot of young seedlings."
+  },
+  "seasons": [
+    "rabi",
+    "kharif"
+  ],
+  "symptoms": [
+    {
+      "en": "'Dead heart' — central shoot dries in 1–4 week old seedlings.",
+      "kn": "1–4 ವಾರದ ಸಸಿಗಳಲ್ಲಿ ಮಧ್ಯದ ಸುಳಿ ಒಣಗುವುದು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Timely early sowing.",
+        "kn": "ಸಕಾಲದಲ್ಲಿ ಬೇಗ ಬಿತ್ತನೆ.",
+        "source_ref": "sorghum_ipm_review"
+      }
+    ],
+    "mechanical": [
+      {
+        "en": "Fish-meal traps",
+        "kn": "ಮೀನು ಹಿಟ್ಟಿನ ಬಲೆ",
+        "source_ref": "sorghum_ipm_review",
+        "dose_text": "4 per acre"
+      }
+    ],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "Imidacloprid 70 WS",
+        "dose_text": "10 g per kg seed (seed treatment)",
+        "source_ref": "sorghum_ipm_review",
+        "registry_ref": "reg_imidacloprid",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false,
+        "note": "From a secondary review citing DPPQS; confirm on CIB&RC"
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "mancozeb on jowar (crop use withdrawn 2023)",
+    "carbofuran (only 3% CG retained; check before use)",
+    "malathion on sorghum (withdrawn 2023)",
+    "quinalphos on sorghum (withdrawn 2023)",
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Jowar shoot fly: the central shoot of young seedlings dries ('dead heart'). Sow early and on time and use fish-meal traps; seed treatment as advised locally.",
+    "kn": "ಜೋಳದ ಚಿಗುರು ನೊಣ: ಸಸಿಯ ಮಧ್ಯದ ಸುಳಿ ಒಣಗುತ್ತದೆ. ಸಕಾಲದಲ್ಲಿ ಬೇಗ ಬಿತ್ತಿ, ಮೀನು ಹಿಟ್ಟಿನ ಬಲೆ ಬಳಸಿ."
+  },
+  "sources": [
+    "sorghum_ipm_review",
+    "insecticides_prohibition_2023",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

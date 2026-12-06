@@ -1,0 +1,104 @@
+{
+  "card_id": "CHICKPEA-POD-BORER",
+  "type": "pest",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "chickpea",
+    "en": "Bengal gram / Chickpea",
+    "kn": "ಕಡಲೆ",
+    "aliases": [
+      "kadale",
+      "chana",
+      "gram"
+    ]
+  },
+  "name": {
+    "en": "Gram pod borer",
+    "kn": "ಕಾಯಿ ಕೊರಕ",
+    "scientific": "Helicoverpa armigera",
+    "local_names": []
+  },
+  "cause": {
+    "type": "insect",
+    "en": "Caterpillar feeding on leaves and pods."
+  },
+  "seasons": [
+    "rabi"
+  ],
+  "symptoms": [
+    {
+      "en": "Larvae feeding on leaves and pods; holes in pods.",
+      "kn": "ಎಲೆ, ಕಾಯಿಗಳನ್ನು ತಿನ್ನುವ ಹುಳು; ಕಾಯಿಯಲ್ಲಿ ರಂಧ್ರ."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [],
+    "mechanical": [
+      {
+        "en": "Pheromone traps",
+        "kn": "ಮೋಹಕ ಬಲೆ",
+        "source_ref": "niphm_chickpea"
+      },
+      {
+        "en": "Bird perches",
+        "kn": "ಪಕ್ಷಿ ಕಡ್ಡಿ",
+        "source_ref": "niphm_chickpea",
+        "dose_text": "20 per ha"
+      }
+    ],
+    "biological": [
+      {
+        "en": "Release Campoletis chlorideae",
+        "source_ref": "niphm_chickpea"
+      },
+      {
+        "en": "HaNPV",
+        "kn": "ಎಚ್‌ಎಎನ್‌ಪಿವಿ",
+        "source_ref": "niphm_chickpea",
+        "dose_text": "TODO from POP"
+      }
+    ],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Chickpea pod borer: caterpillars making holes in pods. Use pheromone traps, 20 bird perches per hectare and HaNPV; chemicals only as advised locally.",
+    "kn": "ಕಡಲೆ ಕಾಯಿ ಕೊರಕ: ಕಾಯಿಯಲ್ಲಿ ರಂಧ್ರ ಮಾಡುವ ಹುಳು. ಮೋಹಕ ಬಲೆ, ಹೆಕ್ಟೇರಿಗೆ 20 ಪಕ್ಷಿ ಕಡ್ಡಿ, ಎಚ್‌ಎಎನ್‌ಪಿವಿ ಬಳಸಿ."
+  },
+  "sources": [
+    "niphm_chickpea",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

@@ -1,0 +1,174 @@
+[
+  {
+    "tree_id": "TREE-TUR-WILTING",
+    "crop": "tur",
+    "trigger": {
+      "crop": "tur",
+      "symptoms_any": [
+        "drying",
+        "yellowing",
+        "wilting"
+      ]
+    },
+    "nodes": [
+      {
+        "id": "n1",
+        "q_en": "Did the plants dry soon after heavy rain, with rot at the stem base?",
+        "q_kn": "ಜೋರು ಮಳೆಯ ನಂತರ ಕಾಂಡದ ಬುಡ ಕೊಳೆತು ಗಿಡ ಒಣಗಿತೇ?",
+        "options": [
+          {
+            "label_en": "Yes",
+            "label_kn": "ಹೌದು",
+            "next": "card:TUR-PHYTOPHTHORA-BLIGHT"
+          },
+          {
+            "label_en": "No",
+            "label_kn": "ಇಲ್ಲ",
+            "next": "n2"
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "q_en": "Are the plants bushy with small mottled leaves and no pods?",
+        "q_kn": "ಗಿಡ ಪೊದೆಯಂತೆ, ಸಣ್ಣ ಮಚ್ಚೆ ಎಲೆ, ಕಾಯಿ ಇಲ್ಲವೇ?",
+        "options": [
+          {
+            "label_en": "Yes",
+            "label_kn": "ಹೌದು",
+            "next": "card:TUR-STERILITY-MOSAIC"
+          },
+          {
+            "label_en": "No",
+            "label_kn": "ಇಲ್ಲ",
+            "next": "n3"
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "q_en": "When you split the stem, is it brown or black inside?",
+        "q_kn": "ಕಾಂಡ ಸೀಳಿದಾಗ ಒಳಗೆ ಕಂದು/ಕಪ್ಪು ಇದೆಯೇ?",
+        "options": [
+          {
+            "label_en": "Yes",
+            "label_kn": "ಹೌದು",
+            "next": "card:TUR-FUSARIUM-WILT"
+          },
+          {
+            "label_en": "Not sure",
+            "label_kn": "ಗೊತ್ತಿಲ್ಲ",
+            "next": "escalate"
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "tree_id": "TREE-COTTON-PROBLEM",
+    "crop": "cotton",
+    "trigger": {
+      "crop": "cotton"
+    },
+    "nodes": [
+      {
+        "id": "n1",
+        "q_en": "Where is the problem?",
+        "q_kn": "ಸಮಸ್ಯೆ ಎಲ್ಲಿದೆ?",
+        "options": [
+          {
+            "label_en": "Flowers / bolls",
+            "label_kn": "ಹೂವು / ಕಾಯಿ",
+            "next": "card:COTTON-PINK-BOLLWORM"
+          },
+          {
+            "label_en": "Leaves curling / red edges",
+            "label_kn": "ಎಲೆ ಮುದುರು / ಕೆಂಪು ಅಂಚು",
+            "next": "card:COTTON-SUCKING-PESTS"
+          },
+          {
+            "label_en": "Spots on leaves",
+            "label_kn": "ಎಲೆಯ ಮೇಲೆ ಚುಕ್ಕೆ",
+            "next": "card:COTTON-LEAF-SPOTS-BLIGHT"
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "tree_id": "TREE-PADDY-PROBLEM",
+    "crop": "paddy",
+    "trigger": {
+      "crop": "paddy"
+    },
+    "nodes": [
+      {
+        "id": "n1",
+        "q_en": "What do you see?",
+        "q_kn": "ನಿಮಗೆ ಏನು ಕಾಣುತ್ತಿದೆ?",
+        "options": [
+          {
+            "label_en": "Round patches of dried plants",
+            "label_kn": "ವೃತ್ತಾಕಾರದಲ್ಲಿ ಒಣಗಿದ ಗಿಡಗಳು",
+            "next": "card:PADDY-BPH"
+          },
+          {
+            "label_en": "Eye-shaped spots / black neck",
+            "label_kn": "ಕಣ್ಣಿನಾಕಾರದ ಚುಕ್ಕೆ / ಕಪ್ಪು ಕುತ್ತಿಗೆ",
+            "next": "card:PADDY-BLAST"
+          },
+          {
+            "label_en": "Yellow drying from leaf tips",
+            "label_kn": "ಎಲೆ ತುದಿಯಿಂದ ಹಳದಿ ಒಣಗುವುದು",
+            "next": "card:PADDY-BLB"
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "tree_id": "TREE-WHICH-CROP",
+    "crop": null,
+    "trigger": {
+      "intent": "disease_pest",
+      "crop": null
+    },
+    "nodes": [
+      {
+        "id": "n1",
+        "q_en": "Which crop?",
+        "q_kn": "ಯಾವ ಬೆಳೆ?",
+        "options": [
+          {
+            "label_en": "Tur",
+            "label_kn": "ತೊಗರಿ",
+            "next": "set_crop:tur"
+          },
+          {
+            "label_en": "Cotton",
+            "label_kn": "ಹತ್ತಿ",
+            "next": "set_crop:cotton"
+          },
+          {
+            "label_en": "Paddy",
+            "label_kn": "ಭತ್ತ",
+            "next": "set_crop:paddy"
+          },
+          {
+            "label_en": "Other",
+            "label_kn": "ಬೇರೆ",
+            "next": "show_crop_list"
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  }
+]

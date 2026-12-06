@@ -1,0 +1,1163 @@
+[
+  {
+    "scheme_id": "C-PM-KISAN",
+    "level": "central",
+    "department": "Ministry of Agriculture & Farmers Welfare",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "PM-KISAN",
+      "kn": "ಪಿಎಂ-ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ"
+    },
+    "aliases": [
+      "pm kisan",
+      "kisan samman",
+      "6000"
+    ],
+    "summary": {
+      "en": "PM-KISAN gives landholding farmer families ₹6,000 a year in three instalments of ₹2,000, paid directly to the bank account. eKYC and Aadhaar-seeded bank account are required.",
+      "kn": "ಪಿಎಂ-ಕಿಸಾನ್ ಯೋಜನೆಯಲ್ಲಿ ಜಮೀನು ಹೊಂದಿರುವ ರೈತ ಕುಟುಂಬಕ್ಕೆ ವರ್ಷಕ್ಕೆ ₹6,000, ಮೂರು ಕಂತುಗಳಲ್ಲಿ ತಲಾ ₹2,000 ನೇರವಾಗಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುತ್ತದೆ. ಇ-ಕೆವೈಸಿ ಕಡ್ಡಾಯ."
+    },
+    "benefits": [
+      {
+        "en": "₹6,000 per year in 3 instalments of ₹2,000 by DBT",
+        "amounts": [
+          {
+            "value": 6000,
+            "unit": "INR",
+            "per": "year"
+          },
+          {
+            "value": 2000,
+            "unit": "INR",
+            "per": "instalment"
+          }
+        ]
+      },
+      {
+        "en": "Latest confirmed: 23rd instalment released 20 Jun 2026 (₹18,880 crore to 9.44 crore farmers)",
+        "amounts": [
+          {
+            "value": 18880,
+            "unit": "INR crore"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "Landholding farmer families",
+      "Land details seeded on the portal",
+      "Aadhaar-seeded bank account",
+      "eKYC completed",
+      "Farmer ID mandatory only for new registrations in states where the farmer registry has started (per PIB)"
+    ],
+    "documents": [
+      "Aadhaar",
+      "Land records (RTC/Pahani)",
+      "Bank account details"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Register at pmkisan.gov.in, the PM-KISAN app or a CSC",
+        "Complete eKYC",
+        "Check status on the portal or ask the Kisan e-Mitra chatbot"
+      ]
+    },
+    "portal_url": "https://pmkisan.gov.in",
+    "helpline": null,
+    "status": "active",
+    "confidence": "high",
+    "conflicts": [
+      {
+        "field": "latest_instalment",
+        "note": "A 24th instalment may have been released after Jun 2026 — verify"
+      }
+    ],
+    "sources": [
+      "pmkisan_portal",
+      "pib_pmkisan_23",
+      "pib_kisan_emitra"
+    ],
+    "notes": "For personal status/grievance, refer users to the Kisan e-Mitra chatbot (11 languages incl. Kannada).",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-PMFBY",
+    "level": "central",
+    "department": "Ministry of Agriculture & Farmers Welfare",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "Pradhan Mantri Fasal Bima Yojana (crop insurance)",
+      "kn": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಫಸಲ್ ಬಿಮಾ ಯೋಜನೆ"
+    },
+    "aliases": [
+      "pmfby",
+      "crop insurance",
+      "bele vime",
+      "fasal bima"
+    ],
+    "summary": {
+      "en": "PMFBY is crop insurance. The farmer pays only 2% premium for kharif crops, 1.5% for rabi, and 5% for annual commercial/horticulture crops; the government pays the rest. It is voluntary and open to tenant farmers too.",
+      "kn": "ಫಸಲ್ ಬಿಮಾ ಬೆಳೆ ವಿಮೆ ಯೋಜನೆ. ರೈತರು ಮುಂಗಾರು ಬೆಳೆಗೆ 2%, ಹಿಂಗಾರು ಬೆಳೆಗೆ 1.5%, ವಾಣಿಜ್ಯ/ತೋಟಗಾರಿಕೆ ಬೆಳೆಗೆ 5% ಮಾತ್ರ ಪ್ರೀಮಿಯಂ ಕಟ್ಟುತ್ತಾರೆ. ಉಳಿದದ್ದು ಸರ್ಕಾರ ಭರಿಸುತ್ತದೆ."
+    },
+    "benefits": [
+      {
+        "en": "Farmer premium: 2% kharif food & oilseed crops; 1.5% rabi; 5% annual commercial/horticultural crops",
+        "amounts": [
+          {
+            "value": 2,
+            "unit": "percent"
+          },
+          {
+            "value": 1.5,
+            "unit": "percent"
+          },
+          {
+            "value": 5,
+            "unit": "percent"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "All farmers, including tenants and sharecroppers, growing notified crops in notified areas",
+      "Voluntary since 2020"
+    ],
+    "documents": [
+      "Aadhaar",
+      "Land records (RTC)",
+      "Bank passbook",
+      "Sowing certificate"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Enrol via bank, CSC or pmfby.gov.in before the seasonal cut-off date",
+        "In Karnataka, also via the Samrakshane portal"
+      ]
+    },
+    "portal_url": "https://pmfby.gov.in",
+    "helpline": "14447",
+    "status": "active",
+    "confidence": "high",
+    "conflicts": [
+      {
+        "field": "cutoff_dates",
+        "note": "Cut-off dates are state-notified each season (typically 31 Jul kharif, 31 Dec rabi) — always say 'confirm the date locally'"
+      }
+    ],
+    "sources": [
+      "pmfby_portal",
+      "samrakshane"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-KCC-MISS",
+    "level": "central",
+    "department": "Dept of Financial Services / NABARD",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "Kisan Credit Card + Modified Interest Subvention Scheme",
+      "kn": "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್"
+    },
+    "aliases": [
+      "kcc",
+      "crop loan",
+      "kisan credit"
+    ],
+    "summary": {
+      "en": "Kisan Credit Card gives short-term crop loans. Interest is 7%, which comes down to 4% if repaid on time. The subvention limit was announced as raised from ₹3 lakh to ₹5 lakh in Budget 2025-26 — confirm the current limit at your bank.",
+      "kn": "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಮೂಲಕ ಅಲ್ಪಾವಧಿ ಬೆಳೆ ಸಾಲ. ಬಡ್ಡಿ 7%, ಸಮಯಕ್ಕೆ ಮರುಪಾವತಿಸಿದರೆ 4%. ಮಿತಿ ₹3 ಲಕ್ಷದಿಂದ ₹5 ಲಕ್ಷಕ್ಕೆ ಏರಿಕೆ ಘೋಷಣೆ — ನಿಮ್ಮ ಬ್ಯಾಂಕಿನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+    },
+    "benefits": [
+      {
+        "en": "Interest 7%; effective 4% with prompt repayment",
+        "amounts": [
+          {
+            "value": 7,
+            "unit": "percent"
+          },
+          {
+            "value": 4,
+            "unit": "percent"
+          }
+        ]
+      },
+      {
+        "en": "Subvention limit raised from ₹3 lakh to ₹5 lakh (Budget 2025-26)",
+        "amounts": [
+          {
+            "value": 300000,
+            "unit": "INR"
+          },
+          {
+            "value": 500000,
+            "unit": "INR"
+          }
+        ]
+      },
+      {
+        "en": "Collateral-free loans up to ₹2 lakh from 1 Jan 2025",
+        "amounts": [
+          {
+            "value": 200000,
+            "unit": "INR"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "Farmers (owner and tenant)",
+      "SHGs / JLGs",
+      "Animal husbandry and fisheries farmers"
+    ],
+    "documents": [
+      "Aadhaar",
+      "Land records",
+      "Photo"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Apply at any bank branch or PACS",
+        "Or via JanSamarth portal"
+      ]
+    },
+    "portal_url": "https://www.jansamarth.in",
+    "helpline": "1800-180-1551 (Kisan Call Centre, general)",
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [
+      {
+        "field": "subvention_limit",
+        "values": [
+          "₹3 lakh",
+          "₹5 lakh"
+        ],
+        "resolution": "Say 'confirm at your bank branch'"
+      }
+    ],
+    "sources": [
+      "prs_budget_2025"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-PM-KUSUM",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "PM-KUSUM (solar pumps)",
+      "kn": "ಪಿಎಂ-ಕುಸುಮ್ (ಸೌರ ಪಂಪ್)"
+    },
+    "aliases": [
+      "kusum",
+      "solar pump"
+    ],
+    "summary": {
+      "en": "PM-KUSUM helps farmers install solar pumps and solar power on farms with central and state subsidy. Apply through the state nodal agency.",
+      "kn": "ಪಿಎಂ-ಕುಸುಮ್ ಯೋಜನೆಯಲ್ಲಿ ಸೌರ ಪಂಪ್ ಮತ್ತು ಸೌರ ವಿದ್ಯುತ್‌ಗೆ ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸಹಾಯಧನ. ರಾಜ್ಯ ನೋಡಲ್ ಏಜೆನ್ಸಿ ಮೂಲಕ ಅರ್ಜಿ."
+    },
+    "benefits": [
+      {
+        "en": "Solar pumps and grid-connected solar (components A/B/C) with central + state subsidy",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Individual farmers",
+      "FPOs",
+      "Panchayats"
+    ],
+    "documents": [
+      "Aadhaar",
+      "RTC",
+      "Bank details"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Apply via state nodal agency (KREDL in Karnataka) or pmkusum.mnre.gov.in"
+      ]
+    },
+    "portal_url": "https://pmkusum.mnre.gov.in",
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "pmkusum_portal"
+    ],
+    "notes": "Verify current scheme period and state call status",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-SOIL-HEALTH-CARD",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "Soil Health Card",
+      "kn": "ಮಣ್ಣು ಆರೋಗ್ಯ ಚೀಟಿ"
+    },
+    "aliases": [
+      "soil test",
+      "mannu pariksha"
+    ],
+    "summary": {
+      "en": "Soil Health Card gives a free soil test with fertiliser recommendations for your field. Contact your local agriculture office or soil lab.",
+      "kn": "ಮಣ್ಣು ಆರೋಗ್ಯ ಚೀಟಿ: ನಿಮ್ಮ ಹೊಲದ ಮಣ್ಣಿನ ಉಚಿತ ಪರೀಕ್ಷೆ ಮತ್ತು ಗೊಬ್ಬರ ಶಿಫಾರಸು. ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಸಂಪರ್ಕಿಸಿ."
+    },
+    "benefits": [
+      {
+        "en": "Free soil testing with fertiliser recommendations",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "All farmers"
+    ],
+    "documents": [
+      "Aadhaar",
+      "Land survey number"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Contact local agriculture office / soil testing lab",
+        "View card at soilhealth.dac.gov.in"
+      ]
+    },
+    "portal_url": "https://soilhealth.dac.gov.in",
+    "helpline": null,
+    "status": "active",
+    "confidence": "high",
+    "conflicts": [],
+    "sources": [
+      "shc_portal"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-PMKSY-PDMC",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "PMKSY – Per Drop More Crop (micro-irrigation)",
+      "kn": "ಪ್ರತಿ ಹನಿಗೆ ಹೆಚ್ಚು ಬೆಳೆ (ಹನಿ/ತುಂತುರು ನೀರಾವರಿ)"
+    },
+    "aliases": [
+      "drip subsidy",
+      "sprinkler",
+      "hani niravari"
+    ],
+    "summary": {
+      "en": "Per Drop More Crop gives subsidy for drip and sprinkler irrigation, with state top-ups. Apply at the horticulture or agriculture department.",
+      "kn": "ಹನಿ ಮತ್ತು ತುಂತುರು ನೀರಾವರಿಗೆ ಸಹಾಯಧನ. ತೋಟಗಾರಿಕೆ ಅಥವಾ ಕೃಷಿ ಇಲಾಖೆಯಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ."
+    },
+    "benefits": [
+      {
+        "en": "Subsidy for drip/sprinkler systems + state top-up",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Farmers with a water source"
+    ],
+    "documents": [
+      "Aadhaar",
+      "RTC",
+      "Water source proof",
+      "Quotation"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Apply at horticulture / agriculture department or local agriculture office"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [
+      {
+        "field": "karnataka_subsidy",
+        "note": "Secondary source: Karnataka pays 90% for first 2 ha in 2026-27 — verify"
+      }
+    ],
+    "sources": [
+      "prs_budget_2025"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-ENAM",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "e-NAM (online mandi)",
+      "kn": "ಇ-ನಾಮ್ (ಆನ್‌ಲೈನ್ ಮಾರುಕಟ್ಟೆ)"
+    },
+    "aliases": [
+      "enam",
+      "online mandi"
+    ],
+    "summary": {
+      "en": "e-NAM is an online trading platform linking APMC mandis so farmers can get better prices.",
+      "kn": "ಇ-ನಾಮ್ ಎಪಿಎಂಸಿ ಮಾರುಕಟ್ಟೆಗಳನ್ನು ಜೋಡಿಸುವ ಆನ್‌ಲೈನ್ ವ್ಯಾಪಾರ ವೇದಿಕೆ."
+    },
+    "benefits": [
+      {
+        "en": "Online trading across APMCs",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Farmers",
+      "FPOs",
+      "Traders"
+    ],
+    "documents": [
+      "Aadhaar",
+      "Bank details"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Register at enam.gov.in or at the APMC"
+      ]
+    },
+    "portal_url": "https://enam.gov.in",
+    "helpline": null,
+    "status": "active",
+    "confidence": "high",
+    "conflicts": [],
+    "sources": [
+      "enam_portal"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-AIF",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "Agriculture Infrastructure Fund",
+      "kn": "ಕೃಷಿ ಮೂಲಸೌಕರ್ಯ ನಿಧಿ"
+    },
+    "aliases": [
+      "aif",
+      "warehouse loan"
+    ],
+    "summary": {
+      "en": "The Agriculture Infrastructure Fund gives 3% interest subvention on loans for post-harvest and farm infrastructure like warehouses.",
+      "kn": "ಗೋದಾಮು ಮುಂತಾದ ಕೊಯ್ಲೋತ್ತರ ಮೂಲಸೌಕರ್ಯ ಸಾಲಕ್ಕೆ 3% ಬಡ್ಡಿ ರಿಯಾಯಿತಿ."
+    },
+    "benefits": [
+      {
+        "en": "3% interest subvention on loans for post-harvest/community farm infrastructure",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Farmers",
+      "FPOs",
+      "PACS",
+      "Agri-entrepreneurs"
+    ],
+    "documents": [
+      "Project report",
+      "KYC"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Apply via agriinfra.dac.gov.in and a bank"
+      ]
+    },
+    "portal_url": "https://agriinfra.dac.gov.in",
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "aif_portal"
+    ],
+    "notes": "Verify scheme end date",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-PM-KMY",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "PM Kisan Maan-Dhan (pension)",
+      "kn": "ಪಿಎಂ ಕಿಸಾನ್ ಮಾನ್-ಧನ್ (ಪಿಂಚಣಿ)"
+    },
+    "aliases": [
+      "pension",
+      "maandhan"
+    ],
+    "summary": {
+      "en": "PM Kisan Maan-Dhan gives a ₹3,000 monthly pension from age 60 to small and marginal farmers who join between 18 and 40 years and contribute monthly; the government matches it.",
+      "kn": "ಸಣ್ಣ ಮತ್ತು ಅತಿ ಸಣ್ಣ ರೈತರಿಗೆ 60 ವರ್ಷದ ನಂತರ ತಿಂಗಳಿಗೆ ₹3,000 ಪಿಂಚಣಿ. 18–40 ವಯಸ್ಸಿನಲ್ಲಿ ಸೇರಬೇಕು."
+    },
+    "benefits": [
+      {
+        "en": "₹3,000/month pension at 60 with matching government contribution",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Small and marginal farmers aged 18–40"
+    ],
+    "documents": [
+      "Aadhaar",
+      "Bank details",
+      "Land records"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Enrol at a CSC or maandhan.in"
+      ]
+    },
+    "portal_url": "https://maandhan.in",
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "maandhan_portal"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-SMAM",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "Sub-Mission on Agricultural Mechanisation",
+      "kn": "ಕೃಷಿ ಯಾಂತ್ರೀಕರಣ ಉಪ-ಅಭಿಯಾನ"
+    },
+    "aliases": [
+      "machinery subsidy",
+      "tractor subsidy",
+      "custom hiring"
+    ],
+    "summary": {
+      "en": "Subsidy on farm machinery and support for Custom Hiring Centres, applied through the state agriculture department.",
+      "kn": "ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳಿಗೆ ಸಹಾಯಧನ ಮತ್ತು ಬಾಡಿಗೆ ಕೇಂದ್ರಗಳಿಗೆ ನೆರವು."
+    },
+    "benefits": [
+      {
+        "en": "Machinery subsidy; Custom Hiring Centres",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Farmers",
+      "FPOs"
+    ],
+    "documents": [
+      "Aadhaar",
+      "RTC",
+      "Bank details",
+      "Quotation"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Apply via state agriculture department (Karnataka: RSK with FRUITS ID)"
+      ]
+    },
+    "portal_url": "https://agrimachinery.nic.in",
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "smam_portal"
+    ],
+    "notes": "Now under RKVY umbrella",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-PKVY-NMNF",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "PKVY / National Mission on Natural Farming",
+      "kn": "ಪರಂಪರಾಗತ ಕೃಷಿ ವಿಕಾಸ / ನೈಸರ್ಗಿಕ ಕೃಷಿ"
+    },
+    "aliases": [
+      "organic",
+      "natural farming"
+    ],
+    "summary": {
+      "en": "Support for organic and natural farming clusters, including certification, through the state agriculture department.",
+      "kn": "ಸಾವಯವ ಮತ್ತು ನೈಸರ್ಗಿಕ ಕೃಷಿ ಗುಂಪುಗಳಿಗೆ ನೆರವು."
+    },
+    "benefits": [
+      {
+        "en": "Assistance for organic/natural farming clusters and certification",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Farmer groups/clusters"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Contact state agriculture department"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "low",
+    "conflicts": [],
+    "sources": [
+      "prs_budget_2025"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-NFSM",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "National Food Security & Nutrition Mission",
+      "kn": "ರಾಷ್ಟ್ರೀಯ ಆಹಾರ ಭದ್ರತಾ ಅಭಿಯಾನ"
+    },
+    "aliases": [
+      "nfsm",
+      "seed subsidy"
+    ],
+    "summary": {
+      "en": "Seeds, demonstrations and inputs for pulses, cereals and millets, through the state agriculture department.",
+      "kn": "ಬೇಳೆಕಾಳು, ಧಾನ್ಯ, ಸಿರಿಧಾನ್ಯಗಳಿಗೆ ಬೀಜ ಮತ್ತು ಪ್ರಾತ್ಯಕ್ಷಿಕೆ ನೆರವು."
+    },
+    "benefits": [
+      {
+        "en": "Seed, demonstrations and inputs for pulses, cereals, nutri-cereals",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Via state department"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Contact local agriculture office"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "low",
+    "conflicts": [],
+    "sources": [
+      "prs_budget_2025"
+    ],
+    "notes": "Verify current name",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-RKVY",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "PM-RKVY (umbrella)",
+      "kn": "ರಾಷ್ಟ್ರೀಯ ಕೃಷಿ ವಿಕಾಸ ಯೋಜನೆ"
+    },
+    "aliases": [
+      "rkvy"
+    ],
+    "summary": {
+      "en": "RKVY is an umbrella scheme funding many state agriculture programmes, including soil health, mechanisation and micro-irrigation.",
+      "kn": "ಆರ್‌ಕೆವಿವೈ ರಾಜ್ಯ ಕೃಷಿ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಹಣ ಒದಗಿಸುವ ಛತ್ರಿ ಯೋಜನೆ."
+    },
+    "benefits": [
+      {
+        "en": "State-flexible funding; umbrella for PDMC, SMAM, PKVY, SHC etc.",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Via state"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Contact state agriculture department"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "prs_budget_2025"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-MIDH",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "MIDH (horticulture)",
+      "kn": "ಸಮಗ್ರ ತೋಟಗಾರಿಕೆ ಅಭಿವೃದ್ಧಿ ಅಭಿಯಾನ"
+    },
+    "aliases": [
+      "horticulture subsidy",
+      "polyhouse"
+    ],
+    "summary": {
+      "en": "Subsidies for horticulture: area expansion, protected cultivation (polyhouse), post-harvest — via the state horticulture department.",
+      "kn": "ತೋಟಗಾರಿಕೆ ವಿಸ್ತರಣೆ, ಪಾಲಿಹೌಸ್, ಕೊಯ್ಲೋತ್ತರಕ್ಕೆ ಸಹಾಯಧನ."
+    },
+    "benefits": [
+      {
+        "en": "Area expansion, protected cultivation, post-harvest subsidies",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Horticulture farmers"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Apply at state horticulture department"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "prs_budget_2025"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-PM-AASHA",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "PM-AASHA (MSP procurement)",
+      "kn": "ಪಿಎಂ-ಆಶಾ (ಬೆಂಬಲ ಬೆಲೆ ಖರೀದಿ)"
+    },
+    "aliases": [
+      "msp",
+      "procurement",
+      "bembala bele"
+    ],
+    "summary": {
+      "en": "PM-AASHA supports MSP procurement of pulses and oilseeds (for example tur and gram) at notified procurement centres during procurement windows.",
+      "kn": "ತೊಗರಿ, ಕಡಲೆ ಮುಂತಾದ ಬೇಳೆಕಾಳು ಮತ್ತು ಎಣ್ಣೆಕಾಳುಗಳ ಬೆಂಬಲ ಬೆಲೆ ಖರೀದಿ."
+    },
+    "benefits": [
+      {
+        "en": "MSP procurement / price support for pulses and oilseeds",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Registered farmers (Karnataka: FRUITS ID)"
+    ],
+    "documents": [
+      "FRUITS ID/Aadhaar",
+      "RTC",
+      "Bank details"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Register at the notified procurement centre during the window"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "bharat_vistaar"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-PM-DDKY",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "PM Dhan-Dhaanya Krishi Yojana",
+      "kn": "ಪಿಎಂ ಧನ-ಧಾನ್ಯ ಕೃಷಿ ಯೋಜನೆ"
+    },
+    "aliases": [
+      "dhan dhaanya"
+    ],
+    "summary": {
+      "en": "PM Dhan-Dhaanya Krishi Yojana focuses on 100 low-productivity districts, combining 36 schemes from 11 departments. Check with your district agriculture office whether your district is included.",
+      "kn": "ಕಡಿಮೆ ಉತ್ಪಾದಕತೆಯ 100 ಜಿಲ್ಲೆಗಳಿಗೆ 36 ಯೋಜನೆಗಳ ಸಂಯೋಜನೆ. ನಿಮ್ಮ ಜಿಲ್ಲೆ ಸೇರಿದೆಯೇ ಎಂದು ಜಿಲ್ಲಾ ಕೃಷಿ ಕಚೇರಿಯಲ್ಲಿ ತಿಳಿಯಿರಿ."
+    },
+    "benefits": [
+      {
+        "en": "₹24,000 crore/year; 100 districts; 36 schemes across 11 departments (approved 16 Jul 2025, launched 11 Oct 2025)",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Farmers in the 100 selected districts"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Contact district agriculture office"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "pib_pmddky"
+    ],
+    "notes": "District list not verified — do not tell a user their district is included",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-PULSES-MISSION",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "Mission for self-reliance in pulses",
+      "kn": "ಬೇಳೆಕಾಳು ಸ್ವಾವಲಂಬನೆ ಅಭಿಯಾನ"
+    },
+    "aliases": [
+      "pulses mission"
+    ],
+    "summary": {
+      "en": "A mission announced in Budget 2025-26 focusing on tur, urad and masoor. Details are still being verified.",
+      "kn": "ತೊಗರಿ, ಉದ್ದು, ಮಸೂರ್‌ಗೆ ಒತ್ತು ನೀಡುವ ಅಭಿಯಾನ. ವಿವರಗಳು ಪರಿಶೀಲನೆಯಲ್ಲಿವೆ."
+    },
+    "benefits": [
+      {
+        "en": "Focus on tur/urad/masoor",
+        "amounts": []
+      }
+    ],
+    "eligibility": [],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Contact local agriculture office"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "announced",
+    "confidence": "low",
+    "conflicts": [],
+    "sources": [
+      "prs_budget_2025"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-AGRISTACK",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "AgriStack Farmer ID",
+      "kn": "ಅಗ್ರಿಸ್ಟ್ಯಾಕ್ ರೈತ ಗುರುತು ಸಂಖ್ಯೆ"
+    },
+    "aliases": [
+      "farmer id",
+      "farmer registry"
+    ],
+    "summary": {
+      "en": "AgriStack Farmer ID is a national farmer registry ID, created at state camps; it is increasingly needed for scheme registrations.",
+      "kn": "ಅಗ್ರಿಸ್ಟ್ಯಾಕ್ ರೈತ ಗುರುತು ಸಂಖ್ಯೆ ರಾಷ್ಟ್ರೀಯ ರೈತ ನೋಂದಣಿ. ಯೋಜನೆಗಳ ನೋಂದಣಿಗೆ ಅಗತ್ಯವಾಗುತ್ತಿದೆ."
+    },
+    "benefits": [
+      {
+        "en": "National farmer registry ID",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "All farmers"
+    ],
+    "documents": [
+      "Aadhaar",
+      "Land records"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Register at state camps / local agriculture office"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "pib_kisan_emitra"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-LIVESTOCK-FISHERIES",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "Livestock & fisheries schemes (NLM, RGM, AHIDF, PMMSY, KCC-AH/Fisheries)",
+      "kn": "ಪಶುಸಂಗೋಪನೆ ಮತ್ತು ಮೀನುಗಾರಿಕೆ ಯೋಜನೆಗಳು"
+    },
+    "aliases": [
+      "dairy",
+      "sheep goat",
+      "fish"
+    ],
+    "summary": {
+      "en": "Several central schemes support livestock and fisheries farmers. Contact the animal husbandry or fisheries department for details.",
+      "kn": "ಪಶುಸಂಗೋಪನೆ ಮತ್ತು ಮೀನುಗಾರಿಕೆ ರೈತರಿಗೆ ಹಲವಾರು ಕೇಂದ್ರ ಯೋಜನೆಗಳಿವೆ. ಪಶುಸಂಗೋಪನೆ/ಮೀನುಗಾರಿಕೆ ಇಲಾಖೆ ಸಂಪರ್ಕಿಸಿ."
+    },
+    "benefits": [
+      {
+        "en": "Various",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Livestock and fisheries farmers"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Contact animal husbandry / fisheries department"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "low",
+    "conflicts": [],
+    "sources": [
+      "prs_budget_2025"
+    ],
+    "notes": "Placeholder — split into one card per scheme when curated",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "C-BHARAT-VISTAAR",
+    "level": "central",
+    "department": "Government of India",
+    "region_codes": [
+      "*"
+    ],
+    "name": {
+      "en": "Bharat-VISTAAR (AI advisory helpline)",
+      "kn": "ಭಾರತ್-ವಿಸ್ತಾರ್"
+    },
+    "aliases": [
+      "155261",
+      "bharati"
+    ],
+    "summary": {
+      "en": "Bharat-VISTAAR is the government's AI advisory service for farmers, reachable on 155261. It launched in February 2026 in Hindi and English, with more languages planned.",
+      "kn": "ಭಾರತ್-ವಿಸ್ತಾರ್ ಸರ್ಕಾರದ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಸಲಹಾ ಸೇವೆ, 155261 ಸಂಖ್ಯೆಯಲ್ಲಿ ಲಭ್ಯ."
+    },
+    "benefits": [
+      {
+        "en": "Free AI advisory on schemes, weather, prices, pests",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "All"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Call 155261"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "bharat_vistaar"
+    ],
+    "notes": "Advisory service, not a subsidy. Kannada availability not verified.",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  }
+]

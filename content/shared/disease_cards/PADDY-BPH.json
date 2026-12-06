@@ -1,0 +1,101 @@
+{
+  "card_id": "PADDY-BPH",
+  "type": "pest",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "paddy",
+    "en": "Paddy / Rice",
+    "kn": "ಭತ್ತ",
+    "aliases": [
+      "bhatta",
+      "rice",
+      "akki"
+    ]
+  },
+  "name": {
+    "en": "Brown planthopper (BPH)",
+    "kn": "ಕಂದು ಜಿಗಿಹುಳು",
+    "scientific": "Nilaparvata lugens",
+    "local_names": []
+  },
+  "cause": {
+    "type": "insect",
+    "en": "Hoppers sucking sap at the plant base."
+  },
+  "seasons": [
+    "kharif",
+    "summer"
+  ],
+  "symptoms": [
+    {
+      "en": "Circular patches of dried plants ('hopper burn').",
+      "kn": "ವೃತ್ತಾಕಾರದಲ್ಲಿ ಗಿಡಗಳು ಸುಟ್ಟಂತೆ ಒಣಗುವುದು."
+    },
+    {
+      "en": "Many brown hoppers at the base of plants.",
+      "kn": "ಗಿಡದ ಬುಡದಲ್ಲಿ ಹೆಚ್ಚು ಕಂದು ಜಿಗಿಹುಳು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": {
+    "text_en": "10–15 hoppers per hill (NIPHM); NRRI cites 5–10.",
+    "source_ref": "niphm_rice"
+  },
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Alleyways every 2 m.",
+        "kn": "ಪ್ರತಿ 2 ಮೀ.ಗೆ ದಾರಿ ಬಿಡಿ.",
+        "source_ref": "niphm_rice"
+      },
+      {
+        "en": "Avoid excess nitrogen; drain the field.",
+        "kn": "ಹೆಚ್ಚು ಸಾರಜನಕ ಬೇಡ; ನೀರು ಬಸಿಯಿರಿ.",
+        "source_ref": "niphm_rice"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required (direct spray to plant base)",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Brown planthopper: circular dried patches and many hoppers at the plant base. Leave alleyways, avoid excess nitrogen, drain the field; spray at the base only above the threshold.",
+    "kn": "ಕಂದು ಜಿಗಿಹುಳು: ವೃತ್ತಾಕಾರದಲ್ಲಿ ಗಿಡ ಸುಟ್ಟಂತೆ ಒಣಗುತ್ತದೆ, ಬುಡದಲ್ಲಿ ಹುಳುಗಳು. ಹೆಚ್ಚು ಸಾರಜನಕ ಬೇಡ, ನೀರು ಬಸಿಯಿರಿ."
+  },
+  "sources": [
+    "niphm_rice",
+    "nrri_advisory",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

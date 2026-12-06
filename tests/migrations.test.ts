@@ -6,7 +6,7 @@ const EXPECTED_TABLES = [
   "regions", "crops", "lexicon", "disease_cards", "scheme_cards", "faq_items",
   "card_versions", "decision_trees", "pesticide_registry", "sessions", "consents",
   "messages", "answers", "feedback", "escalations", "tts_cache", "recordings",
-  "audit_log", "chunks",
+  "audit_log", "chunks", "sources",
 ].sort();
 
 let db: PGlite;
@@ -101,11 +101,14 @@ describe("migrations", () => {
     await expect(db.query("delete from public.card_versions")).rejects.toThrow(/append-only/);
   });
 
-  it("only allow 'approved' pesticide rows for an exact crop + pest", async () => {
+  it("only allow 'approved' pesticide rows that a person checked, with the exact crop + card", async () => {
     await expect(
       db.query(`insert into public.pesticide_registry (ref, active_ingredient, status, source_title, last_verified)
         values ('t-ref', 'tricyclazole', 'approved', 'CIB&RC', current_date)`),
-    ).rejects.toThrow(/approved_needs_target/);
+    ).rejects.toThrow(/approved_is_verified/);
+    await db.query(`insert into public.pesticide_registry (ref, active_ingredient, status, body)
+      values ('t-ok', 'tricyclazole', 'approved',
+              '{"verified": true, "cibrc_checked_on": "2026-12-01", "approved_uses": [{"crop_id": "paddy", "card_id": "PADDY-BLAST"}]}')`);
   });
 
   it("cap spoken answers at 400 characters", async () => {

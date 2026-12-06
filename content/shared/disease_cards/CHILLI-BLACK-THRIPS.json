@@ -1,0 +1,117 @@
+{
+  "card_id": "CHILLI-BLACK-THRIPS",
+  "type": "pest",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "chilli",
+    "en": "Chilli",
+    "kn": "ಮೆಣಸಿನಕಾಯಿ",
+    "aliases": [
+      "menasinakayi",
+      "mirchi",
+      "byadgi"
+    ]
+  },
+  "name": {
+    "en": "Black thrips (invasive)",
+    "kn": "ಕಪ್ಪು ಥ್ರಿಪ್ಸ್ ನುಸಿ",
+    "scientific": "Thrips parvispinus",
+    "local_names": []
+  },
+  "cause": {
+    "type": "insect",
+    "en": "Invasive thrips feeding on leaves and flowers."
+  },
+  "seasons": [
+    "kharif",
+    "rabi"
+  ],
+  "symptoms": [
+    {
+      "en": "Silvery patches with bronzing on leaf undersides.",
+      "kn": "ಎಲೆಯ ಕೆಳಭಾಗದಲ್ಲಿ ಬೆಳ್ಳಿ-ಕಂಚು ಬಣ್ಣದ ಕಲೆ."
+    },
+    {
+      "en": "Irregular leaf curling; flower drop.",
+      "kn": "ಎಲೆ ಅಡ್ಡಾದಿಡ್ಡಿ ಮುದುರು; ಹೂವು ಉದುರುವುದು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": {
+    "text_en": "10 thrips per trap per week, or 5–10 thrips per plant.",
+    "source_ref": "cabi_thrips_parvispinus"
+  },
+  "ipm": {
+    "cultural": [],
+    "mechanical": [
+      {
+        "en": "Blue sticky traps — monitoring",
+        "kn": "ನೀಲಿ ಅಂಟು ಬಲೆ",
+        "source_ref": "cabi_thrips_parvispinus",
+        "dose_text": "5 per acre"
+      },
+      {
+        "en": "Blue sticky traps — mass trapping",
+        "kn": "ನೀಲಿ ಅಂಟು ಬಲೆ",
+        "source_ref": "cabi_thrips_parvispinus",
+        "dose_text": "30–40 per acre"
+      }
+    ],
+    "biological": [
+      {
+        "en": "Release anthocorid predator Blaptostethus pallescens (NBAIR)",
+        "source_ref": "cabi_thrips_parvispinus"
+      }
+    ],
+    "chemical": [
+      {
+        "active": "Spinosad 45 SC",
+        "dose_text": "0.3 ml per litre water",
+        "source_ref": "cabi_thrips_parvispinus",
+        "registry_ref": "reg_spinosad",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false,
+        "phi_text": "Source lists PHIs of 3 and 7 days for the two products; confirm which applies"
+      },
+      {
+        "active": "Spinetoram 11.7 SC",
+        "dose_text": "1 ml per litre water",
+        "source_ref": "cabi_thrips_parvispinus",
+        "registry_ref": "reg_spinetoram",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false,
+        "phi_text": "Source lists PHIs of 3 and 7 days for the two products; confirm which applies"
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Chilli black thrips: silvery-bronze patches under leaves and flower drop. Use blue sticky traps; act at 10 thrips per trap per week or 5–10 per plant.",
+    "kn": "ಮೆಣಸಿನಕಾಯಿ ಕಪ್ಪು ಥ್ರಿಪ್ಸ್: ಎಲೆಯ ಕೆಳಗೆ ಬೆಳ್ಳಿ-ಕಂಚು ಕಲೆ, ಹೂವು ಉದುರುವುದು. ನೀಲಿ ಅಂಟು ಬಲೆ ಬಳಸಿ."
+  },
+  "sources": [
+    "cabi_thrips_parvispinus",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

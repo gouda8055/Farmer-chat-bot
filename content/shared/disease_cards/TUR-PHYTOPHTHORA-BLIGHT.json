@@ -1,0 +1,99 @@
+{
+  "card_id": "TUR-PHYTOPHTHORA-BLIGHT",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "tur",
+    "en": "Pigeonpea / Red gram (tur)",
+    "kn": "ತೊಗರಿ",
+    "aliases": [
+      "togari",
+      "tur",
+      "arhar",
+      "redgram"
+    ]
+  },
+  "name": {
+    "en": "Phytophthora stem blight",
+    "kn": "ಕಾಂಡ ಅಂಗಮಾರಿ ರೋಗ",
+    "scientific": "Phytophthora cajani",
+    "local_names": []
+  },
+  "cause": {
+    "type": "oomycete",
+    "en": "Water-mould pathogen favoured by waterlogging after heavy rain."
+  },
+  "seasons": [
+    "kharif"
+  ],
+  "symptoms": [
+    {
+      "en": "Water-soaked lesions at the stem base after heavy rain.",
+      "kn": "ಜೋರು ಮಳೆಯ ನಂತರ ಕಾಂಡದ ಬುಡದಲ್ಲಿ ನೀರು ತುಂಬಿದಂತಹ ಕಲೆಗಳು."
+    },
+    {
+      "en": "Stem girdled; plants topple and dry.",
+      "kn": "ಕಾಂಡ ಸುತ್ತಲೂ ಕೊಳೆತು ಗಿಡ ಬಿದ್ದು ಒಣಗುತ್ತದೆ."
+    }
+  ],
+  "lookalikes": [
+    "TUR-FUSARIUM-WILT"
+  ],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Ridge-and-furrow planting and good drainage.",
+        "kn": "ಏರು-ಮಡಿ ಬಿತ್ತನೆ ಮತ್ತು ಒಳಚರಂಡಿ.",
+        "source_ref": "uasr_pop"
+      },
+      {
+        "en": "Avoid low-lying, waterlogged fields.",
+        "kn": "ತಗ್ಗು, ನೀರು ನಿಲ್ಲುವ ಹೊಲ ತಪ್ಪಿಸಿ.",
+        "source_ref": "uasr_pop"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Phytophthora blight: after heavy rain, the stem base rots and plants fall. Plant on ridges and furrows, drain water, and avoid low-lying fields.",
+    "kn": "ಕಾಂಡ ಅಂಗಮಾರಿ: ಜೋರು ಮಳೆ ನಂತರ ಕಾಂಡದ ಬುಡ ಕೊಳೆತು ಗಿಡ ಬೀಳುತ್ತದೆ. ಏರು-ಮಡಿ ಪದ್ಧತಿಯಲ್ಲಿ ಬಿತ್ತಿ, ನೀರು ಬಸಿದು ಹೋಗುವಂತೆ ಮಾಡಿ."
+  },
+  "sources": [
+    "uasr_pop",
+    "nk_pigeonpea_survey"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

@@ -1,0 +1,102 @@
+{
+  "card_id": "CHICKPEA-WILT",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "chickpea",
+    "en": "Bengal gram / Chickpea",
+    "kn": "ಕಡಲೆ",
+    "aliases": [
+      "kadale",
+      "chana",
+      "gram"
+    ]
+  },
+  "name": {
+    "en": "Fusarium wilt",
+    "kn": "ಸೊರಗು ರೋಗ",
+    "scientific": "Fusarium oxysporum f. sp. ciceri",
+    "local_names": []
+  },
+  "cause": {
+    "type": "fungus",
+    "en": "Soil-borne fungus."
+  },
+  "seasons": [
+    "rabi"
+  ],
+  "symptoms": [
+    {
+      "en": "Drooping and yellowing, often in patches.",
+      "kn": "ಗಿಡ ಬಾಗಿ ಹಳದಿಯಾಗುವುದು, ತೇಪೆಯಾಗಿ."
+    },
+    {
+      "en": "Brown discoloration inside the stem/root.",
+      "kn": "ಕಾಂಡ/ಬೇರಿನ ಒಳಗೆ ಕಂದು ಬಣ್ಣ."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "In endemic fields, do not grow chickpea for at least 3 years.",
+        "kn": "ಸೋಂಕಿತ ಹೊಲದಲ್ಲಿ ಕನಿಷ್ಠ 3 ವರ್ಷ ಕಡಲೆ ಬೇಡ.",
+        "source_ref": "niphm_chickpea"
+      }
+    ],
+    "mechanical": [],
+    "biological": [
+      {
+        "en": "Trichoderma viride seed treatment",
+        "kn": "ಟ್ರೈಕೋಡರ್ಮಾ ಬೀಜೋಪಚಾರ",
+        "source_ref": "niphm_chickpea",
+        "dose_text": "5 g per kg seed"
+      },
+      {
+        "en": "Soil application of T. viride multiplied on FYM",
+        "source_ref": "niphm_chickpea",
+        "dose_text": "5 kg per ha multiplied on 100 kg FYM"
+      }
+    ],
+    "chemical": []
+  },
+  "resistant_varieties": [
+    "JG 11",
+    "Annegeri 1",
+    "Chaffa",
+    "Bharati (ICCV 10)",
+    "Phule G 9531",
+    "Sweta (ICCV 2)",
+    "MNK 1"
+  ],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Chickpea wilt: plants droop and yellow in patches, brown inside the stem. Use resistant varieties, treat seed with Trichoderma, and don't grow chickpea in the same field for 3 years if wilt is severe.",
+    "kn": "ಕಡಲೆ ಸೊರಗು: ಗಿಡ ಬಾಗಿ ಹಳದಿಯಾಗುತ್ತದೆ. ನಿರೋಧಕ ತಳಿ ಬಳಸಿ, ಟ್ರೈಕೋಡರ್ಮಾ ಬೀಜೋಪಚಾರ ಮಾಡಿ, ಸೋಂಕಿತ ಹೊಲದಲ್ಲಿ 3 ವರ್ಷ ಕಡಲೆ ಬೇಡ."
+  },
+  "sources": [
+    "niphm_chickpea",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

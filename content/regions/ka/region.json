@@ -1,59 +1,190 @@
 {
   "code": "ka",
-  "notice": "SAMPLE — NOT VERIFIED. Check helplines, mandis and voices before going live.",
-  "name": { "en": "Karnataka", "kn": "ಕರ್ನಾಟಕ" },
+  "name": {
+    "en": "Karnataka",
+    "kn": "ಕರ್ನಾಟಕ"
+  },
+  "status": "active_draft",
   "languages": [
-    { "code": "kn", "name": "ಕನ್ನಡ", "default_voice": "anushka" },
-    { "code": "en", "name": "English", "default_voice": "anushka" }
+    {
+      "code": "kn",
+      "default": true,
+      "tts_voice": "TODO: choose Sarvam Bulbul Kannada voice after farmer testing"
+    },
+    {
+      "code": "en"
+    }
   ],
   "helplines": [
     {
-      "id": "kisan-call-centre",
-      "name": { "en": "Kisan Call Centre", "kn": "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್" },
+      "name_en": "Kisan Call Centre",
+      "name_kn": "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್",
       "number": "1800-180-1551",
-      "hours": "6 AM – 10 PM"
+      "type": "agri_advice",
+      "toll_free": true
+    },
+    {
+      "name_en": "Bharat-VISTAAR AI advisory",
+      "name_kn": "ಭಾರತ್-ವಿಸ್ತಾರ್",
+      "number": "155261",
+      "type": "agri_advice"
+    },
+    {
+      "name_en": "PMFBY crop insurance helpline",
+      "name_kn": "ಬೆಳೆ ವಿಮೆ ಸಹಾಯವಾಣಿ",
+      "number": "14447",
+      "type": "insurance"
+    },
+    {
+      "name_en": "Emergency / poisoning",
+      "name_kn": "ತುರ್ತು ಸೇವೆ",
+      "number": "108",
+      "type": "emergency"
+    },
+    {
+      "name_en": "Tele-MANAS mental health",
+      "name_kn": "ಟೆಲಿ-ಮಾನಸ್",
+      "number": "14416",
+      "type": "distress"
+    },
+    {
+      "name_en": "Karnataka Agriculture Dept farmers' helpline (Raitha Call Centre)",
+      "name_kn": "ರೈತ ಸಹಾಯವಾಣಿ",
+      "number": "1800 425 3553",
+      "type": "agri_advice",
+      "toll_free": true
+    },
+    {
+      "name_en": "Varuna Mitra weather helpline (KSNDMC)",
+      "name_kn": "ವರುಣ ಮಿತ್ರ ಹವಾಮಾನ ಸಹಾಯವಾಣಿ",
+      "number": "9243345433",
+      "type": "weather"
     }
   ],
   "districts": [
-    { "slug": "bagalkote", "names": { "en": "Bagalkote", "kn": "ಬಾಗಲಕೋಟೆ" } },
-    { "slug": "ballari", "names": { "en": "Ballari", "kn": "ಬಳ್ಳಾರಿ" } },
-    { "slug": "belagavi", "names": { "en": "Belagavi", "kn": "ಬೆಳಗಾವಿ" } },
-    { "slug": "bengaluru-rural", "names": { "en": "Bengaluru Rural", "kn": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ" } },
-    { "slug": "bengaluru-urban", "names": { "en": "Bengaluru Urban", "kn": "ಬೆಂಗಳೂರು ನಗರ" } },
-    { "slug": "bengaluru-south", "names": { "en": "Bengaluru South (Ramanagara)", "kn": "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ (ರಾಮನಗರ)" } },
-    { "slug": "bidar", "names": { "en": "Bidar", "kn": "ಬೀದರ್" } },
-    { "slug": "chamarajanagar", "names": { "en": "Chamarajanagar", "kn": "ಚಾಮರಾಜನಗರ" } },
-    { "slug": "chikkaballapura", "names": { "en": "Chikkaballapura", "kn": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ" } },
-    { "slug": "chikkamagaluru", "names": { "en": "Chikkamagaluru", "kn": "ಚಿಕ್ಕಮಗಳೂರು" } },
-    { "slug": "chitradurga", "names": { "en": "Chitradurga", "kn": "ಚಿತ್ರದುರ್ಗ" } },
-    { "slug": "dakshina-kannada", "names": { "en": "Dakshina Kannada", "kn": "ದಕ್ಷಿಣ ಕನ್ನಡ" } },
-    { "slug": "davanagere", "names": { "en": "Davanagere", "kn": "ದಾವಣಗೆರೆ" } },
-    { "slug": "dharwad", "names": { "en": "Dharwad", "kn": "ಧಾರವಾಡ" } },
-    { "slug": "gadag", "names": { "en": "Gadag", "kn": "ಗದಗ" } },
-    { "slug": "hassan", "names": { "en": "Hassan", "kn": "ಹಾಸನ" } },
-    { "slug": "haveri", "names": { "en": "Haveri", "kn": "ಹಾವೇರಿ" } },
-    { "slug": "kalaburagi", "names": { "en": "Kalaburagi", "kn": "ಕಲಬುರಗಿ" } },
-    { "slug": "kodagu", "names": { "en": "Kodagu", "kn": "ಕೊಡಗು" } },
-    { "slug": "kolar", "names": { "en": "Kolar", "kn": "ಕೋಲಾರ" } },
-    { "slug": "koppal", "names": { "en": "Koppal", "kn": "ಕೊಪ್ಪಳ" } },
-    { "slug": "mandya", "names": { "en": "Mandya", "kn": "ಮಂಡ್ಯ" } },
-    { "slug": "mysuru", "names": { "en": "Mysuru", "kn": "ಮೈಸೂರು" } },
-    { "slug": "raichur", "names": { "en": "Raichur", "kn": "ರಾಯಚೂರು" } },
-    { "slug": "shivamogga", "names": { "en": "Shivamogga", "kn": "ಶಿವಮೊಗ್ಗ" } },
-    { "slug": "tumakuru", "names": { "en": "Tumakuru", "kn": "ತುಮಕೂರು" } },
-    { "slug": "udupi", "names": { "en": "Udupi", "kn": "ಉಡುಪಿ" } },
-    { "slug": "uttara-kannada", "names": { "en": "Uttara Kannada", "kn": "ಉತ್ತರ ಕನ್ನಡ" } },
-    { "slug": "vijayapura", "names": { "en": "Vijayapura", "kn": "ವಿಜಯಪುರ" } },
-    { "slug": "vijayanagara", "names": { "en": "Vijayanagara", "kn": "ವಿಜಯನಗರ" } },
-    { "slug": "yadgir", "names": { "en": "Yadgir", "kn": "ಯಾದಗಿರಿ" } }
+    "Bagalkot",
+    "Ballari",
+    "Belagavi",
+    "Bengaluru Rural",
+    "Bengaluru Urban",
+    "Bidar",
+    "Chamarajanagar",
+    "Chikkaballapur",
+    "Chikkamagaluru",
+    "Chitradurga",
+    "Dakshina Kannada",
+    "Davanagere",
+    "Dharwad",
+    "Gadag",
+    "Hassan",
+    "Haveri",
+    "Kalaburagi",
+    "Kodagu",
+    "Kolar",
+    "Koppal",
+    "Mandya",
+    "Mysuru",
+    "Raichur",
+    "Ramanagara (renamed Bengaluru South — verify)",
+    "Shivamogga",
+    "Tumakuru",
+    "Udupi",
+    "Uttara Kannada",
+    "Vijayapura",
+    "Vijayanagara",
+    "Yadgir"
   ],
-  "mandis": [
-    { "slug": "mysuru-apmc", "names": { "en": "Mysuru APMC", "kn": "ಮೈಸೂರು ಎಪಿಎಂಸಿ" }, "district_slug": "mysuru", "agmarknet_name": "Mysore (Bandipalya)" },
-    { "slug": "davanagere-apmc", "names": { "en": "Davanagere APMC", "kn": "ದಾವಣಗೆರೆ ಎಪಿಎಂಸಿ" }, "district_slug": "davanagere", "agmarknet_name": "Davangere" },
-    { "slug": "hubballi-apmc", "names": { "en": "Hubballi APMC", "kn": "ಹುಬ್ಬಳ್ಳಿ ಎಪಿಎಂಸಿ" }, "district_slug": "dharwad", "agmarknet_name": "Hubli (Amaragol)" }
-  ],
+  "agro_climatic_note": "64% of cultivated area is rain-fed (Karnataka Budget 2025-26).",
+  "mandis": {
+    "note": "Market names must match Agmarknet spelling exactly — verify each via the API before use",
+    "list": [
+      "Bengaluru",
+      "Mysuru",
+      "Hubballi",
+      "Davanagere",
+      "Gadag",
+      "Byadgi",
+      "Kalaburagi",
+      "Yadgir",
+      "Shahapur",
+      "Surapura",
+      "Raichur",
+      "Sindhanur",
+      "Bidar",
+      "Vijayapura",
+      "Bagalkot",
+      "Belagavi",
+      "Ballari",
+      "Koppal",
+      "Chitradurga",
+      "Tumakuru",
+      "Shivamogga",
+      "Hassan",
+      "Mandya",
+      "Kolar",
+      "Chikkaballapur"
+    ]
+  },
+  "price_source": {
+    "source_ref": "agmarknet_api",
+    "resource_id": "9ef84268-d588-465a-a308-a864a43d0070",
+    "state_filter": "Karnataka"
+  },
   "weather_source": {
-    "provider": "open-meteo",
-    "notes": "Free forecast API, no key needed. IMD district advisories can be added later."
-  }
+    "primary": "KSNDMC / Varuna Mitra (seek data MoU)",
+    "fallback": "Open-Meteo lat/long model forecast (label as model forecast)",
+    "source_ref": "ksndmc"
+  },
+  "crops_priority": [
+    "tur",
+    "cotton",
+    "paddy",
+    "jowar",
+    "chickpea",
+    "maize",
+    "chilli",
+    "groundnut",
+    "sunflower",
+    "safflower",
+    "sugarcane",
+    "greengram",
+    "blackgram",
+    "bajra",
+    "ragi",
+    "tomato",
+    "onion",
+    "pomegranate",
+    "banana",
+    "mango",
+    "grapes"
+  ],
+  "crop_calendar_north_ka": [
+    {
+      "period": "Jun–Jul",
+      "en": "Kharif sowing: tur, green/black gram, cotton, bajra, groundnut, sunflower. Seed treatment, wilt-resistant varieties, PMFBY deadline."
+    },
+    {
+      "period": "Jul–Aug",
+      "en": "Yellow mosaic, cotton sucking pests, maize fall armyworm, weed management (no paraquat)."
+    },
+    {
+      "period": "Sep–Oct",
+      "en": "Tur flowering/pod borer, pink bollworm traps, paddy blast/BPH, green gram harvest."
+    },
+    {
+      "period": "Oct–Nov",
+      "en": "Rabi sowing: jowar, bengal gram, safflower. Rabi PMFBY."
+    },
+    {
+      "period": "Nov–Jan",
+      "en": "Tur pod fly/borer, chickpea Helicoverpa/wilt, jowar shoot fly. MSP procurement (tur, gram)."
+    },
+    {
+      "period": "Feb–May",
+      "en": "Rabi harvest, summer paddy/groundnut, mango/pomegranate pests, heat advisories."
+    }
+  ],
+  "calendar_status": "draft — agronomist to confirm",
+  "scheme_cards": "regions/ka/scheme_cards.json + shared/scheme_cards_central.json",
+  "disease_cards": "shared/disease_cards/ (filter by crops_priority)"
 }

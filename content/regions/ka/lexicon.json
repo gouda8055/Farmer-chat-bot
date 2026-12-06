@@ -1,8 +1,1053 @@
 [
-  { "region_code": "ka", "language": "kn", "term": "ಭತ್ತ", "canonical": "rice", "kind": "crop", "notes": "SAMPLE" },
-  { "region_code": "ka", "language": "kn", "term": "ಬತ್ತ", "canonical": "rice", "kind": "crop", "notes": "SAMPLE — common spelling variant" },
-  { "region_code": "ka", "language": "kn", "term": "ಮೆಕ್ಕೆಜೋಳ", "canonical": "maize", "kind": "crop", "notes": "SAMPLE" },
-  { "region_code": "ka", "language": "kn", "term": "ಬೆಂಕಿ ರೋಗ", "canonical": "rice-blast", "kind": "disease", "notes": "SAMPLE" },
-  { "region_code": "ka", "language": "kn", "term": "ಲದ್ದಿ ಹುಳು", "canonical": "fall-armyworm", "kind": "pest", "notes": "SAMPLE" },
-  { "region_code": "ka", "language": "en", "term": "paddy", "canonical": "rice", "kind": "crop", "notes": "SAMPLE" }
+  {
+    "term": "togari",
+    "standard_kn": "ತೊಗರಿ",
+    "standard_en": "Pigeonpea",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "tur"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "tur",
+    "standard_kn": "ತೊಗರಿ",
+    "standard_en": "Pigeonpea",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "tur"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "thogari",
+    "standard_kn": "ತೊಗರಿ",
+    "standard_en": "Pigeonpea",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "tur"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "arhar",
+    "standard_kn": "ತೊಗರಿ",
+    "standard_en": "Pigeonpea",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "tur"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "hatti",
+    "standard_kn": "ಹತ್ತಿ",
+    "standard_en": "Cotton",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "cotton"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kapas",
+    "standard_kn": "ಹತ್ತಿ",
+    "standard_en": "Cotton",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "cotton"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "hathi",
+    "standard_kn": "ಹತ್ತಿ",
+    "standard_en": "Cotton",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "cotton"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "bhatta",
+    "standard_kn": "ಭತ್ತ",
+    "standard_en": "Paddy",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "paddy"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "batta",
+    "standard_kn": "ಭತ್ತ",
+    "standard_en": "Paddy",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "paddy"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "akki",
+    "standard_kn": "ಭತ್ತ",
+    "standard_en": "Paddy",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "paddy"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "jola",
+    "standard_kn": "ಜೋಳ",
+    "standard_en": "Sorghum",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "jowar"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "jwari",
+    "standard_kn": "ಜೋಳ",
+    "standard_en": "Sorghum",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "jowar"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "jowari",
+    "standard_kn": "ಜೋಳ",
+    "standard_en": "Sorghum",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "jowar"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kadale",
+    "standard_kn": "ಕಡಲೆ",
+    "standard_en": "Chickpea",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "chickpea"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kadli",
+    "standard_kn": "ಕಡಲೆ",
+    "standard_en": "Chickpea",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "chickpea"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "chana",
+    "standard_kn": "ಕಡಲೆ",
+    "standard_en": "Chickpea",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "chickpea"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "harbara",
+    "standard_kn": "ಕಡಲೆ",
+    "standard_en": "Chickpea",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "chickpea"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "mekkejola",
+    "standard_kn": "ಮೆಕ್ಕೆಜೋಳ",
+    "standard_en": "Maize",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "maize"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "makka",
+    "standard_kn": "ಮೆಕ್ಕೆಜೋಳ",
+    "standard_en": "Maize",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "maize"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "makkejola",
+    "standard_kn": "ಮೆಕ್ಕೆಜೋಳ",
+    "standard_en": "Maize",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "maize"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "menasinakayi",
+    "standard_kn": "ಮೆಣಸಿನಕಾಯಿ",
+    "standard_en": "Chilli",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "chilli"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "menasu",
+    "standard_kn": "ಮೆಣಸಿನಕಾಯಿ",
+    "standard_en": "Chilli",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "chilli"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "mirchi",
+    "standard_kn": "ಮೆಣಸಿನಕಾಯಿ",
+    "standard_en": "Chilli",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "chilli"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "mirchi kayi",
+    "standard_kn": "ಮೆಣಸಿನಕಾಯಿ",
+    "standard_en": "Chilli",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "chilli"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "shenga",
+    "standard_kn": "ಶೇಂಗಾ",
+    "standard_en": "Groundnut",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "groundnut"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "sheng",
+    "standard_kn": "ಶೇಂಗಾ",
+    "standard_en": "Groundnut",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "groundnut"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kadalekayi",
+    "standard_kn": "ಶೇಂಗಾ",
+    "standard_en": "Groundnut",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "groundnut"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "suryakanti",
+    "standard_kn": "ಸೂರ್ಯಕಾಂತಿ",
+    "standard_en": "Sunflower",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "sunflower"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "surya kanti",
+    "standard_kn": "ಸೂರ್ಯಕಾಂತಿ",
+    "standard_en": "Sunflower",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "sunflower"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kabbu",
+    "standard_kn": "ಕಬ್ಬು",
+    "standard_en": "Sugarcane",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "sugarcane"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ganna",
+    "standard_kn": "ಕಬ್ಬು",
+    "standard_en": "Sugarcane",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "sugarcane"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "hesaru",
+    "standard_kn": "ಹೆಸರು",
+    "standard_en": "Green gram",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "greengram"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "moong",
+    "standard_kn": "ಹೆಸರು",
+    "standard_en": "Green gram",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "greengram"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "mung",
+    "standard_kn": "ಹೆಸರು",
+    "standard_en": "Green gram",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "greengram"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "uddu",
+    "standard_kn": "ಉದ್ದು",
+    "standard_en": "Black gram",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "blackgram"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "urad",
+    "standard_kn": "ಉದ್ದು",
+    "standard_en": "Black gram",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "blackgram"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "sajje",
+    "standard_kn": "ಸಜ್ಜೆ",
+    "standard_en": "Pearl millet",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "bajra"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "bajri",
+    "standard_kn": "ಸಜ್ಜೆ",
+    "standard_en": "Pearl millet",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "bajra"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "eerulli",
+    "standard_kn": "ಈರುಳ್ಳಿ",
+    "standard_en": "Onion",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "onion"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ulligaddi",
+    "standard_kn": "ಈರುಳ್ಳಿ",
+    "standard_en": "Onion",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "onion"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kanda",
+    "standard_kn": "ಈರುಳ್ಳಿ",
+    "standard_en": "Onion",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "onion"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kusube",
+    "standard_kn": "ಕುಸುಬೆ",
+    "standard_en": "Safflower",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "safflower"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kardi",
+    "standard_kn": "ಕುಸುಬೆ",
+    "standard_en": "Safflower",
+    "type": "crop",
+    "maps_to": {
+      "crop_id": "safflower"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "dawa",
+    "standard_kn": "ಔಷಧಿ",
+    "standard_en": "pesticide / medicine",
+    "type": "term",
+    "maps_to": {
+      "concept": "pesticide"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": "Deccani/Urdu loanword common in north Karnataka",
+    "status": "draft"
+  },
+  {
+    "term": "ದವಾ",
+    "standard_kn": "ಔಷಧಿ",
+    "standard_en": "pesticide / medicine",
+    "type": "term",
+    "maps_to": {
+      "concept": "pesticide"
+    },
+    "script": "kannada",
+    "region": "ka",
+    "note": "Loanword",
+    "status": "draft"
+  },
+  {
+    "term": "spray",
+    "standard_kn": "ಸಿಂಪಡಣೆ",
+    "standard_en": "spray",
+    "type": "term",
+    "maps_to": {
+      "concept": "spray"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ಸ್ಪ್ರೇ",
+    "standard_kn": "ಸಿಂಪಡಣೆ",
+    "standard_en": "spray",
+    "type": "term",
+    "maps_to": {
+      "concept": "spray"
+    },
+    "script": "kannada",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "roga",
+    "standard_kn": "ರೋಗ",
+    "standard_en": "disease",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "disease_pest"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "hula",
+    "standard_kn": "ಹುಳು",
+    "standard_en": "worm / larva / pest",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "disease_pest"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "hulu",
+    "standard_kn": "ಹುಳು",
+    "standard_en": "worm / larva / pest",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "disease_pest"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kida",
+    "standard_kn": "ಕೀಟ",
+    "standard_en": "insect",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "disease_pest"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": "Hindi/Deccani 'keeda'",
+    "status": "draft"
+  },
+  {
+    "term": "sorugu",
+    "standard_kn": "ಸೊರಗು ರೋಗ",
+    "standard_en": "wilt",
+    "type": "term",
+    "maps_to": {
+      "card_hint": [
+        "TUR-FUSARIUM-WILT",
+        "CHICKPEA-WILT"
+      ]
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ಸೊರಗು",
+    "standard_kn": "ಸೊರಗು ರೋಗ",
+    "standard_en": "wilt",
+    "type": "term",
+    "maps_to": {
+      "card_hint": [
+        "TUR-FUSARIUM-WILT",
+        "CHICKPEA-WILT"
+      ]
+    },
+    "script": "kannada",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ಒಣಗುತ್ತಿದೆ",
+    "standard_kn": "ಒಣಗುವುದು",
+    "standard_en": "drying",
+    "type": "term",
+    "maps_to": {
+      "symptom": "drying"
+    },
+    "script": "kannada",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "onagide",
+    "standard_kn": "ಒಣಗುವುದು",
+    "standard_en": "drying",
+    "type": "term",
+    "maps_to": {
+      "symptom": "drying"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ಹಳದಿ",
+    "standard_kn": "ಹಳದಿ",
+    "standard_en": "yellow",
+    "type": "term",
+    "maps_to": {
+      "symptom": "yellowing"
+    },
+    "script": "kannada",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "haladi",
+    "standard_kn": "ಹಳದಿ",
+    "standard_en": "yellow",
+    "type": "term",
+    "maps_to": {
+      "symptom": "yellowing"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ರಂಧ್ರ",
+    "standard_kn": "ರಂಧ್ರ",
+    "standard_en": "hole",
+    "type": "term",
+    "maps_to": {
+      "symptom": "holes"
+    },
+    "script": "kannada",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "tootu",
+    "standard_kn": "ರಂಧ್ರ",
+    "standard_en": "hole",
+    "type": "term",
+    "maps_to": {
+      "symptom": "holes"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": "ತೂತು",
+    "status": "draft"
+  },
+  {
+    "term": "ತೂತು",
+    "standard_kn": "ರಂಧ್ರ",
+    "standard_en": "hole",
+    "type": "term",
+    "maps_to": {
+      "symptom": "holes"
+    },
+    "script": "kannada",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "kayi koraka",
+    "standard_kn": "ಕಾಯಿ ಕೊರಕ",
+    "standard_en": "pod borer",
+    "type": "term",
+    "maps_to": {
+      "card_hint": [
+        "TUR-POD-BORER",
+        "CHICKPEA-POD-BORER"
+      ]
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "benki roga",
+    "standard_kn": "ಬೆಂಕಿ ರೋಗ",
+    "standard_en": "blast",
+    "type": "term",
+    "maps_to": {
+      "card_hint": [
+        "PADDY-BLAST"
+      ]
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "bele",
+    "standard_kn": "ಬೆಲೆ",
+    "standard_en": "price",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "price"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": "Note: 'bele' also means crop (ಬೆಳೆ) — disambiguate",
+    "status": "draft"
+  },
+  {
+    "term": "rate",
+    "standard_kn": "ಬೆಲೆ",
+    "standard_en": "price",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "price"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "dara",
+    "standard_kn": "ದರ",
+    "standard_en": "rate / price",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "price"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "mandi",
+    "standard_kn": "ಮಾರುಕಟ್ಟೆ",
+    "standard_en": "market",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "price"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ಮಳೆ",
+    "standard_kn": "ಮಳೆ",
+    "standard_en": "rain",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "weather"
+    },
+    "script": "kannada",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "male",
+    "standard_kn": "ಮಳೆ",
+    "standard_en": "rain",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "weather"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "yojane",
+    "standard_kn": "ಯೋಜನೆ",
+    "standard_en": "scheme",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "scheme"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "sahayadhana",
+    "standard_kn": "ಸಹಾಯಧನ",
+    "standard_en": "subsidy",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "scheme"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "subsidy",
+    "standard_kn": "ಸಹಾಯಧನ",
+    "standard_en": "subsidy",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "scheme"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "sala",
+    "standard_kn": "ಸಾಲ",
+    "standard_en": "loan",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "scheme",
+      "scheme_hint": [
+        "KA-ZERO-INTEREST-LOAN",
+        "C-KCC-MISS"
+      ]
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "vime",
+    "standard_kn": "ವಿಮೆ",
+    "standard_en": "insurance",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "scheme",
+      "scheme_hint": [
+        "C-PMFBY",
+        "KA-SAMRAKSHANE"
+      ]
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "parihara",
+    "standard_kn": "ಪರಿಹಾರ",
+    "standard_en": "compensation",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "scheme",
+      "scheme_hint": [
+        "KA-PARIHARA"
+      ]
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "honda",
+    "standard_kn": "ಕೃಷಿ ಹೊಂಡ",
+    "standard_en": "farm pond",
+    "type": "term",
+    "maps_to": {
+      "scheme_hint": [
+        "KA-KRISHI-BHAGYA"
+      ]
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "ekre",
+    "standard_kn": "ಎಕರೆ",
+    "standard_en": "acre",
+    "type": "term",
+    "maps_to": {
+      "unit": "acre"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "gunta",
+    "standard_kn": "ಗುಂಟೆ",
+    "standard_en": "gunta (1/40 acre)",
+    "type": "term",
+    "maps_to": {
+      "unit": "gunta"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "quintal",
+    "standard_kn": "ಕ್ವಿಂಟಲ್",
+    "standard_en": "quintal (100 kg)",
+    "type": "term",
+    "maps_to": {
+      "unit": "quintal"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": null,
+    "status": "draft"
+  },
+  {
+    "term": "visha",
+    "standard_kn": "ವಿಷ",
+    "standard_en": "poison",
+    "type": "term",
+    "maps_to": {
+      "intent_hint": "emergency_check"
+    },
+    "script": "latin",
+    "region": "ka",
+    "note": "Could be pesticide question OR poisoning — rules must check context",
+    "status": "draft"
+  }
 ]

@@ -3,12 +3,11 @@ import { notFound } from "next/navigation";
 import CardEditor from "@/app/admin/_components/CardEditor";
 import WorkflowPanel, { type PublishCheck } from "@/app/admin/_components/WorkflowPanel";
 import { cardTitle, isOverdue, todayIST } from "@/lib/admin/cards";
-import { formSchema, loadRegions } from "@/lib/admin/server";
+import { formSchema, loadRegions, loadRegistry, regionFor } from "@/lib/admin/server";
 import { requireAdmin } from "@/lib/db/admin-auth";
 import type { DiffEntry } from "@/lib/db/diff";
-import { CARD_TYPES, isCardType, isSample, type CardStatus, type PesticideRegistryEntry } from "@/lib/db/schemas";
-import { findMissingTranslations } from "@/lib/db/translations";
-import { checkChemical } from "@/lib/ladder/pesticide-check";
+import { publishProblems } from "@/lib/db/publish-checks";
+import { CARD_TYPES, isCardType, type CardStatus } from "@/lib/db/schemas";
 
 type Version = {
   version: number;
@@ -40,48 +39,28 @@ export default async function EditCardPage({ params }: PageProps<"/admin/cards/[
       .limit(50),
   ]);
   const versions = (versionsRes.data ?? []) as Version[];
-  const languages = regions.find((r) => r.code === card.region_code)?.languages.map((l) => l.code) ?? [];
+  const region = regionFor(regions, card.region_code);
+  const languages = region?.languages.map((l) => l.code) ?? [];
   const today = todayIST();
 
-  // Publish checks shown to the reviewer (the database enforces the same rules).
-  const checks: PublishCheck[] = [];
-  checks.push(
-    isSample(card.body)
-      ? { label: "Not a SAMPLE card", ok: false, detail: "Remove the SAMPLE warning label only after replacing all content with verified facts." }
-      : { label: "Not a SAMPLE card", ok: true },
-  );
-  const missing = findMissingTranslations(card.body, languages);
-  checks.push({
-    label: "All languages filled in",
-    ok: missing.length === 0,
-    detail: missing.length ? `${missing.length} text field(s) missing a translation` : undefined,
-  });
-  if (type === "disease") {
-    const { data: reg } = await supabase.from("pesticide_registry").select("*");
-    const registry: PesticideRegistryEntry[] = (reg ?? []).map((r) => ({
-      ref: r.ref,
-      active_ingredient: r.active_ingredient,
-      crop_slug: r.crop_slug,
-      pest_slug: r.pest_slug,
-      status: r.status,
-      region_code: r.region_code,
-      source: { title: r.source_title },
-      last_verified: r.last_verified,
-    }));
-    const body = card.body as { crop?: { slug?: string }; pest_slug?: string; ipm?: { chemical?: { active_ingredient: string; registry_ref: string }[] } };
-    for (const chem of body.ipm?.chemical ?? []) {
-      const res = checkChemical(registry, chem, {
-        crop_slug: body.crop?.slug ?? "",
-        pest_slug: body.pest_slug ?? "",
-        region_code: card.region_code,
-      });
-      checks.push({
-        label: `Chemical "${chem.active_ingredient}" allowed by the registry`,
-        ok: res.allowed,
-        detail: res.allowed ? undefined : res.reason,
-      });
+  // Publish checks shown to the reviewer (the database runs the same checks on publish).
+  const registry = type === "disease" ? await loadRegistry(supabase) : [];
+  const linked = new Map<string, CardStatus>();
+  if (type === "faq" || type === "decision_tree") {
+    for (const t of ["disease", "scheme"] as const) {
+      const { data } = await supabase.from(CARD_TYPES[t].table).select("slug, status");
+      for (const r of data ?? []) linked.set(r.slug as string, r.status as CardStatus);
     }
   }
+  const problems = publishProblems(type, card.slug, card.body, {
+    languages,
+    registry,
+    cardStatus: (cardId) => linked.get(cardId),
+    region_code: card.region_code,
+  });
+  const checks: PublishCheck[] = problems.length
+    ? problems.map((p) => ({ label: p, ok: false }))
+    : [{ label: "All publishing checks pass", ok: true }];
 
   return (
     <>
@@ -90,7 +69,7 @@ export default async function EditCardPage({ params }: PageProps<"/admin/cards/[
       </Link>
       <div>
         <p className="text-base font-semibold uppercase text-stone-600">
-          {CARD_TYPES[type].label} · {card.region_code} · {card.slug}
+          {CARD_TYPES[type].label} · {region?.name ?? card.region_code} · {card.slug}
         </p>
         <h1 className="text-3xl font-bold">{cardTitle(type, card.body)}</h1>
         <p className="text-xl text-stone-700">{cardTitle(type, card.body, "kn")}</p>
@@ -104,7 +83,7 @@ export default async function EditCardPage({ params }: PageProps<"/admin/cards/[
             typeLabel={CARD_TYPES[type].label}
             schema={formSchema(CARD_TYPES[type].body)}
             initialBody={card.body}
-            card={{ id: card.id, slug: card.slug, regionCode: card.region_code, status: card.status, version: card.version }}
+            card={{ id: card.id, slug: card.slug, regionCode: card.region_code ?? "*", status: card.status, version: card.version }}
             regions={regions}
           />
         </div>

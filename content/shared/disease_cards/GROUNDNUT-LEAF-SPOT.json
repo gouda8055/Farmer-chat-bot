@@ -1,0 +1,99 @@
+{
+  "card_id": "GROUNDNUT-LEAF-SPOT",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "groundnut",
+    "en": "Groundnut",
+    "kn": "ಶೇಂಗಾ",
+    "aliases": [
+      "shenga",
+      "kadalekayi",
+      "peanut"
+    ]
+  },
+  "name": {
+    "en": "Early and late leaf spot (tikka)",
+    "kn": "ಎಲೆ ಚುಕ್ಕೆ ರೋಗ (ಟಿಕ್ಕಾ)",
+    "scientific": "Cercospora arachidicola; Phaeoisariopsis personata",
+    "local_names": []
+  },
+  "cause": {
+    "type": "fungus",
+    "en": "Fungal leaf spots."
+  },
+  "seasons": [
+    "kharif",
+    "summer"
+  ],
+  "symptoms": [
+    {
+      "en": "Circular brown or black spots on leaves.",
+      "kn": "ಎಲೆಗಳ ಮೇಲೆ ದುಂಡನೆ ಕಂದು/ಕಪ್ಪು ಚುಕ್ಕೆ."
+    },
+    {
+      "en": "Leaves fall early.",
+      "kn": "ಎಲೆಗಳು ಬೇಗ ಉದುರುತ್ತವೆ."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Rotation with sorghum, pearl millet or maize.",
+        "kn": "ಜೋಳ, ಸಜ್ಜೆ, ಮೆಕ್ಕೆಜೋಳದೊಂದಿಗೆ ಪರಿವರ್ತನೆ.",
+        "source_ref": "ncipm_groundnut"
+      },
+      {
+        "en": "Intercropping",
+        "kn": "ಅಂತರ ಬೆಳೆ",
+        "source_ref": "ncipm_groundnut",
+        "dose_text": "3–6:1 ratio"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "oxyfluorfen on groundnut (crop use withdrawn 2023)",
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Groundnut tikka: round brown-black spots and early leaf fall. Rotate with sorghum, pearl millet or maize and intercrop; fungicide only as advised locally.",
+    "kn": "ಶೇಂಗಾ ಟಿಕ್ಕಾ: ದುಂಡನೆ ಕಂದು-ಕಪ್ಪು ಚುಕ್ಕೆ, ಎಲೆ ಬೇಗ ಉದುರುತ್ತದೆ. ಜೋಳ/ಸಜ್ಜೆ/ಮೆಕ್ಕೆಜೋಳದೊಂದಿಗೆ ಬೆಳೆ ಪರಿವರ್ತನೆ ಮಾಡಿ."
+  },
+  "sources": [
+    "ncipm_groundnut",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

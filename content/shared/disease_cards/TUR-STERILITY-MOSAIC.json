@@ -1,0 +1,105 @@
+{
+  "card_id": "TUR-STERILITY-MOSAIC",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "tur",
+    "en": "Pigeonpea / Red gram (tur)",
+    "kn": "ತೊಗರಿ",
+    "aliases": [
+      "togari",
+      "tur",
+      "arhar",
+      "redgram"
+    ]
+  },
+  "name": {
+    "en": "Sterility mosaic disease (SMD)",
+    "kn": "ಬಂಜೆ ರೋಗ (ನಂಜು ರೋಗ)",
+    "scientific": "Pigeonpea sterility mosaic virus",
+    "local_names": []
+  },
+  "cause": {
+    "type": "virus",
+    "en": "Virus spread by the eriophyid mite Aceria cajani."
+  },
+  "seasons": [
+    "kharif"
+  ],
+  "symptoms": [
+    {
+      "en": "Light-green mosaic pattern on small leaves.",
+      "kn": "ಸಣ್ಣ ಎಲೆಗಳ ಮೇಲೆ ತಿಳಿ ಹಸಿರು ಮಚ್ಚೆ (ಮೊಸಾಯಿಕ್)."
+    },
+    {
+      "en": "Plants become bushy and stunted.",
+      "kn": "ಗಿಡ ಪೊದೆಯಂತೆ, ಕುಳ್ಳಾಗಿ ಬೆಳೆಯುತ್ತದೆ."
+    },
+    {
+      "en": "Few or no flowers and pods ('green plague'); yield loss can reach 100%.",
+      "kn": "ಹೂವು-ಕಾಯಿ ಬಹಳ ಕಡಿಮೆ ಅಥವಾ ಇಲ್ಲವೇ ಇಲ್ಲ."
+    }
+  ],
+  "lookalikes": [
+    "TUR-FUSARIUM-WILT"
+  ],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Grow SMD-resistant varieties.",
+        "kn": "ನಿರೋಧಕ ತಳಿ ಬಳಸಿ.",
+        "source_ref": "uasr_pop"
+      },
+      {
+        "en": "Destroy volunteer and ratoon tur plants (mite reservoirs).",
+        "kn": "ತಾನಾಗಿ ಬೆಳೆದ ಮತ್ತು ಕೂಳೆ ತೊಗರಿ ಗಿಡ ನಾಶಮಾಡಿ.",
+        "source_ref": "smd_research"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false,
+        "note": "Acaricide for mite vector per POP"
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Sterility mosaic: bushy plants with small mottled leaves and no pods. It is spread by tiny mites. Grow resistant varieties, remove volunteer and ratoon tur plants, and control mites as per your agriculture office's advice.",
+    "kn": "ಬಂಜೆ ರೋಗ: ಗಿಡ ಪೊದೆಯಂತೆ, ಸಣ್ಣ ಮಚ್ಚೆ ಎಲೆಗಳು, ಕಾಯಿ ಬಿಡುವುದಿಲ್ಲ. ಇದು ಸೂಕ್ಷ್ಮ ನುಸಿಯಿಂದ ಹರಡುತ್ತದೆ. ನಿರೋಧಕ ತಳಿ ಬೆಳೆಯಿರಿ, ತಾನಾಗಿ ಬೆಳೆದ/ಕೂಳೆ ತೊಗರಿ ಗಿಡ ನಾಶಮಾಡಿ."
+  },
+  "sources": [
+    "smd_research",
+    "nk_pigeonpea_survey",
+    "uasr_pop"
+  ],
+  "notes": "Research trial (NOT for answers): imidacloprid 70 WS @ 5 g/kg seed + fenazaquin 5 EC @ 0.1% gave best control. Use only POP/CIB&RC-listed acaricide in answers.",
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

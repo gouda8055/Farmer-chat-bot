@@ -1,98 +1,169 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { findMissingTranslations, loadAllContent, loadRegion, planCardSeed } from "@/lib/db/content";
+import { findMissingTranslations, loadContent, planCardSeed, readiness, requiredLanguages } from "@/lib/db/content";
 
 const contentRoot = path.resolve(import.meta.dirname, "../content");
-const kaDir = path.join(contentRoot, "regions/ka");
+const pack = loadContent(contentRoot);
+const card = (id: string) => pack.cards.find((c) => c.id === id)!;
 
-function copyOfKa(): string {
-  const dir = path.join(mkdtempSync(path.join(tmpdir(), "content-")), "ka");
-  cpSync(kaDir, dir, { recursive: true });
+/** A throw-away copy of content/ that a test can break. */
+function copyOfContent(): string {
+  const dir = path.join(mkdtempSync(path.join(tmpdir(), "content-")), "content");
+  cpSync(contentRoot, dir, { recursive: true });
   return dir;
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- test helper edits arbitrary JSON
-const edit = (file: string, fn: (j: Record<string, any>) => void) => {
+const edit = (file: string, fn: (j: any) => void) => {
   const j = JSON.parse(readFileSync(file, "utf8"));
   fn(j);
   writeFileSync(file, JSON.stringify(j));
 };
 
-describe("content files", () => {
-  it("are all valid, with no errors or warnings", () => {
-    const regions = loadAllContent(contentRoot);
-    expect(regions.map((r) => r.code)).toEqual(["ka"]);
-    expect(regions[0].errors).toEqual([]);
-    expect(regions[0].warnings).toEqual([]);
+describe("the research content", () => {
+  it("loads with no errors", () => {
+    expect(pack.errors).toEqual([]);
   });
 
-  it("include 2 disease and 2 scheme cards for Karnataka, in Kannada and English", () => {
-    const ka = loadRegion(kaDir);
-    expect(ka.region?.languages.map((l) => l.code).sort()).toEqual(["en", "kn"]);
-    expect(ka.cards.filter((c) => c.type === "disease")).toHaveLength(2);
-    expect(ka.cards.filter((c) => c.type === "scheme")).toHaveLength(2);
+  it("has every region, with only Karnataka active", () => {
+    expect(pack.regions.map((r) => [r.code, r.status])).toEqual([
+      ["ap", "stub"],
+      ["ka", "active_draft"],
+      ["mh", "stub"],
+      ["tg", "stub"],
+      ["tn", "stub"],
+      ["up", "stub"],
+    ]);
   });
 
-  it("mark every sample card SAMPLE — NOT VERIFIED and as draft", () => {
-    for (const c of loadRegion(kaDir).cards) {
-      expect((c.body as { notice?: string }).notice).toBe("SAMPLE — NOT VERIFIED");
-      expect(c.status).toBe("draft");
-    }
+  it("has the expected amount of each kind of content", () => {
+    const count = (t: string) => pack.cards.filter((c) => c.type === t).length;
+    expect(count("disease")).toBe(69);
+    expect(count("scheme")).toBe(32);
+    expect(count("faq")).toBe(16);
+    expect(count("decision_tree")).toBe(4);
+    expect(pack.registry).toHaveLength(33);
+    expect(pack.crops).toHaveLength(21);
+    expect(pack.sources).toHaveLength(48);
+    expect(pack.gold).toHaveLength(40);
+  });
+
+  it("has no SAMPLE cards left", () => {
+    expect(pack.cards.filter((c) => JSON.stringify(c.body).includes("SAMPLE"))).toEqual([]);
+  });
+
+  it("approves no chemical yet: research entries all need a person to verify them", () => {
+    expect(pack.registry.filter((r) => r.status === "approved")).toEqual([]);
+  });
+
+  it("cannot publish any card until people review it", () => {
+    expect(readiness(pack).ready).toBe(0);
+  });
+});
+
+describe("converting the research format", () => {
+  it("turns a shared disease card into the standard shape", () => {
+    const c = card("PADDY-BLAST");
+    expect(c.type).toBe("disease");
+    expect(c.region_code).toBeNull();
+    const b = c.body as Record<string, unknown>;
+    expect(b.name).toEqual({ en: "Blast (leaf and neck)", kn: "ಬೆಂಕಿ ರೋಗ" });
+    expect(b.crop).toMatchObject({ id: "paddy", name: { en: "Paddy / Rice", kn: "ಭತ್ತ" } });
+    expect(b.etl).toEqual({ text: { en: "Spray at 1–2% neck infection (NRRI advisory)." }, source_ref: "nrri_advisory" });
+    expect(b.native_review).toEqual([{ language: "kn", status: "needs_native_review" }]);
+  });
+
+  it("works out the active ingredient of each chemical", () => {
+    const chem = (card("PADDY-BLAST").body as { ipm: { chemical: { ingredient: string; registry_ref: string }[] } }).ipm.chemical[0];
+    expect(chem).toMatchObject({ ingredient: "tricyclazole", registry_ref: "reg_tricyclazole" });
+  });
+
+  it("turns an FAQ into the standard shape", () => {
+    const f = card("FAQ-PMKISAN-AMOUNT");
+    expect(f.body).toMatchObject({
+      question: { en: "How much money do I get under PM-KISAN?" },
+      card_ids: ["C-PM-KISAN"],
+      sources: [],
+    });
+  });
+
+  it("gives decision trees the region of their folder", () => {
+    expect(card("TREE-TUR-WILTING").region_code).toBe("ka");
+  });
+
+  it("stores lexicon words in the region's main language", () => {
+    expect(pack.lexicon[0]).toMatchObject({ region_code: "ka", language: "kn", entry: { term: "togari", maps_to: { crop_id: "tur" } } });
+  });
+});
+
+describe("required languages", () => {
+  it("uses the region's languages for a regional card", () => {
+    expect(requiredLanguages(pack.regions, "mh").sort()).toEqual(["en", "hi", "mr"]);
+  });
+  it("uses only the active regions' languages for a shared card", () => {
+    expect(requiredLanguages(pack.regions, null).sort()).toEqual(["en", "kn"]);
   });
 });
 
 describe("content checks catch mistakes", () => {
-  it("a missing Kannada translation", () => {
-    const dir = copyOfKa();
-    edit(path.join(dir, "cards/disease/rice-blast.json"), (j) => delete j.body.names.kn);
-    expect(loadRegion(dir).errors).toContainEqual(
-      expect.objectContaining({ path: "body.names", message: "Missing translation: kn" }),
-    );
+  const diseaseFile = (dir: string) => path.join(dir, "shared/disease_cards/PADDY-BLAST.json");
+
+  it("a field nobody knows about (nothing is silently dropped)", () => {
+    const dir = copyOfContent();
+    edit(diseaseFile(dir), (j) => (j.surprise = 1));
+    expect(loadContent(dir).errors).toContainEqual(expect.objectContaining({ path: "surprise" }));
   });
 
-  it("a slug that does not match the file name", () => {
-    const dir = copyOfKa();
-    edit(path.join(dir, "cards/scheme/pmfby.json"), (j) => (j.slug = "crop-insurance"));
-    expect(loadRegion(dir).errors.map((e) => e.path)).toContain("slug");
+  it("a card ID that does not match the file name", () => {
+    const dir = copyOfContent();
+    edit(diseaseFile(dir), (j) => (j.card_id = "PADDY-BLAST-2"));
+    expect(loadContent(dir).errors.map((e) => e.message).join("\n")).toMatch(/must match the file name/);
   });
 
   it("broken JSON, with the file name", () => {
-    const dir = copyOfKa();
-    writeFileSync(path.join(dir, "cards/scheme/pmfby.json"), "{ not json");
-    expect(loadRegion(dir).errors[0]).toMatchObject({ file: expect.stringContaining("pmfby.json"), message: expect.stringContaining("Not valid JSON") });
+    const dir = copyOfContent();
+    writeFileSync(diseaseFile(dir), "{ not json");
+    expect(loadContent(dir).errors[0]).toMatchObject({
+      file: expect.stringContaining("PADDY-BLAST.json"),
+      message: expect.stringContaining("Not valid JSON"),
+    });
   });
 
-  it("a chemical whose registry entry is banned (warning: cannot be published)", () => {
-    const dir = copyOfKa();
-    edit(path.join(dir, "pesticide_registry.json"), (j) => {
-      (j as unknown as unknown[]).push({
-        ref: "tricyclazole-ban", active_ingredient: "tricyclazole", crop_slug: null, pest_slug: null,
-        status: "banned", region_code: null, source: { title: "test" }, last_verified: "2026-12-01",
-      });
-    });
-    expect(loadRegion(dir).warnings).toContainEqual(
-      expect.objectContaining({ path: "body.ipm.chemical.0", message: expect.stringContaining("banned") }),
+  it("a chemical pointing at a registry entry that does not exist", () => {
+    const dir = copyOfContent();
+    edit(diseaseFile(dir), (j) => (j.ipm.chemical[0].registry_ref = "reg_nothing"));
+    expect(loadContent(dir).errors).toContainEqual(
+      expect.objectContaining({ path: "ipm.chemical.0.registry_ref", message: expect.stringContaining("reg_nothing") }),
     );
   });
 
   it("an FAQ pointing at a card that does not exist", () => {
-    const dir = copyOfKa();
-    mkdirSync(path.join(dir, "cards/faq"));
-    writeFileSync(
-      path.join(dir, "cards/faq/what-is-blast.json"),
-      JSON.stringify({
-        type: "faq", slug: "what-is-blast", region_code: "ka",
-        body: {
-          questions: { en: ["what is blast"], kn: ["ಬೆಂಕಿ ರೋಗ ಏನು"] },
-          answer_display: { en: "x", kn: "x" }, answer_spoken: { en: "x", kn: "x" },
-          card_refs: [{ card_type: "disease", slug: "wheat-rust" }], tags: [],
-        },
-      }),
+    const dir = copyOfContent();
+    edit(path.join(dir, "regions/ka/faq_items.json"), (list) => (list[0].card_ids = ["C-NO-SUCH-SCHEME"]));
+    expect(loadContent(dir).errors).toContainEqual(
+      expect.objectContaining({ path: "card_ids.0", message: expect.stringContaining("C-NO-SUCH-SCHEME") }),
     );
-    expect(loadRegion(dir).errors).toContainEqual(
-      expect.objectContaining({ path: "body.card_refs.0", message: expect.stringContaining("wheat-rust") }),
-    );
+  });
+
+  it("an unknown source", () => {
+    const dir = copyOfContent();
+    edit(diseaseFile(dir), (j) => j.sources.push("made_up_source"));
+    expect(loadContent(dir).errors.map((e) => e.message)).toContainEqual(expect.stringContaining("made_up_source"));
+  });
+
+  it("the same card ID twice", () => {
+    const dir = copyOfContent();
+    edit(path.join(dir, "regions/ka/faq_items.json"), (list) => list.push(list[0]));
+    expect(loadContent(dir).errors.map((e) => e.message)).toContainEqual(expect.stringContaining("used twice"));
+  });
+
+  it("a missing Kannada translation is a warning, not an error", () => {
+    const dir = copyOfContent();
+    edit(diseaseFile(dir), (j) => delete j.symptoms[0].kn);
+    const result = loadContent(dir);
+    expect(result.errors).toEqual([]);
+    expect(result.warnings.filter((w) => w.file.includes("PADDY-BLAST")).map((w) => w.message).join()).toMatch(/kn/);
   });
 });
 
@@ -101,21 +172,24 @@ describe("findMissingTranslations", () => {
     const value = { a: { en: "x", kn: "y" }, list: [{ en: "only english" }], other: { slug: "x" } };
     expect(findMissingTranslations(value, ["en", "kn"])).toEqual([{ path: "list.0", missing: ["kn"] }]);
   });
+  it("does not mistake the native-review list for text", () => {
+    expect(findMissingTranslations({ native_review: [{ language: "kn", status: "reviewed" }] }, ["en", "kn"])).toEqual([]);
+  });
 });
 
-describe("seed plan", () => {
-  const body = { names: { en: "x" } };
+describe("import plan for one card", () => {
+  const body = { name: { en: "x" } };
   it("creates new cards", () => {
     expect(planCardSeed(null, body).action).toBe("create");
   });
   it("updates drafts that changed, with a diff", () => {
-    const plan = planCardSeed({ id: "1", status: "draft", version: 2, body: { names: { en: "old" } } }, body);
-    expect(plan).toEqual({ action: "update", id: "1", version: 2, diff: [{ path: "names.en", op: "changed", from: "old", to: "x" }] });
+    const plan = planCardSeed({ id: "1", status: "draft", version: 2, body: { name: { en: "old" } } }, body);
+    expect(plan).toEqual({ action: "update", id: "1", version: 2, diff: [{ path: "name.en", op: "changed", from: "old", to: "x" }] });
   });
   it("skips unchanged drafts", () => {
     expect(planCardSeed({ id: "1", status: "draft", version: 1, body }, body)).toEqual({ action: "skip", reason: "unchanged" });
   });
-  it("never overwrites reviewed or published cards", () => {
+  it("never overwrites reviewed, published or archived cards", () => {
     for (const status of ["reviewed", "published", "archived"] as const) {
       expect(planCardSeed({ id: "1", status, version: 3, body: {} }, body).action).toBe("skip");
     }

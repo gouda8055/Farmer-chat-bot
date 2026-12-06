@@ -1,0 +1,438 @@
+[
+  {
+    "registry_id": "ban_paraquat",
+    "active": "Paraquat dichloride",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "paraquat_ban_2026",
+    "note": "Final S.O. 5234(E) 22 Sep 2026; registrations cancelled. Treat as banned.",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_carbosulfan",
+    "active": "Carbosulfan",
+    "status": "draft_ban",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "carbosulfan_draft_2026",
+    "note": "Draft ban S.O. 4649(E) 21 Aug 2026 — never recommend.",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_dicofol",
+    "active": "Dicofol",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_dinocap",
+    "active": "Dinocap",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_methomyl",
+    "active": "Methomyl",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_monocrotophos",
+    "active": "Monocrotophos 36% SL",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": "Allowed only until existing stock expiry under 2023 order; bot must never recommend.",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_endosulfan",
+    "active": "Endosulfan",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": "Verify on CIB&RC list",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_phorate",
+    "active": "Phorate",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": "Verify on CIB&RC list",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_triazophos",
+    "active": "Triazophos",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": "Verify on CIB&RC list",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_methyl_parathion",
+    "active": "Methyl parathion",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": "Verify on CIB&RC list",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_dichlorvos",
+    "active": "Dichlorvos",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": "Verify on CIB&RC list",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "ban_phosphamidon",
+    "active": "Phosphamidon",
+    "status": "banned",
+    "scope": "all",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": "Verify on CIB&RC list",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "wd_carbofuran",
+    "active": "Carbofuran",
+    "status": "restricted",
+    "scope": "crop_uses_withdrawn",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": "All formulations except Carbofuran 3% CG stopped.",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "wd_malathion",
+    "active": "Malathion",
+    "status": "restricted",
+    "scope": "crop_uses_withdrawn",
+    "crops_allowed": [],
+    "crops_withdrawn": [
+      "jowar",
+      "sunflower",
+      "tomato",
+      "mango",
+      "grapes"
+    ],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "wd_quinalphos",
+    "active": "Quinalphos",
+    "status": "restricted",
+    "scope": "crop_uses_withdrawn",
+    "crops_allowed": [],
+    "crops_withdrawn": [
+      "jowar"
+    ],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "wd_mancozeb",
+    "active": "Mancozeb",
+    "status": "restricted",
+    "scope": "crop_uses_withdrawn",
+    "crops_allowed": [],
+    "crops_withdrawn": [
+      "guava",
+      "jowar",
+      "tapioca"
+    ],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "wd_oxyfluorfen",
+    "active": "Oxyfluorfen",
+    "status": "restricted",
+    "scope": "crop_uses_withdrawn",
+    "crops_allowed": [],
+    "crops_withdrawn": [
+      "potato",
+      "groundnut"
+    ],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "wd_dimethoate",
+    "active": "Dimethoate",
+    "status": "restricted",
+    "scope": "crop_uses_withdrawn",
+    "crops_allowed": [],
+    "crops_withdrawn": [
+      "raw-eaten fruits and vegetables"
+    ],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": "Withdrawn on fruits/vegetables eaten raw",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "wd_chlorpyriphos",
+    "active": "Chlorpyriphos",
+    "status": "restricted",
+    "scope": "crop_uses_withdrawn",
+    "crops_allowed": [],
+    "crops_withdrawn": [
+      "ber",
+      "citrus",
+      "tobacco"
+    ],
+    "order_ref": "insecticides_prohibition_2023",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "rs_glyphosate",
+    "active": "Glyphosate",
+    "status": "restricted",
+    "scope": "licensed_pco_only",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": "Glyphosate Restriction Order 2022 — only via licensed pest control operators.",
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "rs_aluminium_phosphide",
+    "active": "Aluminium phosphide",
+    "status": "restricted",
+    "scope": "pco_or_govt_only",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "rs_methyl_bromide",
+    "active": "Methyl bromide",
+    "status": "restricted",
+    "scope": "pco_or_govt_only",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "rs_captafol",
+    "active": "Captafol",
+    "status": "restricted",
+    "scope": "seed_dresser_only",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "rs_trifluralin",
+    "active": "Trifluralin",
+    "status": "restricted",
+    "scope": "wheat_only",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "rs_ddt",
+    "active": "DDT",
+    "status": "restricted",
+    "scope": "public_health_only",
+    "crops_allowed": [],
+    "crops_withdrawn": [],
+    "order_ref": "banned_list_wiki",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "reg_emamectin",
+    "active": "Emamectin benzoate 5 SG",
+    "status": "needs_verification",
+    "scope": "label_claims_to_check",
+    "crops_allowed": [
+      "cotton (pink bollworm) — to verify",
+      "maize (fall armyworm) — to verify"
+    ],
+    "crops_withdrawn": [],
+    "order_ref": "cibrc_major_uses",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "reg_spinetoram",
+    "active": "Spinetoram 11.7 SC",
+    "status": "needs_verification",
+    "scope": "label_claims_to_check",
+    "crops_allowed": [
+      "cotton — to verify",
+      "chilli (thrips) — to verify"
+    ],
+    "crops_withdrawn": [],
+    "order_ref": "cibrc_major_uses",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "reg_profenophos",
+    "active": "Profenophos 50 EC",
+    "status": "needs_verification",
+    "scope": "label_claims_to_check",
+    "crops_allowed": [
+      "cotton (pink bollworm) — to verify"
+    ],
+    "crops_withdrawn": [],
+    "order_ref": "cibrc_major_uses",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "reg_tricyclazole",
+    "active": "Tricyclazole 75 WP",
+    "status": "needs_verification",
+    "scope": "label_claims_to_check",
+    "crops_allowed": [
+      "paddy (blast) — to verify"
+    ],
+    "crops_withdrawn": [],
+    "order_ref": "cibrc_major_uses",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "reg_carbendazim",
+    "active": "Carbendazim 50 WP",
+    "status": "needs_verification",
+    "scope": "label_claims_to_check",
+    "crops_allowed": [
+      "paddy (blast) — to verify"
+    ],
+    "crops_withdrawn": [],
+    "order_ref": "cibrc_major_uses",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "reg_imidacloprid",
+    "active": "Imidacloprid 70 WS",
+    "status": "needs_verification",
+    "scope": "label_claims_to_check",
+    "crops_allowed": [
+      "jowar seed treatment (shoot fly) — to verify"
+    ],
+    "crops_withdrawn": [],
+    "order_ref": "cibrc_major_uses",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "reg_spinosad",
+    "active": "Spinosad 45 SC",
+    "status": "needs_verification",
+    "scope": "label_claims_to_check",
+    "crops_allowed": [
+      "maize (FAW) — to verify",
+      "chilli (thrips) — to verify"
+    ],
+    "crops_withdrawn": [],
+    "order_ref": "cibrc_major_uses",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  },
+  {
+    "registry_id": "reg_chlorantraniliprole",
+    "active": "Chlorantraniliprole 18.5 SC",
+    "status": "needs_verification",
+    "scope": "label_claims_to_check",
+    "crops_allowed": [
+      "maize (FAW) — to verify"
+    ],
+    "crops_withdrawn": [],
+    "order_ref": "cibrc_major_uses",
+    "note": null,
+    "cibrc_checked_on": null,
+    "verified": false
+  }
+]

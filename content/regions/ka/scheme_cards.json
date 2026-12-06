@@ -1,0 +1,810 @@
+[
+  {
+    "scheme_id": "KA-FRUITS",
+    "level": "state",
+    "department": "Dept of Agriculture, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "FRUITS farmer ID",
+      "kn": "ಫ್ರೂಟ್ಸ್ ರೈತ ಗುರುತು (FID)"
+    },
+    "aliases": [
+      "fruits",
+      "fid",
+      "farmer id"
+    ],
+    "summary": {
+      "en": "FRUITS is Karnataka's farmer ID system. You need it for most state benefits in agriculture, horticulture, sericulture, animal husbandry and MSP procurement. Register with Aadhaar and land details at your Raitha Samparka Kendra.",
+      "kn": "ಫ್ರೂಟ್ಸ್ ಕರ್ನಾಟಕದ ರೈತ ಗುರುತು ವ್ಯವಸ್ಥೆ. ಕೃಷಿ, ತೋಟಗಾರಿಕೆ, ರೇಷ್ಮೆ, ಪಶುಸಂಗೋಪನೆ ಮತ್ತು ಬೆಂಬಲ ಬೆಲೆ ಸೌಲಭ್ಯಗಳಿಗೆ ಇದು ಬೇಕು. ಆಧಾರ್ ಮತ್ತು ಜಮೀನು ವಿವರದೊಂದಿಗೆ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ನೋಂದಾಯಿಸಿ."
+    },
+    "benefits": [
+      {
+        "en": "Single farmer ID for DBT; as of Sept 2025: 1.01 crore farmers registered, 71 DBT schemes",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Every Karnataka farmer"
+    ],
+    "documents": [
+      "Aadhaar",
+      "Land records (RTC)",
+      "Bank details"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Register at fruits.karnataka.gov.in or the hobli RSK"
+      ]
+    },
+    "portal_url": "https://fruits.karnataka.gov.in",
+    "helpline": "1800 425 3553",
+    "status": "active",
+    "confidence": "high",
+    "conflicts": [],
+    "sources": [
+      "fruits_portal"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-RSK",
+    "level": "state",
+    "department": "Dept of Agriculture, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Raitha Samparka Kendra (RSK)",
+      "kn": "ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ"
+    },
+    "aliases": [
+      "rsk",
+      "raitha samparka"
+    ],
+    "summary": {
+      "en": "Raitha Samparka Kendras are hobli-level agriculture offices for seeds, inputs, scheme applications and FRUITS corrections.",
+      "kn": "ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರಗಳು ಹೋಬಳಿ ಮಟ್ಟದ ಕೃಷಿ ಕಚೇರಿಗಳು: ಬೀಜ, ಪರಿಕರ, ಯೋಜನೆ ಅರ್ಜಿ, ಫ್ರೂಟ್ಸ್ ತಿದ್ದುಪಡಿ."
+    },
+    "benefits": [
+      {
+        "en": "Hobli extension office: inputs, applications, FRUITS corrections",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "All farmers"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Visit your hobli RSK"
+      ]
+    },
+    "portal_url": null,
+    "helpline": "1800 425 3553",
+    "status": "active",
+    "confidence": "high",
+    "conflicts": [],
+    "sources": [
+      "fruits_portal"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-ZERO-INTEREST-LOAN",
+    "level": "state",
+    "department": "Dept of Cooperation, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Zero-interest crop loan (cooperatives)",
+      "kn": "ಬಡ್ಡಿರಹಿತ ಬೆಳೆ ಸಾಲ"
+    },
+    "aliases": [
+      "interest free loan",
+      "0% loan",
+      "pacs loan"
+    ],
+    "summary": {
+      "en": "Through PACS and DCC banks, Karnataka gives short-term crop loans at 0% interest, up to ₹5 lakh, if repaid on time. Medium and long-term loans are at 3%. Confirm current limits at your PACS.",
+      "kn": "ಪಿಎಸಿಎಸ್ ಮತ್ತು ಡಿಸಿಸಿ ಬ್ಯಾಂಕುಗಳ ಮೂಲಕ ₹5 ಲಕ್ಷದವರೆಗೆ 0% ಬಡ್ಡಿಯ ಅಲ್ಪಾವಧಿ ಬೆಳೆ ಸಾಲ; ಮಧ್ಯಮ/ದೀರ್ಘಾವಧಿ ಸಾಲಕ್ಕೆ 3%. ನಿಮ್ಮ ಸಂಘದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+    },
+    "benefits": [
+      {
+        "en": "Short-term crop loan up to ₹5 lakh at 0%",
+        "amounts": [
+          {
+            "value": 500000,
+            "unit": "INR"
+          },
+          {
+            "value": 0,
+            "unit": "percent"
+          }
+        ]
+      },
+      {
+        "en": "Medium/long-term loan up to ₹15 lakh at 3% (2023 budget)",
+        "amounts": [
+          {
+            "value": 1500000,
+            "unit": "INR"
+          },
+          {
+            "value": 3,
+            "unit": "percent"
+          }
+        ]
+      },
+      {
+        "en": "2026-27 target: ₹30,000 crore to 38 lakh farmers",
+        "amounts": [
+          {
+            "value": 30000,
+            "unit": "INR crore"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "PACS members",
+      "Repayment within due date"
+    ],
+    "documents": [
+      "Aadhaar",
+      "RTC",
+      "FRUITS ID",
+      "Bank passbook"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Apply at your PACS / DCC bank"
+      ]
+    },
+    "portal_url": "https://sahakarasindhu.karnataka.gov.in",
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [
+      {
+        "field": "limits",
+        "values": [
+          "₹3 lakh / ₹10 lakh (Sahakara Sindhu page)",
+          "₹5 lakh / ₹15 lakh (2023 budget, secondary reports)"
+        ],
+        "resolution": "Say 'confirm at your PACS'"
+      }
+    ],
+    "sources": [
+      "sahakara_sindhu",
+      "ka_budget_2026"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-KRISHI-BHAGYA",
+    "level": "state",
+    "department": "Dept of Agriculture, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Krishi Bhagya",
+      "kn": "ಕೃಷಿ ಭಾಗ್ಯ"
+    },
+    "aliases": [
+      "farm pond",
+      "krishi honda"
+    ],
+    "summary": {
+      "en": "Krishi Bhagya supports farm ponds (krishi honda), lining, pump sets, micro-irrigation and fencing. Subsidy is reported as 80% for general and 90% for SC/ST farmers. Apply at your Raitha Samparka Kendra with your FRUITS ID.",
+      "kn": "ಕೃಷಿ ಭಾಗ್ಯ ಯೋಜನೆಯಲ್ಲಿ ಕೃಷಿ ಹೊಂಡ, ಲೈನಿಂಗ್, ಪಂಪ್‌ಸೆಟ್, ಹನಿ ನೀರಾವರಿ, ಬೇಲಿಗೆ ಸಹಾಯಧನ. ಸಾಮಾನ್ಯರಿಗೆ 80%, ಪ.ಜಾ/ಪ.ಪಂ ರೈತರಿಗೆ 90% ಎಂದು ವರದಿಯಾಗಿದೆ. ಫ್ರೂಟ್ಸ್ ಐಡಿಯೊಂದಿಗೆ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ."
+    },
+    "benefits": [
+      {
+        "en": "Subsidy 80% general / 90% SC-ST (secondary reports); pump sets reportedly capped at 50%",
+        "amounts": [
+          {
+            "value": 80,
+            "unit": "percent"
+          },
+          {
+            "value": 90,
+            "unit": "percent"
+          },
+          {
+            "value": 50,
+            "unit": "percent"
+          }
+        ]
+      },
+      {
+        "en": "2026-27 budget cites 32,138 ponds at ₹363 crore",
+        "amounts": [
+          {
+            "value": 363,
+            "unit": "INR crore"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "Karnataka farmer with enough land for the pond size",
+      "No farm pond availed in the last 4–5 years (sources differ)"
+    ],
+    "documents": [
+      "Aadhaar",
+      "RTC",
+      "Bank passbook",
+      "FRUITS ID"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Apply at RSK / taluk agriculture office"
+      ]
+    },
+    "portal_url": null,
+    "helpline": "1800 425 3553",
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [
+      {
+        "field": "lookback_years",
+        "values": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "field": "subsidy_percent",
+        "note": "From secondary sources — verify 2026-27 guidelines"
+      }
+    ],
+    "sources": [
+      "krishi_bhagya_sec",
+      "ka_budget_2026"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-RAITHA-SIRI",
+    "level": "state",
+    "department": "Dept of Agriculture, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Raitha Siri (millet incentive)",
+      "kn": "ರೈತ ಸಿರಿ"
+    },
+    "aliases": [
+      "millet incentive",
+      "siridhanya"
+    ],
+    "summary": {
+      "en": "Raitha Siri gives ₹10,000 per hectare to farmers growing minor millets, up to 2 hectares, paid based on the crop survey and FRUITS registration.",
+      "kn": "ರೈತ ಸಿರಿ ಯೋಜನೆಯಲ್ಲಿ ಸಿರಿಧಾನ್ಯ ಬೆಳೆಯುವ ರೈತರಿಗೆ ಹೆಕ್ಟೇರಿಗೆ ₹10,000, ಗರಿಷ್ಠ 2 ಹೆಕ್ಟೇರ್‌ವರೆಗೆ, ಬೆಳೆ ಸಮೀಕ್ಷೆ ಮತ್ತು ಫ್ರೂಟ್ಸ್ ಆಧಾರದ ಮೇಲೆ."
+    },
+    "benefits": [
+      {
+        "en": "₹10,000 per ha for minor millets, up to 2 ha",
+        "amounts": [
+          {
+            "value": 10000,
+            "unit": "INR",
+            "per": "ha"
+          },
+          {
+            "value": 2,
+            "unit": "ha",
+            "label": "max area"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "Minor millet growers registered in FRUITS",
+      "Crop recorded in crop survey"
+    ],
+    "documents": [
+      "FRUITS ID"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Automatic via crop survey + FRUITS; check at RSK"
+      ]
+    },
+    "portal_url": null,
+    "helpline": "1800 425 3553",
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [],
+    "sources": [
+      "raitha_siri_dh"
+    ],
+    "notes": "Current allocation unverified",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-RAITHA-VIDYA-NIDHI",
+    "level": "state",
+    "department": "Dept of Agriculture, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "CM Raitha Vidya Nidhi (scholarship)",
+      "kn": "ಮುಖ್ಯಮಂತ್ರಿ ರೈತ ವಿದ್ಯಾನಿಧಿ"
+    },
+    "aliases": [
+      "scholarship",
+      "vidya nidhi"
+    ],
+    "summary": {
+      "en": "Raitha Vidya Nidhi was a scholarship for farmers' children after SSLC. Its current status is unclear — reports say it was dropped after 2023, and farmers demanded its restoration in December 2026. Please check on the State Scholarship Portal.",
+      "kn": "ರೈತ ವಿದ್ಯಾನಿಧಿ ರೈತರ ಮಕ್ಕಳಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನವಾಗಿತ್ತು. ಈಗಿನ ಸ್ಥಿತಿ ಸ್ಪಷ್ಟವಿಲ್ಲ. ರಾಜ್ಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+    },
+    "benefits": [
+      {
+        "en": "Scholarship ₹2,000–11,000 per year (when active)",
+        "amounts": [
+          {
+            "value": 2000,
+            "unit": "INR",
+            "per": "year"
+          },
+          {
+            "value": 11000,
+            "unit": "INR",
+            "per": "year"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "Parent registered in FRUITS",
+      "Student studying in Karnataka after SSLC"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Via State Scholarship Portal (SSP)"
+      ]
+    },
+    "portal_url": "https://ssp.karnataka.gov.in",
+    "helpline": null,
+    "status": "uncertain",
+    "confidence": "low",
+    "conflicts": [
+      {
+        "field": "status",
+        "values": [
+          "active (2026-27 cycle per one source)",
+          "dropped after 2023 per others"
+        ],
+        "resolution": "Report as uncertain"
+      }
+    ],
+    "sources": [
+      "rvn_status"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-GANGA-KALYANA",
+    "level": "state",
+    "department": "Development corporations, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Ganga Kalyana (borewells)",
+      "kn": "ಗಂಗಾ ಕಲ್ಯಾಣ"
+    },
+    "aliases": [
+      "borewell",
+      "ganga kalyana"
+    ],
+    "summary": {
+      "en": "Ganga Kalyana provides free borewells with pumps to eligible SC/ST, backward class and minority farmers through development corporations. Its current status is unclear — check with the relevant corporation.",
+      "kn": "ಗಂಗಾ ಕಲ್ಯಾಣ ಯೋಜನೆಯಲ್ಲಿ ಅರ್ಹ ರೈತರಿಗೆ ಅಭಿವೃದ್ಧಿ ನಿಗಮಗಳ ಮೂಲಕ ಉಚಿತ ಕೊಳವೆಬಾವಿ. ಈಗಿನ ಸ್ಥಿತಿಗೆ ಸಂಬಂಧಿಸಿದ ನಿಗಮವನ್ನು ಸಂಪರ್ಕಿಸಿ."
+    },
+    "benefits": [
+      {
+        "en": "Borewell + pump; unit cost varies (e.g., minorities corporation ₹3.75 lakh in 5 low-water districts, ₹2.25 lakh elsewhere)",
+        "amounts": [
+          {
+            "value": 375000,
+            "unit": "INR"
+          },
+          {
+            "value": 225000,
+            "unit": "INR"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "Category-specific (SC/ST, backward classes, minorities)"
+    ],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Apply via the respective development corporation portal"
+      ]
+    },
+    "portal_url": "https://kmdc.karnataka.gov.in/31/ganga-kalyana-schmeme/en",
+    "helpline": null,
+    "status": "uncertain",
+    "confidence": "low",
+    "conflicts": [],
+    "sources": [
+      "ganga_kalyana_kmdc"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-PARIHARA",
+    "level": "state",
+    "department": "Revenue Dept, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Crop loss compensation (Parihara input subsidy)",
+      "kn": "ಬೆಳೆ ಹಾನಿ ಪರಿಹಾರ"
+    },
+    "aliases": [
+      "parihara",
+      "crop loss",
+      "bara parihara",
+      "drought relief"
+    ],
+    "summary": {
+      "en": "When drought or floods are declared, farmers whose crop is recorded in the crop survey get input subsidy under SDRF/NDRF norms, sometimes with a state top-up. Check the beneficiary list on the Parihara portal or at your RSK or tahsildar office.",
+      "kn": "ಬರ ಅಥವಾ ಪ್ರವಾಹ ಘೋಷಣೆಯಾದಾಗ ಬೆಳೆ ಸಮೀಕ್ಷೆಯಲ್ಲಿ ದಾಖಲಾದ ರೈತರಿಗೆ ಪರಿಹಾರ ಸಿಗುತ್ತದೆ. ಪರಿಹಾರ ಪೋರ್ಟಲ್, ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಅಥವಾ ತಹಶೀಲ್ದಾರ್ ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+    },
+    "benefits": [
+      {
+        "en": "SDRF/NDRF: ₹8,500/ha rainfed, ₹17,000/ha irrigated, ₹22,500/ha perennial (max 2 ha)",
+        "amounts": [
+          {
+            "value": 8500,
+            "unit": "INR",
+            "per": "ha"
+          },
+          {
+            "value": 17000,
+            "unit": "INR",
+            "per": "ha"
+          },
+          {
+            "value": 22500,
+            "unit": "INR",
+            "per": "ha"
+          }
+        ]
+      },
+      {
+        "en": "2025 floods: state top-up of ₹8,500/ha (₹1,033.6 crore to 14.24 lakh farmers)",
+        "amounts": [
+          {
+            "value": 8500,
+            "unit": "INR",
+            "per": "ha"
+          }
+        ]
+      },
+      {
+        "en": "2026 drought: up to ₹5,000 per eligible farmer announced (wording varies)",
+        "amounts": [
+          {
+            "value": 5000,
+            "unit": "INR",
+            "per": "farmer"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      "Crop recorded in crop survey",
+      "FRUITS ID",
+      "Taluk declared calamity-affected"
+    ],
+    "documents": [
+      "FRUITS ID"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Automatic list; check status on Parihara portal / RSK / tahsildar"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [
+      {
+        "field": "drought_2026_amount",
+        "note": "'up to ₹5,000' vs '₹5,000 per farmer' wording differs"
+      }
+    ],
+    "sources": [
+      "parihara_topup_2025",
+      "drought_relief_2026"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-SAMRAKSHANE",
+    "level": "state",
+    "department": "Dept of Agriculture, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Samrakshane (PMFBY in Karnataka)",
+      "kn": "ಸಂರಕ್ಷಣೆ ಪೋರ್ಟಲ್"
+    },
+    "aliases": [
+      "samrakshane",
+      "bele vime"
+    ],
+    "summary": {
+      "en": "In Karnataka, crop insurance (PMFBY) enrolment and claim status are handled through the Samrakshane portal, banks and CSCs.",
+      "kn": "ಕರ್ನಾಟಕದಲ್ಲಿ ಬೆಳೆ ವಿಮೆ ನೋಂದಣಿ ಮತ್ತು ಕ್ಲೇಮ್ ಸ್ಥಿತಿ ಸಂರಕ್ಷಣೆ ಪೋರ್ಟಲ್ ಮೂಲಕ."
+    },
+    "benefits": [
+      {
+        "en": "State portal for PMFBY enrolment and claims",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "As PMFBY"
+    ],
+    "documents": [
+      "As PMFBY"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Use samrakshane.karnataka.gov.in, bank or CSC"
+      ]
+    },
+    "portal_url": "https://samrakshane.karnataka.gov.in",
+    "helpline": "14447",
+    "status": "active",
+    "confidence": "high",
+    "conflicts": [],
+    "sources": [
+      "samrakshane"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-MECHANISATION",
+    "level": "state",
+    "department": "Dept of Agriculture, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Farm mechanisation & micro-irrigation (state)",
+      "kn": "ಕೃಷಿ ಯಾಂತ್ರೀಕರಣ ಮತ್ತು ಹನಿ ನೀರಾವರಿ"
+    },
+    "aliases": [
+      "tractor subsidy",
+      "machinery",
+      "drip"
+    ],
+    "summary": {
+      "en": "Karnataka gives subsidy on farm machinery and micro-irrigation through Raitha Samparka Kendras. The 2026-27 budget targets machinery for 3 lakh farmers.",
+      "kn": "ಕೃಷಿ ಯಂತ್ರ ಮತ್ತು ಹನಿ ನೀರಾವರಿಗೆ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದ ಮೂಲಕ ಸಹಾಯಧನ."
+    },
+    "benefits": [
+      {
+        "en": "2026-27 budget: machinery to 3 lakh farmers; drip to 2 lakh farmers (one report says 7 lakh)",
+        "amounts": []
+      }
+    ],
+    "eligibility": [
+      "Karnataka farmers with FRUITS ID"
+    ],
+    "documents": [
+      "Aadhaar",
+      "RTC",
+      "FRUITS ID",
+      "Bank passbook",
+      "Quotation"
+    ],
+    "how_to_apply": {
+      "steps": [
+        "Apply at RSK"
+      ]
+    },
+    "portal_url": null,
+    "helpline": "1800 425 3553",
+    "status": "active",
+    "confidence": "medium",
+    "conflicts": [
+      {
+        "field": "drip_target",
+        "values": [
+          "2 lakh",
+          "7 lakh"
+        ]
+      }
+    ],
+    "sources": [
+      "ka_budget_2026"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-BUDGET-2026-NEW",
+    "level": "state",
+    "department": "Govt of Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "New schemes announced in Karnataka Budget 2026-27",
+      "kn": "ಕರ್ನಾಟಕ ಬಜೆಟ್ 2026-27 ಹೊಸ ಯೋಜನೆಗಳು"
+    },
+    "aliases": [
+      "krishi vistara",
+      "sasya sanjeevini",
+      "millet hub"
+    ],
+    "summary": {
+      "en": "The 2026-27 budget announced new programmes such as CM Krishi Vistara, Sasya Sanjeevini, Vasudhamruta, a Millet Hub and an AI upgrade of the Raitha call centre. Implementation details are not yet confirmed.",
+      "kn": "2026-27 ಬಜೆಟ್‌ನಲ್ಲಿ ಮುಖ್ಯಮಂತ್ರಿ ಕೃಷಿ ವಿಸ್ತಾರ, ಸಸ್ಯ ಸಂಜೀವಿನಿ, ವಸುಧಾಮೃತ, ಸಿರಿಧಾನ್ಯ ಹಬ್ ಮುಂತಾದ ಹೊಸ ಕಾರ್ಯಕ್ರಮಗಳ ಘೋಷಣೆ. ಅನುಷ್ಠಾನ ವಿವರ ಇನ್ನೂ ಖಚಿತವಿಲ್ಲ."
+    },
+    "benefits": [
+      {
+        "en": "CM Krishi Vistara ₹100 crore over 3 years; 25% subsidy on sheep/goat and cow/buffalo for 10,000 beneficiaries each in Belagavi and Kalaburagi divisions",
+        "amounts": [
+          {
+            "value": 100,
+            "unit": "INR crore"
+          },
+          {
+            "value": 25,
+            "unit": "percent"
+          }
+        ]
+      }
+    ],
+    "eligibility": [],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Contact the relevant department"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "announced",
+    "confidence": "low",
+    "conflicts": [],
+    "sources": [
+      "ka_budget_2026"
+    ],
+    "notes": "Split into separate cards once guidelines are issued. Government changed in June 2026; schemes may be re-scoped. Never name politicians in answers.",
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "scheme_id": "KA-BHOOCHETANA",
+    "level": "state",
+    "department": "Dept of Agriculture, Karnataka",
+    "region_codes": [
+      "ka"
+    ],
+    "name": {
+      "en": "Bhoochetana",
+      "kn": "ಭೂಚೇತನ"
+    },
+    "aliases": [
+      "bhoochetana"
+    ],
+    "summary": {
+      "en": "Bhoochetana was a soil micronutrient programme with ICRISAT from 2009. It is not known to be running now; use the Soil Health Card for soil testing.",
+      "kn": "ಭೂಚೇತನ 2009ರಿಂದ ಇಕ್ರಿಸ್ಯಾಟ್ ಜೊತೆ ನಡೆದ ಮಣ್ಣು ಪೋಷಕಾಂಶ ಕಾರ್ಯಕ್ರಮ. ಈಗ ನಡೆಯುತ್ತಿರುವುದು ತಿಳಿದಿಲ್ಲ."
+    },
+    "benefits": [
+      {
+        "en": "Historical programme",
+        "amounts": []
+      }
+    ],
+    "eligibility": [],
+    "documents": [],
+    "how_to_apply": {
+      "steps": [
+        "Use Soil Health Card instead"
+      ]
+    },
+    "portal_url": null,
+    "helpline": null,
+    "status": "discontinued",
+    "confidence": "low",
+    "conflicts": [],
+    "sources": [
+      "ka_budget_2026"
+    ],
+    "notes": null,
+    "review_cycle_days": 30,
+    "status_workflow": "draft",
+    "version": 1,
+    "reviewer": null,
+    "last_verified": null,
+    "kn_status": "draft_needs_native_review"
+  }
+]

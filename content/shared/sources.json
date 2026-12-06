@@ -1,0 +1,295 @@
+[
+  {
+    "id": "uasr_pop",
+    "title": "UAS Raichur Package of Practices (Kannada/English) — primary for NE/N dry zones",
+    "url": "https://uasraichur.edu.in",
+    "type": "package_of_practices",
+    "note": "Obtain current edition; page numbers to be filled during curation"
+  },
+  {
+    "id": "uasd_pop",
+    "title": "UAS Dharwad Package of Practices",
+    "url": "https://uasd.edu",
+    "type": "package_of_practices"
+  },
+  {
+    "id": "uasb_pop",
+    "title": "UAS Bangalore Package of Practices",
+    "url": "https://uasbangalore.edu.in",
+    "type": "package_of_practices"
+  },
+  {
+    "id": "cibrc_major_uses",
+    "title": "CIB&RC — Major Uses of Pesticides (registered label claims)",
+    "url": "https://ppqs.gov.in/divisions/cib-rc/major-uses-of-pesticides",
+    "type": "regulatory"
+  },
+  {
+    "id": "niphm_redgram",
+    "title": "NIPHM AESA-based IPM package — Red gram",
+    "url": "https://niphm.gov.in/IPMPackages/Redgram.pdf",
+    "type": "ipm_package",
+    "note": "2014-era package; re-check chemicals against current CIB&RC list"
+  },
+  {
+    "id": "niphm_rice",
+    "title": "NIPHM AESA-based IPM package — Rice",
+    "url": "https://niphm.gov.in/IPMPackages/Rice.pdf",
+    "type": "ipm_package"
+  },
+  {
+    "id": "niphm_chickpea",
+    "title": "NIPHM AESA-based IPM package — Chickpea",
+    "url": "https://niphm.gov.in/IPMPackages/Chickpea.pdf",
+    "type": "ipm_package"
+  },
+  {
+    "id": "cicr_advisory_2026",
+    "title": "ICAR-CICR Weekly Advisory for Cotton, 27 Aug–2 Sep 2026",
+    "url": "https://cicr.org.in/wp-content/uploads/2026/08/XII__Weekly_Advisory_for_Cotton_27th_Aug-to-02nd-Sep2026.pdf",
+    "type": "advisory"
+  },
+  {
+    "id": "nrri_advisory",
+    "title": "ICAR-NRRI (CRRI) agro-advisory, Nov 2019",
+    "url": "https://icar-crri.in/wp-content/uploads/2019/11/AAS_Nov-2019_1st-Fortnight-Final-English.pdf",
+    "type": "advisory"
+  },
+  {
+    "id": "vikaspedia_faw",
+    "title": "Vikaspedia — Identification and management of fall armyworm (reproducing ICAR/DAC&FW advisory)",
+    "url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-cerels/identification-and-management-of-fall-armyworm?lgn=en",
+    "type": "advisory"
+  },
+  {
+    "id": "cabi_thrips_parvispinus",
+    "title": "CABI PlantwisePlus — Thrips parvispinus on chilli (citing ICAR-NBAIR)",
+    "url": "https://plantwiseplusknowledgebank.org/doi/10.1079/pwkb.20247800125",
+    "type": "factsheet"
+  },
+  {
+    "id": "ncipm_groundnut",
+    "title": "NCIPM IPM for groundnut",
+    "url": "https://www.bombaysuperseeds.com/pdf/IPM_Groundnut.pdf",
+    "type": "ipm_package"
+  },
+  {
+    "id": "kvk_kalaburagi_tur",
+    "title": "Adoption of improved crop management practices for pigeonpea, Kalaburagi (UAS Raichur/KVK field study)",
+    "url": "https://www.researchgate.net/publication/323130045",
+    "type": "research"
+  },
+  {
+    "id": "nk_pigeonpea_survey",
+    "title": "Spatial distribution of pigeonpea diseases across north Karnataka (Plant Archives)",
+    "url": "http://www.plantarchives.org/article/50-%20Spatial%20distribution%20of%20pigeonpea%20diseases%20and%20their%20incidences%20across%20major%20pigeonpea%20growing%20districts%20of%20North%20Karnataka,%20India.pdf",
+    "type": "research"
+  },
+  {
+    "id": "smd_research",
+    "title": "Management of sterility mosaic disease of pigeonpea (research paper)",
+    "url": "https://www.researchgate.net/publication/292414150",
+    "type": "research"
+  },
+  {
+    "id": "sorghum_ipm_review",
+    "title": "Integrated Pest Management in Sorghum (review)",
+    "url": "https://www.researchgate.net/publication/396918656_Integrated_Pest_Management_in_Sorghum",
+    "type": "research"
+  },
+  {
+    "id": "insecticides_prohibition_2023",
+    "title": "Insecticides (Prohibition) Order 2023, S.O. 4294(E), 29 Sep 2023",
+    "url": "https://egazette.gov.in",
+    "type": "gazette"
+  },
+  {
+    "id": "paraquat_ban_2026",
+    "title": "Banning of Paraquat Dichloride Order, S.O. 5234(E), 22 Sep 2026 (draft S.O. 3800(E), 10 Jul 2026)",
+    "url": "https://egazette.gov.in",
+    "type": "gazette",
+    "note": "Reported via secondary sources; confirm on egazette"
+  },
+  {
+    "id": "carbosulfan_draft_2026",
+    "title": "Draft Banning of Carbosulfan Order, S.O. 4649(E), 21 Aug 2026",
+    "url": "https://egazette.gov.in",
+    "type": "gazette",
+    "note": "Draft; treat as not recommended"
+  },
+  {
+    "id": "banned_list_wiki",
+    "title": "List of banned and restricted pesticides in India (compiled list; verify each entry on CIB&RC)",
+    "url": "https://en.wikipedia.org/wiki/List_of_banned_and_restricted_pesticides_in_India",
+    "type": "secondary"
+  },
+  {
+    "id": "mohanty_2016",
+    "title": "Mohanty et al. 2016 — Using deep learning for image-based plant disease detection",
+    "url": "https://arxiv.org/pdf/1604.03169",
+    "type": "research"
+  },
+  {
+    "id": "farmer_chat_paper",
+    "title": "Farmer.Chat evaluation (Digital Green), arXiv 2409.08916",
+    "url": "https://arxiv.org/html/2409.08916v1",
+    "type": "research"
+  },
+  {
+    "id": "pmkisan_portal",
+    "title": "PM-KISAN portal",
+    "url": "https://pmkisan.gov.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "pib_pmkisan_23",
+    "title": "PM-KISAN 23rd instalment release, 20 Jun 2026 (Rural Voice)",
+    "url": "https://eng.ruralvoice.in/latest-news/pm-modi-releases-23rd-pm-kisan-installment-rs-18880-crore-transferred-to-9.44-crore-farmers.html",
+    "type": "news"
+  },
+  {
+    "id": "pib_kisan_emitra",
+    "title": "PIB — Kisan e-Mitra",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2117392",
+    "type": "press_release"
+  },
+  {
+    "id": "pmfby_portal",
+    "title": "PMFBY portal",
+    "url": "https://pmfby.gov.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "samrakshane",
+    "title": "Karnataka Samrakshane crop insurance portal",
+    "url": "https://samrakshane.karnataka.gov.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "prs_budget_2025",
+    "title": "PRS — Union Budget 2025-26 analysis",
+    "url": "https://prsindia.org/budgets/parliament/union-budget-2025-26-analysis",
+    "type": "analysis"
+  },
+  {
+    "id": "pmkusum_portal",
+    "title": "PM-KUSUM portal (MNRE)",
+    "url": "https://pmkusum.mnre.gov.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "shc_portal",
+    "title": "Soil Health Card portal",
+    "url": "https://soilhealth.dac.gov.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "enam_portal",
+    "title": "e-NAM portal",
+    "url": "https://enam.gov.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "aif_portal",
+    "title": "Agriculture Infrastructure Fund portal",
+    "url": "https://agriinfra.dac.gov.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "maandhan_portal",
+    "title": "PM Kisan Maan-Dhan portal",
+    "url": "https://maandhan.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "smam_portal",
+    "title": "Farm mechanisation portal",
+    "url": "https://agrimachinery.nic.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "bharat_vistaar",
+    "title": "Bharat-VISTAAR launch (Channel IAM, 18 Feb 2026)",
+    "url": "https://en.channeliam.com/2026/02/18/bharat-vistaar-ai-agriculture-platform-launch/",
+    "type": "news"
+  },
+  {
+    "id": "pib_pmddky",
+    "title": "PIB — PM Dhan-Dhaanya Krishi Yojana",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2242295",
+    "type": "press_release"
+  },
+  {
+    "id": "fruits_portal",
+    "title": "Karnataka FRUITS portal",
+    "url": "https://fruits.karnataka.gov.in",
+    "type": "official_portal"
+  },
+  {
+    "id": "sahakara_sindhu",
+    "title": "Karnataka Cooperation Dept — Interest subsidy for agricultural crop loan",
+    "url": "https://sahakarasindhu.karnataka.gov.in/info-2/Interest+Subsidy+for+Agricultural+Crop+Loan/en",
+    "type": "official_portal"
+  },
+  {
+    "id": "ka_budget_2026",
+    "title": "Karnataka Budget 2026-27 (presented 6 Mar 2026)",
+    "url": "https://nammakpsc.com/uploads/free_downloads/1785415327_karnataka-budget-2026.pdf",
+    "type": "budget"
+  },
+  {
+    "id": "krishi_bhagya_sec",
+    "title": "Krishi Bhagya farm pond subsidy (secondary summary)",
+    "url": "https://www.bighaat.com/kisan-vedika/blogs/krishi-bhagya-scheme-karnataka-farm-pond-subsidy-eligibility",
+    "type": "secondary"
+  },
+  {
+    "id": "raitha_siri_dh",
+    "title": "Deccan Herald — Raitha Siri millet incentive",
+    "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fcm-sows-idea-of-agro-varsity-in-mandya-3370298",
+    "type": "news"
+  },
+  {
+    "id": "rvn_status",
+    "title": "Raitha Vidya Nidhi status reports (Deccan Herald, 1 Dec 2026 farmers' demands)",
+    "url": "https://www.deccanherald.com/india/karnataka/karnataka-farmers-stage-dharna-seek-time-bound-solutions-to-agrarian-crisis-4237045",
+    "type": "news"
+  },
+  {
+    "id": "ganga_kalyana_kmdc",
+    "title": "KMDC — Ganga Kalyana scheme",
+    "url": "https://kmdc.karnataka.gov.in/31/ganga-kalyana-schmeme/en",
+    "type": "official_portal"
+  },
+  {
+    "id": "parihara_topup_2025",
+    "title": "Karnataka top-up input subsidy, Nov 2025",
+    "url": "https://www.socialnews.xyz/2025/11/27/ktaka-releases-rs-1033-60cr-top-up-input-subsidy-to-farmers-after-monsoon-crop-loss/",
+    "type": "news"
+  },
+  {
+    "id": "drought_relief_2026",
+    "title": "Drought relief up to ₹5,000 per farmer (ThePrint, Nov 2026)",
+    "url": "https://theprint.in/india/karnataka-govt-to-provide-drought-relief-of-up-to-rs-5000-per-farmer-shivakumar/3091843/",
+    "type": "news"
+  },
+  {
+    "id": "agmarknet_api",
+    "title": "data.gov.in — Current daily price of various commodities from various markets (Mandi)",
+    "url": "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
+    "type": "api",
+    "note": "Resource ID 9ef84268-d588-465a-a308-a864a43d0070"
+  },
+  {
+    "id": "ksndmc",
+    "title": "KSNDMC / Varuna Mitra weather helpline",
+    "url": "http://www.ksndmc.org",
+    "type": "official_portal"
+  },
+  {
+    "id": "rkvy_raftaar",
+    "title": "RKVY-RAFTAAR agri-startup programme",
+    "url": "https://agristartup.gov.in/",
+    "type": "official_portal"
+  }
+]

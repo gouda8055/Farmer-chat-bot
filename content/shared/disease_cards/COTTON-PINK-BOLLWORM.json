@@ -1,0 +1,130 @@
+{
+  "card_id": "COTTON-PINK-BOLLWORM",
+  "type": "pest",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "cotton",
+    "en": "Cotton",
+    "kn": "ಹತ್ತಿ",
+    "aliases": [
+      "hatti",
+      "kapas"
+    ]
+  },
+  "name": {
+    "en": "Pink bollworm",
+    "kn": "ಗುಲಾಬಿ ಕಾಯಿಕೊರಕ",
+    "scientific": "Pectinophora gossypiella",
+    "local_names": [
+      "gulabi kayi koraka"
+    ]
+  },
+  "cause": {
+    "type": "insect",
+    "en": "Moth larvae feeding inside flowers and green bolls."
+  },
+  "seasons": [
+    "kharif"
+  ],
+  "symptoms": [
+    {
+      "en": "'Rosette' (closed, twisted) flowers.",
+      "kn": "ಗುಲಾಬಿ ಹೂವಿನಂತೆ ಮುಚ್ಚಿದ, ತಿರುಚಿದ ಹೂವುಗಳು."
+    },
+    {
+      "en": "Pink larvae or exit holes inside green bolls.",
+      "kn": "ಹಸಿರು ಕಾಯಿಗಳ ಒಳಗೆ ಗುಲಾಬಿ ಬಣ್ಣದ ಹುಳು ಅಥವಾ ರಂಧ್ರ."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": {
+    "text_en": "10% rosette flowers, or 10% damaged green bolls, or 8 moths per trap for 3 consecutive nights.",
+    "text_kn": "10% ಗುಲಾಬಿ ಹೂವು ಅಥವಾ 10% ಹಾನಿಗೊಂಡ ಕಾಯಿ ಅಥವಾ ಸತತ 3 ರಾತ್ರಿ ಬಲೆಗೆ 8 ಪತಂಗ.",
+    "source_ref": "cicr_advisory_2026"
+  },
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Collect and destroy rosette flowers.",
+        "kn": "ಗುಲಾಬಿ ಹೂವು ಕಿತ್ತು ನಾಶಮಾಡಿ.",
+        "source_ref": "cicr_advisory_2026"
+      }
+    ],
+    "mechanical": [
+      {
+        "en": "Pheromone traps from 45 days after sowing.",
+        "kn": "ಬಿತ್ತಿದ 45 ದಿನದಿಂದ ಮೋಹಕ ಬಲೆ.",
+        "source_ref": "cicr_advisory_2026"
+      },
+      {
+        "en": "Mating disruption (PB Rope)",
+        "source_ref": "cicr_advisory_2026",
+        "dose_text": "200 per ha"
+      }
+    ],
+    "biological": [
+      {
+        "en": "NSKE 5% + neem oil",
+        "kn": "ಬೇವಿನ ಬೀಜದ ಕಷಾಯ 5% + ಬೇವಿನ ಎಣ್ಣೆ",
+        "source_ref": "cicr_advisory_2026",
+        "dose_text": "NSKE 5% + neem oil 5 ml per litre"
+      }
+    ],
+    "chemical": [
+      {
+        "active": "Emamectin benzoate 5 SG",
+        "dose_text": "100 g per acre in 150–200 L water",
+        "source_ref": "cicr_advisory_2026",
+        "registry_ref": "reg_emamectin",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      },
+      {
+        "active": "Spinetoram 11.7 SC",
+        "dose_text": "170 ml per acre in 150–200 L water",
+        "source_ref": "cicr_advisory_2026",
+        "registry_ref": "reg_spinetoram",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      },
+      {
+        "active": "Profenophos 50 EC",
+        "dose_text": "500 ml per acre in 150–200 L water",
+        "source_ref": "cicr_advisory_2026",
+        "registry_ref": "reg_profenophos",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Pink bollworm: closed rosette flowers and pink larvae in green bolls. Put pheromone traps from 45 days after sowing, pick and destroy rosette flowers, use neem, and spray only above the threshold.",
+    "kn": "ಗುಲಾಬಿ ಕಾಯಿಕೊರಕ: ಮುಚ್ಚಿದ ಗುಲಾಬಿ ಹೂವು, ಕಾಯಿಯೊಳಗೆ ಗುಲಾಬಿ ಹುಳು. ಬಿತ್ತಿದ 45 ದಿನದಿಂದ ಮೋಹಕ ಬಲೆ ಹಾಕಿ, ಗುಲಾಬಿ ಹೂವು ಕಿತ್ತು ನಾಶಮಾಡಿ."
+  },
+  "sources": [
+    "cicr_advisory_2026",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

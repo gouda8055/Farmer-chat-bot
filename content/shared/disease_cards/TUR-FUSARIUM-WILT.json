@@ -1,0 +1,124 @@
+{
+  "card_id": "TUR-FUSARIUM-WILT",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "tur",
+    "en": "Pigeonpea / Red gram (tur)",
+    "kn": "ತೊಗರಿ",
+    "aliases": [
+      "togari",
+      "tur",
+      "arhar",
+      "redgram"
+    ]
+  },
+  "name": {
+    "en": "Fusarium wilt",
+    "kn": "ಸೊರಗು ರೋಗ",
+    "scientific": "Fusarium udum",
+    "local_names": [
+      "sorugu roga"
+    ]
+  },
+  "cause": {
+    "type": "fungus",
+    "en": "Soil-borne fungus; survives on stubble and in soil for years."
+  },
+  "seasons": [
+    "kharif"
+  ],
+  "symptoms": [
+    {
+      "en": "Gradual yellowing and drying of plants, often in patches in the field.",
+      "kn": "ಗಿಡಗಳು ನಿಧಾನವಾಗಿ ಹಳದಿಯಾಗಿ ಒಣಗುತ್ತವೆ, ಹೊಲದಲ್ಲಿ ತೇಪೆ ತೇಪೆಯಾಗಿ ಕಾಣುತ್ತದೆ."
+    },
+    {
+      "en": "Brown to black streaks inside the stem when split open.",
+      "kn": "ಕಾಂಡವನ್ನು ಸೀಳಿದಾಗ ಒಳಗೆ ಕಂದು-ಕಪ್ಪು ಗೆರೆಗಳು ಕಾಣುತ್ತವೆ."
+    },
+    {
+      "en": "Plants wilt even when soil has moisture.",
+      "kn": "ಮಣ್ಣಿನಲ್ಲಿ ತೇವ ಇದ್ದರೂ ಗಿಡ ಬಾಡುತ್ತದೆ."
+    }
+  ],
+  "lookalikes": [
+    "TUR-PHYTOPHTHORA-BLIGHT",
+    "TUR-STERILITY-MOSAIC"
+  ],
+  "decision_questions": [
+    {
+      "q_en": "When you split the stem, is it brown or black inside?",
+      "q_kn": "ಕಾಂಡ ಸೀಳಿದಾಗ ಒಳಗೆ ಕಂದು/ಕಪ್ಪು ಬಣ್ಣ ಇದೆಯೇ?",
+      "yes": "TUR-FUSARIUM-WILT",
+      "no": "TUR-PHYTOPHTHORA-BLIGHT"
+    }
+  ],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Crop rotation; avoid continuous tur in the same field.",
+        "kn": "ಬೆಳೆ ಪರಿವರ್ತನೆ ಮಾಡಿ; ಒಂದೇ ಹೊಲದಲ್ಲಿ ಸತತ ತೊಗರಿ ಬೇಡ.",
+        "source_ref": "kvk_kalaburagi_tur"
+      },
+      {
+        "en": "Uproot and destroy wilted plants.",
+        "kn": "ಸೊರಗಿದ ಗಿಡಗಳನ್ನು ಕಿತ್ತು ನಾಶಮಾಡಿ.",
+        "source_ref": "kvk_kalaburagi_tur"
+      },
+      {
+        "en": "Integrated nutrient management: 25:50:0 NPK + ZnSO4 15 kg + S 20 kg per ha (field study).",
+        "source_ref": "kvk_kalaburagi_tur",
+        "needs_pop_check": true
+      }
+    ],
+    "mechanical": [],
+    "biological": [
+      {
+        "en": "Seed treatment with Trichoderma.",
+        "kn": "ಟ್ರೈಕೋಡರ್ಮಾದಿಂದ ಬೀಜೋಪಚಾರ.",
+        "source_ref": "kvk_kalaburagi_tur",
+        "dose_text": "4 g per kg seed"
+      },
+      {
+        "en": "Seed treatment with Rhizobium and PSB.",
+        "source_ref": "kvk_kalaburagi_tur"
+      }
+    ],
+    "chemical": []
+  },
+  "resistant_varieties": [
+    "WRP-1",
+    "TS-3R (used in Kalaburagi demonstrations; confirm current recommended list with UAS Raichur)"
+  ],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Fusarium wilt: plants yellow and dry in patches; stem inside shows brown-black streaks. Use wilt-resistant varieties, treat seed with Trichoderma, rotate crops and remove wilted plants.",
+    "kn": "ಸೊರಗು ರೋಗ: ಗಿಡಗಳು ತೇಪೆಯಾಗಿ ಹಳದಿಯಾಗಿ ಒಣಗುತ್ತವೆ, ಕಾಂಡದ ಒಳಗೆ ಕಂದು-ಕಪ್ಪು ಗೆರೆ. ಸೊರಗು ನಿರೋಧಕ ತಳಿ ಬಳಸಿ, ಟ್ರೈಕೋಡರ್ಮಾದಿಂದ ಬೀಜೋಪಚಾರ ಮಾಡಿ, ಬೆಳೆ ಪರಿವರ್ತನೆ ಮಾಡಿ, ಸೊರಗಿದ ಗಿಡ ಕಿತ್ತುಹಾಕಿ."
+  },
+  "sources": [
+    "uasr_pop",
+    "kvk_kalaburagi_tur",
+    "nk_pigeonpea_survey"
+  ],
+  "notes": "Surveys 2023–24 in Kalaburagi, Yadgir, Vijayapura, Raichur found wilt, SMD and Phytophthora blight as main diseases, often as a 'wilt complex'.",
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

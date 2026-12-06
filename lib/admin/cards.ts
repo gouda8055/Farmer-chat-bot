@@ -13,14 +13,15 @@ function pick(text: unknown, lang = "en"): string | undefined {
 export function cardTitle(type: CardType, body: unknown, lang = "en"): string {
   const b = (body ?? {}) as Record<string, unknown>;
   if (type === "disease") {
-    const name = pick(b.names, lang);
-    const crop = pick((b.crop as Record<string, unknown> | undefined)?.names, lang);
+    const name = pick(b.name, lang);
+    const crop = pick((b.crop as Record<string, unknown> | undefined)?.name, lang);
     return [name, crop && `(${crop})`].filter(Boolean).join(" ") || "Untitled";
   }
-  if (type === "scheme") return pick(b.names, lang) ?? "Untitled";
-  if (type === "decision_tree") return pick(b.title, lang) ?? "Untitled";
-  const questions = b.questions as Record<string, string[]> | undefined;
-  return questions?.[lang]?.[0] ?? Object.values(questions ?? {})[0]?.[0] ?? "Untitled";
+  if (type === "scheme") return pick(b.name, lang) ?? "Untitled";
+  if (type === "faq") return pick(b.question, lang) ?? "Untitled";
+  const first = (b.nodes as { question?: unknown }[] | undefined)?.[0];
+  const crop = typeof b.crop === "string" ? `${b.crop}: ` : "";
+  return `${crop}${pick(first?.question, lang) ?? "Untitled"}`;
 }
 
 /** Today's date as YYYY-MM-DD in India time (the dates farmers and reviewers use). */

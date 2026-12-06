@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { errorsByPath, labelForPath, setIn, type FormPath, type JsonSchema } from "@/lib/admin/form";
-import SchemaForm from "./SchemaForm";
+import SchemaForm, { type Language } from "./SchemaForm";
 
 export type RecordResult = { ok: true } | { ok: false; errors: { path: string; message: string }[] };
 
@@ -16,6 +16,8 @@ export default function RecordEditor(props: {
   remove?: () => Promise<RecordResult>;
   backHref: string;
   warning?: string;
+  /** Languages for text that is written in several languages. */
+  languages?: Language[];
 }) {
   const router = useRouter();
   const [value, setValue] = useState<unknown>(props.initialValue);
@@ -54,7 +56,7 @@ export default function RecordEditor(props: {
         value={value}
         onChange={(path: FormPath, v: unknown) => setValue((cur: unknown) => setIn(cur, path, v))}
         errors={byPath}
-        languages={[]}
+        languages={props.languages ?? []}
       />
       <div className="flex flex-wrap gap-3">
         <button

@@ -2,10 +2,19 @@ import Link from "next/link";
 import RecordEditor from "@/app/admin/_components/RecordEditor";
 import { formSchema, loadRegions } from "@/lib/admin/server";
 import { requireAdmin } from "@/lib/db/admin-auth";
-import { LexiconEntry } from "@/lib/db/schemas";
+import { LexiconForm } from "@/lib/db/schemas";
 import { deleteLexiconEntry, saveLexiconEntry } from "./actions";
 
-type Row = { id: string; region_code: string; language: string; term: string; canonical: string; kind: string; notes: string | null };
+type Row = {
+  id: string;
+  region_code: string;
+  language: string;
+  term: string;
+  canonical: string;
+  kind: string;
+  notes: string | null;
+  body: Record<string, unknown>;
+};
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
@@ -16,7 +25,7 @@ export default async function LexiconPage({ searchParams }: PageProps<"/admin/le
   const q = one(sp.q).trim();
   const region = one(sp.region);
   const language = one(sp.language);
-  const regions = await loadRegions(supabase);
+  const regions = (await loadRegions(supabase)).filter((r) => r.code !== "*");
   const allLanguages = [...new Map(regions.flatMap((r) => r.languages).map((l) => [l.code, l])).values()];
 
   let query = supabase.from("lexicon").select("*").order("canonical").order("term").limit(1000);
@@ -28,7 +37,7 @@ export default async function LexiconPage({ searchParams }: PageProps<"/admin/le
   if (language) query = query.eq("language", language);
   const { data, error } = await query;
   const rows = (data ?? []) as Row[];
-  const schema = formSchema(LexiconEntry);
+  const schema = formSchema(LexiconForm);
 
   let editor: React.ReactNode = null;
   if (edit === "new") {
@@ -36,22 +45,27 @@ export default async function LexiconPage({ searchParams }: PageProps<"/admin/le
       <RecordEditor
         title="New lexicon entry"
         schema={schema}
-        initialValue={{ region_code: region || regions[0]?.code || "", language: language || "kn", term: "", canonical: "" }}
+        initialValue={{ region_code: region || regions[0]?.code || "", term: "", script: "", standard: {}, type: "term", maps_to: {}, note: null, status: "draft" }}
         save={saveLexiconEntry.bind(null, null)}
+        languages={allLanguages}
         backHref="/admin/lexicon"
       />
     );
   } else if (edit) {
     const row = rows.find((r) => r.id === edit) ?? ((await supabase.from("lexicon").select("*").eq("id", edit).maybeSingle()).data as Row | null);
     if (row) {
-      const { id, notes, ...rest } = row;
+      const initial =
+        row.body && Object.keys(row.body).length
+          ? { region_code: row.region_code, ...row.body }
+          : { region_code: row.region_code, term: row.term, script: "", standard: {}, type: "term", maps_to: {}, note: row.notes, status: "draft" };
       editor = (
         <RecordEditor
           title={`Edit: ${row.term}`}
           schema={schema}
-          initialValue={{ ...rest, ...(notes ? { notes } : {}) }}
-          save={saveLexiconEntry.bind(null, id)}
-          remove={deleteLexiconEntry.bind(null, id)}
+          initialValue={initial}
+          save={saveLexiconEntry.bind(null, row.id)}
+          languages={allLanguages}
+          remove={deleteLexiconEntry.bind(null, row.id)}
           backHref="/admin/lexicon"
         />
       );
@@ -119,7 +133,14 @@ export default async function LexiconPage({ searchParams }: PageProps<"/admin/le
                 <td className="p-3 text-xl font-semibold" lang={r.language}>
                   {r.term}
                 </td>
-                <td className="p-3">{r.canonical}</td>
+                <td className="p-3">
+                  {r.canonical}
+                  {typeof r.body?.standard === "object" && r.body.standard && (
+                    <span className="block text-base text-stone-600">
+                      {Object.values(r.body.standard as Record<string, string>).join(" / ")}
+                    </span>
+                  )}
+                </td>
                 <td className="p-3">{r.kind}</td>
                 <td className="p-3">{r.language}</td>
                 <td className="p-3">{r.region_code}</td>

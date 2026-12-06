@@ -1,0 +1,67 @@
+{
+  "card_id": "DEF-IRON",
+  "type": "deficiency",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "any",
+    "en": "Any crop",
+    "kn": "ಯಾವುದೇ ಬೆಳೆ",
+    "aliases": []
+  },
+  "name": {
+    "en": "Iron (Fe) deficiency",
+    "kn": "ಕಬ್ಬಿಣ ಕೊರತೆ",
+    "scientific": null,
+    "local_names": []
+  },
+  "cause": {
+    "type": "nutrient",
+    "en": "Nutrient shortage in soil or poor uptake."
+  },
+  "seasons": [],
+  "symptoms": [
+    {
+      "en": "Young leaves turn yellow between green veins; common on calcareous black soils.",
+      "kn": "ಎಳೆ ಎಲೆಗಳು ನರಗಳ ನಡುವೆ ಹಳದಿ; ಸುಣ್ಣಯುಕ್ತ ಕಪ್ಪು ಮಣ್ಣಿನಲ್ಲಿ ಸಾಮಾನ್ಯ."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [],
+    "mechanical": [],
+    "biological": [],
+    "chemical": []
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Iron (Fe) deficiency: Young leaves turn yellow between green veins; common on calcareous black soils. Get a free soil test (Soil Health Card) before adding fertiliser; your agriculture office will advise the right amount.",
+    "kn": "ಕಬ್ಬಿಣ ಕೊರತೆ: ಎಳೆ ಎಲೆಗಳು ನರಗಳ ನಡುವೆ ಹಳದಿ; ಸುಣ್ಣಯುಕ್ತ ಕಪ್ಪು ಮಣ್ಣಿನಲ್ಲಿ ಸಾಮಾನ್ಯ. ಗೊಬ್ಬರ ಹಾಕುವ ಮೊದಲು ಉಚಿತ ಮಣ್ಣು ಪರೀಕ್ಷೆ (ಮಣ್ಣು ಆರೋಗ್ಯ ಚೀಟಿ) ಮಾಡಿಸಿ."
+  },
+  "sources": [
+    "shc_portal",
+    "uasr_pop"
+  ],
+  "notes": "Crop-agnostic card (crop field is a placeholder; set crop to 'any'). Never give fertiliser doses from this card — link to Soil Health Card.",
+  "content_depth": "partial",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review",
+  "related_scheme": "C-SOIL-HEALTH-CARD"
+}

@@ -1,0 +1,120 @@
+{
+  "card_id": "MAIZE-FALL-ARMYWORM",
+  "type": "pest",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "maize",
+    "en": "Maize",
+    "kn": "ಮೆಕ್ಕೆಜೋಳ",
+    "aliases": [
+      "mekkejola",
+      "makka",
+      "corn"
+    ]
+  },
+  "name": {
+    "en": "Fall armyworm",
+    "kn": "ಲದ್ದಿ ಹುಳು (ಸೈನಿಕ ಹುಳು)",
+    "scientific": "Spodoptera frugiperda",
+    "local_names": []
+  },
+  "cause": {
+    "type": "insect",
+    "en": "Invasive caterpillar feeding in the whorl."
+  },
+  "seasons": [
+    "kharif",
+    "rabi"
+  ],
+  "symptoms": [
+    {
+      "en": "Window-pane feeding and ragged holes in whorl leaves.",
+      "kn": "ಸುಳಿ ಎಲೆಗಳಲ್ಲಿ ಕಿಟಕಿಯಂತಹ ಕೆರೆತ, ಹರಿದ ರಂಧ್ರಗಳು."
+    },
+    {
+      "en": "Sawdust-like droppings in the whorl.",
+      "kn": "ಸುಳಿಯಲ್ಲಿ ಮರದ ಹುಡಿಯಂತಹ ಲದ್ದಿ."
+    },
+    {
+      "en": "Inverted 'Y' mark on the larva's head.",
+      "kn": "ಹುಳುವಿನ ತಲೆಯ ಮೇಲೆ ತಲೆಕೆಳಗಾದ 'Y' ಗುರುತು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": {
+    "text_en": "Action at 3 moths/trap or 5% infested plants; chemical spray above 10% infestation.",
+    "source_ref": "vikaspedia_faw"
+  },
+  "ipm": {
+    "cultural": [],
+    "mechanical": [
+      {
+        "en": "Poison bait for 5th–6th instar larvae (sprays fail at this stage)",
+        "kn": "ದೊಡ್ಡ ಹುಳುಗಳಿಗೆ ವಿಷ ಉಂಡೆ",
+        "source_ref": "vikaspedia_faw"
+      }
+    ],
+    "biological": [
+      {
+        "en": "Bt formulations at mid-whorl stage",
+        "source_ref": "vikaspedia_faw"
+      }
+    ],
+    "chemical": [
+      {
+        "active": "Emamectin benzoate 5 SG",
+        "dose_text": "0.4 g per litre water",
+        "source_ref": "vikaspedia_faw",
+        "registry_ref": "reg_emamectin",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      },
+      {
+        "active": "Spinosad 45 SC",
+        "dose_text": "0.3 ml per litre water",
+        "source_ref": "vikaspedia_faw",
+        "registry_ref": "reg_spinosad",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      },
+      {
+        "active": "Chlorantraniliprole 18.5 SC",
+        "dose_text": "0.4 ml per litre water",
+        "source_ref": "vikaspedia_faw",
+        "registry_ref": "reg_chlorantraniliprole",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Fall armyworm: ragged holes and sawdust-like droppings in the maize whorl. Act at 3 moths per trap or 5% infested plants; spray above 10%. Older larvae need poison bait, not sprays.",
+    "kn": "ಲದ್ದಿ ಹುಳು: ಮೆಕ್ಕೆಜೋಳದ ಸುಳಿಯಲ್ಲಿ ಹರಿದ ರಂಧ್ರ, ಹುಡಿಯಂತಹ ಲದ್ದಿ. ಬಲೆಗೆ 3 ಪತಂಗ ಅಥವಾ 5% ಗಿಡ ಹಾನಿಯಾದಾಗ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ."
+  },
+  "sources": [
+    "vikaspedia_faw",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

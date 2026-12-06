@@ -1,0 +1,82 @@
+{
+  "card_id": "CHILLI-ANTHRACNOSE",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "chilli",
+    "en": "Chilli",
+    "kn": "ಮೆಣಸಿನಕಾಯಿ",
+    "aliases": [
+      "menasinakayi",
+      "mirchi",
+      "byadgi"
+    ]
+  },
+  "name": {
+    "en": "Anthracnose / die-back / fruit rot",
+    "kn": "ಕಾಯಿ ಕೊಳೆ / ತುದಿ ಒಣಗುವ ರೋಗ",
+    "scientific": "Colletotrichum spp.",
+    "local_names": []
+  },
+  "cause": {
+    "type": "fungus",
+    "en": "Fungal disease of twigs and fruits."
+  },
+  "seasons": [],
+  "symptoms": [
+    {
+      "en": "Sunken spots on fruits.",
+      "kn": "ಕಾಯಿಗಳ ಮೇಲೆ ಕುಸಿದ ಕಲೆ."
+    },
+    {
+      "en": "Twigs dry from the tip backwards.",
+      "kn": "ಕೊಂಬೆಗಳು ತುದಿಯಿಂದ ಒಣಗುವುದು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Chilli anthracnose: sunken spots on fruit and twigs drying from the tip. Remove affected parts; spray only as advised locally.",
+    "kn": "ಮೆಣಸಿನಕಾಯಿ ಕಾಯಿ ಕೊಳೆ: ಕಾಯಿಗಳ ಮೇಲೆ ಕುಸಿದ ಕಲೆ, ಕೊಂಬೆ ತುದಿ ಒಣಗುವುದು."
+  },
+  "sources": [
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "partial",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

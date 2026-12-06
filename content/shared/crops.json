@@ -1,0 +1,279 @@
+[
+  {
+    "id": "tur",
+    "name": {
+      "en": "Pigeonpea / Red gram (tur)",
+      "kn": "ತೊಗರಿ"
+    },
+    "aliases": [
+      "togari",
+      "tur",
+      "arhar",
+      "redgram"
+    ],
+    "scientific": "Cajanus cajan",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "cotton",
+    "name": {
+      "en": "Cotton",
+      "kn": "ಹತ್ತಿ"
+    },
+    "aliases": [
+      "hatti",
+      "kapas"
+    ],
+    "scientific": "Gossypium spp.",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "paddy",
+    "name": {
+      "en": "Paddy / Rice",
+      "kn": "ಭತ್ತ"
+    },
+    "aliases": [
+      "bhatta",
+      "rice",
+      "akki"
+    ],
+    "scientific": "Oryza sativa",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "jowar",
+    "name": {
+      "en": "Sorghum (jowar)",
+      "kn": "ಜೋಳ"
+    },
+    "aliases": [
+      "jola",
+      "jowar",
+      "bili jola"
+    ],
+    "scientific": "Sorghum bicolor",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "chickpea",
+    "name": {
+      "en": "Bengal gram / Chickpea",
+      "kn": "ಕಡಲೆ"
+    },
+    "aliases": [
+      "kadale",
+      "chana",
+      "gram"
+    ],
+    "scientific": "Cicer arietinum",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "maize",
+    "name": {
+      "en": "Maize",
+      "kn": "ಮೆಕ್ಕೆಜೋಳ"
+    },
+    "aliases": [
+      "mekkejola",
+      "makka",
+      "corn"
+    ],
+    "scientific": "Zea mays",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "chilli",
+    "name": {
+      "en": "Chilli",
+      "kn": "ಮೆಣಸಿನಕಾಯಿ"
+    },
+    "aliases": [
+      "menasinakayi",
+      "mirchi",
+      "byadgi"
+    ],
+    "scientific": "Capsicum annuum",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "groundnut",
+    "name": {
+      "en": "Groundnut",
+      "kn": "ಶೇಂಗಾ"
+    },
+    "aliases": [
+      "shenga",
+      "kadalekayi",
+      "peanut"
+    ],
+    "scientific": "Arachis hypogaea",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "sunflower",
+    "name": {
+      "en": "Sunflower",
+      "kn": "ಸೂರ್ಯಕಾಂತಿ"
+    },
+    "aliases": [
+      "suryakanti"
+    ],
+    "scientific": "Helianthus annuus",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "safflower",
+    "name": {
+      "en": "Safflower",
+      "kn": "ಕುಸುಬೆ"
+    },
+    "aliases": [
+      "kusube"
+    ],
+    "scientific": "Carthamus tinctorius",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "sugarcane",
+    "name": {
+      "en": "Sugarcane",
+      "kn": "ಕಬ್ಬು"
+    },
+    "aliases": [
+      "kabbu",
+      "ganna"
+    ],
+    "scientific": "Saccharum officinarum",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "greengram",
+    "name": {
+      "en": "Green gram",
+      "kn": "ಹೆಸರು"
+    },
+    "aliases": [
+      "hesaru",
+      "moong"
+    ],
+    "scientific": "Vigna radiata",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "blackgram",
+    "name": {
+      "en": "Black gram",
+      "kn": "ಉದ್ದು"
+    },
+    "aliases": [
+      "uddu",
+      "urad"
+    ],
+    "scientific": "Vigna mungo",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "bajra",
+    "name": {
+      "en": "Pearl millet (bajra)",
+      "kn": "ಸಜ್ಜೆ"
+    },
+    "aliases": [
+      "sajje",
+      "bajra"
+    ],
+    "scientific": "Pennisetum glaucum",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "ragi",
+    "name": {
+      "en": "Finger millet (ragi)",
+      "kn": "ರಾಗಿ"
+    },
+    "aliases": [
+      "ragi"
+    ],
+    "scientific": "Eleusine coracana",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "tomato",
+    "name": {
+      "en": "Tomato",
+      "kn": "ಟೊಮೆಟೊ"
+    },
+    "aliases": [
+      "tomato",
+      "tamata"
+    ],
+    "scientific": "Solanum lycopersicum",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "onion",
+    "name": {
+      "en": "Onion",
+      "kn": "ಈರುಳ್ಳಿ"
+    },
+    "aliases": [
+      "eerulli",
+      "ullagaddi",
+      "pyaz"
+    ],
+    "scientific": "Allium cepa",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "pomegranate",
+    "name": {
+      "en": "Pomegranate",
+      "kn": "ದಾಳಿಂಬೆ"
+    },
+    "aliases": [
+      "dalimbe",
+      "anar"
+    ],
+    "scientific": "Punica granatum",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "banana",
+    "name": {
+      "en": "Banana",
+      "kn": "ಬಾಳೆ"
+    },
+    "aliases": [
+      "bale",
+      "balehannu"
+    ],
+    "scientific": "Musa spp.",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "mango",
+    "name": {
+      "en": "Mango",
+      "kn": "ಮಾವು"
+    },
+    "aliases": [
+      "mavu"
+    ],
+    "scientific": "Mangifera indica",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "id": "grapes",
+    "name": {
+      "en": "Grapes",
+      "kn": "ದ್ರಾಕ್ಷಿ"
+    },
+    "aliases": [
+      "drakshi"
+    ],
+    "scientific": "Vitis vinifera",
+    "kn_status": "draft_needs_native_review"
+  }
+]

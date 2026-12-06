@@ -1,0 +1,119 @@
+{
+  "card_id": "PADDY-BLAST",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "paddy",
+    "en": "Paddy / Rice",
+    "kn": "ಭತ್ತ",
+    "aliases": [
+      "bhatta",
+      "rice",
+      "akki"
+    ]
+  },
+  "name": {
+    "en": "Blast (leaf and neck)",
+    "kn": "ಬೆಂಕಿ ರೋಗ",
+    "scientific": "Magnaporthe oryzae",
+    "local_names": [
+      "benki roga"
+    ]
+  },
+  "cause": {
+    "type": "fungus",
+    "en": "Fungus favoured by excess nitrogen and humid weather."
+  },
+  "seasons": [
+    "kharif",
+    "summer"
+  ],
+  "symptoms": [
+    {
+      "en": "Spindle or eye-shaped spots with grey centres on leaves.",
+      "kn": "ಎಲೆಗಳ ಮೇಲೆ ಬೂದು ಮಧ್ಯಭಾಗದ ಕಣ್ಣಿನಾಕಾರದ ಚುಕ್ಕೆ."
+    },
+    {
+      "en": "Neck of the panicle turns black and breaks (neck blast).",
+      "kn": "ತೆನೆಯ ಕುತ್ತಿಗೆ ಕಪ್ಪಾಗಿ ಮುರಿಯುತ್ತದೆ."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": {
+    "text_en": "Spray at 1–2% neck infection (NRRI advisory).",
+    "source_ref": "nrri_advisory"
+  },
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Balanced nitrogen; avoid excess N.",
+        "kn": "ಸಮತೋಲಿತ ಸಾರಜನಕ; ಹೆಚ್ಚು ಯೂರಿಯಾ ಬೇಡ.",
+        "source_ref": "niphm_rice"
+      },
+      {
+        "en": "Resistant varieties.",
+        "kn": "ನಿರೋಧಕ ತಳಿ.",
+        "source_ref": "niphm_rice"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "Tricyclazole 75 WP",
+        "dose_text": "0.6 g per litre water",
+        "source_ref": "nrri_advisory",
+        "registry_ref": "reg_tricyclazole",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      },
+      {
+        "active": "Tricyclazole 75 WP",
+        "dose_text": "300–400 g per ha",
+        "source_ref": "niphm_rice",
+        "registry_ref": "reg_tricyclazole",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      },
+      {
+        "active": "Carbendazim 50 WP",
+        "dose_text": "250–500 g per ha",
+        "source_ref": "niphm_rice",
+        "registry_ref": "reg_carbendazim",
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Paddy blast: eye-shaped grey spots on leaves and black, broken panicle necks. Use balanced nitrogen and resistant varieties; spray fungicide at early neck infection as advised.",
+    "kn": "ಭತ್ತದ ಬೆಂಕಿ ರೋಗ: ಎಲೆಗಳ ಮೇಲೆ ಕಣ್ಣಿನಾಕಾರದ ಬೂದು ಚುಕ್ಕೆ, ತೆನೆ ಕುತ್ತಿಗೆ ಕಪ್ಪಾಗಿ ಮುರಿಯುತ್ತದೆ. ಸಮತೋಲಿತ ಸಾರಜನಕ, ನಿರೋಧಕ ತಳಿ ಬಳಸಿ."
+  },
+  "sources": [
+    "nrri_advisory",
+    "niphm_rice",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

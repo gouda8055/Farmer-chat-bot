@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/db/admin-auth";
 import { addDays, todayIST } from "@/lib/admin/cards";
 import { jsonDiff } from "@/lib/db/diff";
-import { CARD_TYPES, CardStatus, IsoDate, Slug, formatIssues, isCardType, reviewCycleDays } from "@/lib/db/schemas";
+import { CARD_TYPES, CardId, CardStatus, IsoDate, formatIssues, isCardType, reviewCycleDays } from "@/lib/db/schemas";
 import { findMissingTranslations } from "@/lib/db/translations";
 
 export type Problem = { path: string; message: string };
@@ -15,12 +15,21 @@ export type SaveCardResult =
 
 export type StatusResult = { ok: true; status: string; version: number } | { ok: false; error: string };
 
+/** "*" in the form means a shared card (stored with an empty region). */
+const toRegion = (code: string): string | null => (code === "*" ? null : code);
+
+/** Languages the card must be complete in (same rule as the database: public.required_languages). */
 async function regionLanguages(
   supabase: Awaited<ReturnType<typeof requireAdmin>>["supabase"],
-  regionCode: string,
+  regionCode: string | null,
 ): Promise<string[] | null> {
-  const { data } = await supabase.from("regions").select("languages").eq("code", regionCode).maybeSingle();
-  return (data?.languages as string[] | undefined) ?? null;
+  if (regionCode !== null) {
+    const { data } = await supabase.from("regions").select("code").eq("code", regionCode).maybeSingle();
+    if (!data) return null;
+  }
+  const { data, error } = await supabase.rpc("required_languages", { p_region: regionCode });
+  if (error) return null;
+  return (data as string[] | null) ?? [];
 }
 
 function translationWarnings(body: unknown, languages: string[]): Problem[] {
@@ -43,11 +52,12 @@ export async function saveCardAction(input: {
   const type = input.type;
 
   const errors: Problem[] = [];
+  const region = toRegion(input.regionCode);
   if (input.id === null) {
-    const slug = Slug.safeParse(input.slug);
+    const slug = CardId.safeParse(input.slug);
     if (!slug.success) errors.push({ path: "__slug", message: slug.error.issues[0].message });
   }
-  const languages = await regionLanguages(supabase, input.regionCode);
+  const languages = await regionLanguages(supabase, region);
   if (!languages) errors.push({ path: "__region", message: "Choose a region" });
 
   const parsed = CARD_TYPES[type].body.safeParse(input.body);
@@ -68,7 +78,7 @@ export async function saveCardAction(input: {
 
   const { data, error } = await supabase.rpc("save_card", {
     p_card_type: type,
-    p_region_code: input.regionCode,
+    p_region_code: region,
     p_slug: input.slug,
     p_body: parsed.data,
     p_diff: diff,
@@ -78,7 +88,7 @@ export async function saveCardAction(input: {
   });
   if (error) {
     const message = /duplicate key/.test(error.message)
-      ? `A ${CARD_TYPES[type].label.toLowerCase()} with this ID already exists in this region.`
+      ? `A ${CARD_TYPES[type].label.toLowerCase()} with this ID already exists.`
       : error.message;
     return { ok: false, errors: [{ path: input.id ? "" : "__slug", message }], warnings };
   }

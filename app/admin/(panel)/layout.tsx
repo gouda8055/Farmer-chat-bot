@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin/cards?type=decision_tree", label: "Decision trees" },
   { href: "/admin/registry", label: "Pesticide registry" },
   { href: "/admin/lexicon", label: "Lexicon" },
+  { href: "/admin/import", label: "Import content" },
 ];
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {

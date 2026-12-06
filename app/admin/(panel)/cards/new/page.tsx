@@ -25,10 +25,14 @@ export default async function NewCardPage({ searchParams }: PageProps<"/admin/ca
 
   const regions = await loadRegions(supabase);
   const schema = formSchema(CARD_TYPES[type].body);
-  if (regions.length === 0) {
+  if (regions.length <= 1) {
     return (
       <p className="rounded-2xl bg-amber-50 p-6 text-xl">
-        No regions yet. Run <code>npm run seed</code> first to load the Karnataka region pack.
+        No regions yet. Load the research content first on the{" "}
+        <Link href="/admin/import" className="underline">
+          Import content
+        </Link>{" "}
+        page.
       </p>
     );
   }

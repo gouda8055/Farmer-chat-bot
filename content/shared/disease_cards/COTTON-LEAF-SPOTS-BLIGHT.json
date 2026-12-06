@@ -1,0 +1,89 @@
+{
+  "card_id": "COTTON-LEAF-SPOTS-BLIGHT",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "cotton",
+    "en": "Cotton",
+    "kn": "ಹತ್ತಿ",
+    "aliases": [
+      "hatti",
+      "kapas"
+    ]
+  },
+  "name": {
+    "en": "Bacterial blight, Alternaria leaf spot, boll rots",
+    "kn": "ಬ್ಯಾಕ್ಟೀರಿಯಾ ಅಂಗಮಾರಿ / ಎಲೆ ಚುಕ್ಕೆ ರೋಗ",
+    "scientific": "Xanthomonas citri pv. malvacearum; Alternaria spp.",
+    "local_names": []
+  },
+  "cause": {
+    "type": "bacteria/fungus",
+    "en": "Bacterial and fungal leaf and boll diseases."
+  },
+  "seasons": [
+    "kharif"
+  ],
+  "symptoms": [
+    {
+      "en": "Angular water-soaked spots on leaves (bacterial blight).",
+      "kn": "ಎಲೆಗಳ ಮೇಲೆ ಕೋನಾಕಾರದ ನೀರು ತುಂಬಿದ ಕಲೆ."
+    },
+    {
+      "en": "Brown spots with concentric rings (Alternaria).",
+      "kn": "ವೃತ್ತಾಕಾರದ ಉಂಗುರಗಳಿರುವ ಕಂದು ಚುಕ್ಕೆ."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Seed treatment and field sanitation.",
+        "kn": "ಬೀಜೋಪಚಾರ, ಹೊಲದ ಸ್ವಚ್ಛತೆ.",
+        "source_ref": "uasr_pop"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Cotton leaf spots and blight: angular water-soaked spots or ringed brown spots. Use treated seed and keep the field clean; spray only as advised locally.",
+    "kn": "ಹತ್ತಿ ಎಲೆ ಚುಕ್ಕೆ/ಅಂಗಮಾರಿ: ಕೋನಾಕಾರದ ಅಥವಾ ಉಂಗುರದ ಕಂದು ಚುಕ್ಕೆ. ಉಪಚರಿಸಿದ ಬೀಜ ಬಳಸಿ, ಹೊಲ ಸ್ವಚ್ಛವಾಗಿಡಿ."
+  },
+  "sources": [
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "partial",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

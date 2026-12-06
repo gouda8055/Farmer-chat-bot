@@ -107,6 +107,9 @@ export default function CardEditor(props: {
         <div className="flex flex-col gap-5 rounded-2xl border-2 border-green-300 bg-green-50 p-5">
           <label className="flex flex-col gap-2 text-lg font-bold">
             Region
+            <span className="text-base font-normal text-stone-600">
+              “Shared” cards (most disease cards and central schemes) are used in every region.
+            </span>
             <select
               className="h-14 rounded-xl border-2 border-stone-400 bg-white px-4 text-lg font-normal"
               value={regionCode}
@@ -114,21 +117,21 @@ export default function CardEditor(props: {
             >
               {props.regions.map((r) => (
                 <option key={r.code} value={r.code}>
-                  {r.name} ({r.code})
+                  {r.code === "*" ? r.name : `${r.name} (${r.code})`}
                 </option>
               ))}
             </select>
             {byPath.__region && <span className="text-red-700">⚠ {byPath.__region[0]}</span>}
           </label>
           <label className="flex flex-col gap-2 text-lg font-bold">
-            Card ID (slug)
+            Card ID
             <span className="text-base font-normal text-stone-600">
-              Lowercase English letters, numbers and dashes. Cannot be changed later. Example: rice-blast
+              CAPITAL English letters, numbers and dashes, usually CROP-PROBLEM. Cannot be changed later. Example: PADDY-BLAST
             </span>
             <input
               className="h-14 rounded-xl border-2 border-stone-400 bg-white px-4 text-lg font-normal"
               value={slug}
-              onChange={(e) => setSlug(e.target.value.toLowerCase())}
+              onChange={(e) => setSlug(e.target.value.toUpperCase())}
             />
             {byPath.__slug && <span className="text-red-700">⚠ {byPath.__slug[0]}</span>}
           </label>

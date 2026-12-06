@@ -8,7 +8,7 @@ type Row = {
   type: CardType;
   id: string;
   slug: string;
-  region_code: string;
+  region_code: string | null;
   status: CardStatus;
   version: number;
   reviewer: string | null;
@@ -25,6 +25,7 @@ export default async function CardListPage({ searchParams }: PageProps<"/admin/c
   const type = one(sp.type);
   const region = one(sp.region);
   const status = one(sp.status);
+  const search = one(sp.q).trim();
   const overdueOnly = one(sp.overdue) === "1";
   const today = todayIST();
   const regions = await loadRegions(supabase);
@@ -38,7 +39,9 @@ export default async function CardListPage({ searchParams }: PageProps<"/admin/c
       .select("id, slug, region_code, status, version, reviewer, next_review_due, updated_at, body")
       .order("updated_at", { ascending: false })
       .limit(500);
-    if (region) q = q.eq("region_code", region);
+    if (region === "*") q = q.is("region_code", null);
+    else if (region) q = q.eq("region_code", region);
+    if (search) q = q.ilike("slug", `%${search.replace(/[%_,()]/g, "")}%`);
     if (CardStatus.safeParse(status).success) q = q.eq("status", status);
     if (overdueOnly) q = q.lt("next_review_due", today);
     const { data, error } = await q;
@@ -64,6 +67,10 @@ export default async function CardListPage({ searchParams }: PageProps<"/admin/c
       </div>
 
       <form className="flex flex-wrap items-end gap-4 rounded-2xl bg-white p-4" method="get">
+        <label className="flex flex-col gap-1 font-semibold">
+          Card ID contains
+          <input name="q" defaultValue={search} placeholder="e.g. PADDY" className={select} />
+        </label>
         <label className="flex flex-col gap-1 font-semibold">
           Type
           <select name="type" defaultValue={type} className={select}>
@@ -115,7 +122,11 @@ export default async function CardListPage({ searchParams }: PageProps<"/admin/c
 
       {rows.length === 0 ? (
         <p className="rounded-2xl bg-white p-8 text-center text-xl text-stone-600">
-          No cards match. Try clearing the filters, or run <code>npm run seed</code> to load the sample content.
+          No cards match. Try clearing the filters, or load the research content on the{" "}
+          <Link href="/admin/import" className="underline">
+            Import content
+          </Link>{" "}
+          page.
         </p>
       ) : (
         <ul className="flex flex-col gap-3">
@@ -132,8 +143,13 @@ export default async function CardListPage({ searchParams }: PageProps<"/admin/c
                     <span className="block text-base font-normal text-stone-600">{cardTitle(r.type, r.body, "kn")}</span>
                   </span>
                   <span className="text-base text-stone-600">
-                    {CARD_TYPES[r.type].label} · {r.region_code} · v{r.version}
+                    {r.slug} · {CARD_TYPES[r.type].label} · {r.region_code ?? "shared"} · v{r.version}
                   </span>
+                  {(r.body as { content_depth?: string })?.content_depth === "stub" && (
+                    <span className="rounded-full border border-stone-400 bg-stone-100 px-3 py-1 text-base font-bold text-stone-700">
+                      Outline only
+                    </span>
+                  )}
                   <span className={`rounded-full border px-3 py-1 text-base font-bold uppercase ${STATUS_STYLE[r.status]}`}>
                     {r.status}
                   </span>

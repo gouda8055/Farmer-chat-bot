@@ -1,0 +1,95 @@
+{
+  "card_id": "COTTON-SUCKING-PESTS",
+  "type": "pest",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "cotton",
+    "en": "Cotton",
+    "kn": "ಹತ್ತಿ",
+    "aliases": [
+      "hatti",
+      "kapas"
+    ]
+  },
+  "name": {
+    "en": "Sucking pests (whitefly, jassids, thrips)",
+    "kn": "ರಸ ಹೀರುವ ಕೀಟಗಳು",
+    "scientific": "Bemisia tabaci; Amrasca biguttula; Thrips tabaci",
+    "local_names": []
+  },
+  "cause": {
+    "type": "insect",
+    "en": "Small insects sucking sap from leaves."
+  },
+  "seasons": [
+    "kharif"
+  ],
+  "symptoms": [
+    {
+      "en": "Leaf curling or cupping.",
+      "kn": "ಎಲೆಗಳು ಮುದುರುವುದು."
+    },
+    {
+      "en": "Reddening and drying of leaf edges (jassids).",
+      "kn": "ಎಲೆ ಅಂಚು ಕೆಂಪಾಗಿ ಒಣಗುವುದು (ಜಿಗಿಹುಳು)."
+    },
+    {
+      "en": "Black sooty mould on leaves (whitefly).",
+      "kn": "ಎಲೆಗಳ ಮೇಲೆ ಕಪ್ಪು ಮಸಿ (ಬಿಳಿ ನೊಣ)."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [],
+    "mechanical": [
+      {
+        "en": "Yellow sticky traps for monitoring.",
+        "kn": "ಹಳದಿ ಅಂಟು ಬಲೆ.",
+        "source_ref": "cicr_advisory_2026"
+      }
+    ],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "early synthetic pyrethroid sprays (cause whitefly resurgence)",
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Sucking pests: curled leaves, red leaf edges, black sooty mould. Monitor with yellow sticky traps. Avoid early synthetic pyrethroid sprays, which increase whitefly.",
+    "kn": "ರಸ ಹೀರುವ ಕೀಟಗಳು: ಎಲೆ ಮುದುರು, ಅಂಚು ಕೆಂಪು, ಕಪ್ಪು ಮಸಿ. ಹಳದಿ ಅಂಟು ಬಲೆಯಿಂದ ಗಮನಿಸಿ. ಆರಂಭದಲ್ಲಿ ಸಿಂಥೆಟಿಕ್ ಪೈರೆಥ್ರಾಯ್ಡ್ ಸಿಂಪಡಣೆ ಬೇಡ."
+  },
+  "sources": [
+    "cicr_advisory_2026",
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "detailed",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

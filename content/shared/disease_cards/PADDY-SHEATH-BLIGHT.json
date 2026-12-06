@@ -1,0 +1,78 @@
+{
+  "card_id": "PADDY-SHEATH-BLIGHT",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "paddy",
+    "en": "Paddy / Rice",
+    "kn": "ಭತ್ತ",
+    "aliases": [
+      "bhatta",
+      "rice",
+      "akki"
+    ]
+  },
+  "name": {
+    "en": "Sheath blight",
+    "kn": "ಕವಚ ಅಂಗಮಾರಿ",
+    "scientific": "Rhizoctonia solani",
+    "local_names": []
+  },
+  "cause": {
+    "type": "TODO",
+    "en": "TODO"
+  },
+  "seasons": [],
+  "symptoms": [
+    {
+      "en": "Oval greenish-grey lesions on leaf sheaths near water level.",
+      "kn": "ನೀರಿನ ಮಟ್ಟದ ಬಳಿ ಎಲೆ ಕವಚದ ಮೇಲೆ ಅಂಡಾಕಾರದ ಬೂದು ಕಲೆ."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Sheath blight in paddy / rice: Oval greenish-grey lesions on leaf sheaths near water level. Management advice will be added after verification; please contact your local agriculture office or KVK.",
+    "kn": "ಭತ್ತ ಕವಚ ಅಂಗಮಾರಿ: ನೀರಿನ ಮಟ್ಟದ ಬಳಿ ಎಲೆ ಕವಚದ ಮೇಲೆ ಅಂಡಾಕಾರದ ಬೂದು ಕಲೆ. ನಿರ್ವಹಣಾ ಮಾಹಿತಿ ಪರಿಶೀಲನೆ ನಂತರ ಸೇರಿಸಲಾಗುವುದು; ನಿಮ್ಮ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಅಥವಾ ಕೆವಿಕೆ ಸಂಪರ್ಕಿಸಿ."
+  },
+  "sources": [
+    "uasr_pop"
+  ],
+  "notes": "STUB: symptom text is general agronomy knowledge, written by the drafting model, not from a cited source. Verify symptoms and add management from POP.",
+  "content_depth": "stub",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

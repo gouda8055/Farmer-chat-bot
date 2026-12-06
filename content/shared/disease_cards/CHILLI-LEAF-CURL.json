@@ -1,0 +1,97 @@
+{
+  "card_id": "CHILLI-LEAF-CURL",
+  "type": "disease",
+  "region_codes": [
+    "*"
+  ],
+  "crop": {
+    "id": "chilli",
+    "en": "Chilli",
+    "kn": "ಮೆಣಸಿನಕಾಯಿ",
+    "aliases": [
+      "menasinakayi",
+      "mirchi",
+      "byadgi"
+    ]
+  },
+  "name": {
+    "en": "Leaf curl complex",
+    "kn": "ಎಲೆ ಮುದುರು ರೋಗ",
+    "scientific": "Begomovirus (whitefly-borne) + mites/thrips",
+    "local_names": []
+  },
+  "cause": {
+    "type": "virus + pests",
+    "en": "Virus spread by whitefly, worsened by mites and thrips."
+  },
+  "seasons": [],
+  "symptoms": [
+    {
+      "en": "Upward or downward curling and puckering of leaves.",
+      "kn": "ಎಲೆಗಳು ಮೇಲಕ್ಕೆ/ಕೆಳಕ್ಕೆ ಮುದುರುವುದು."
+    },
+    {
+      "en": "Stunted plants.",
+      "kn": "ಗಿಡ ಕುಳ್ಳಾಗುವುದು."
+    }
+  ],
+  "lookalikes": [],
+  "decision_questions": [],
+  "etl": null,
+  "ipm": {
+    "cultural": [
+      {
+        "en": "Nylon-net nurseries.",
+        "kn": "ನೈಲಾನ್ ಬಲೆಯಡಿ ಸಸಿಮಡಿ.",
+        "source_ref": "uasr_pop"
+      },
+      {
+        "en": "Rogue out infected plants.",
+        "kn": "ರೋಗದ ಗಿಡ ಕಿತ್ತುಹಾಕಿ.",
+        "source_ref": "uasr_pop"
+      },
+      {
+        "en": "Manage whitefly/thrips/mite vectors.",
+        "source_ref": "uasr_pop"
+      }
+    ],
+    "mechanical": [],
+    "biological": [],
+    "chemical": [
+      {
+        "active": "TODO",
+        "dose_text": "TODO: fill from current UAS Package of Practices + CIB&RC label claim; agronomist sign-off required",
+        "source_ref": "uasr_pop",
+        "registry_ref": null,
+        "cibrc_label_verified": false,
+        "pop_match_verified": false
+      }
+    ]
+  },
+  "resistant_varieties": [],
+  "do_not": [
+    "paraquat",
+    "monocrotophos",
+    "carbosulfan"
+  ],
+  "escalate_if": [
+    "Unsure of diagnosis",
+    "More than 20–30% of plants affected",
+    "Symptoms spreading fast after treatment"
+  ],
+  "summary": {
+    "en": "Chilli leaf curl: curled, puckered leaves and stunted plants. Raise nurseries under nylon net, remove infected plants early and control whitefly, thrips and mites.",
+    "kn": "ಮೆಣಸಿನಕಾಯಿ ಎಲೆ ಮುದುರು: ಎಲೆಗಳು ಮುದುರಿ ಗಿಡ ಕುಳ್ಳಾಗುತ್ತದೆ. ನೈಲಾನ್ ಬಲೆಯಡಿ ಸಸಿಮಡಿ ಮಾಡಿ, ರೋಗದ ಗಿಡ ಕಿತ್ತುಹಾಕಿ."
+  },
+  "sources": [
+    "uasr_pop"
+  ],
+  "notes": null,
+  "content_depth": "partial",
+  "status": "draft",
+  "version": 1,
+  "reviewer": null,
+  "last_verified": null,
+  "next_review_due": null,
+  "kn_status": "draft_needs_native_review"
+}

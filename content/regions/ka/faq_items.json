@@ -1,0 +1,385 @@
+[
+  {
+    "faq_id": "FAQ-PMKISAN-AMOUNT",
+    "intent": "scheme",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "How much money do I get under PM-KISAN?",
+      "kn": "ಪಿಎಂ-ಕಿಸಾನ್‌ನಲ್ಲಿ ಎಷ್ಟು ಹಣ ಸಿಗುತ್ತದೆ?"
+    },
+    "paraphrases": [
+      "pm kisan amount",
+      "kisan 6000",
+      "ಕಿಸಾನ್ ಹಣ ಎಷ್ಟು"
+    ],
+    "answer": {
+      "en": "₹6,000 a year, in three instalments of ₹2,000, paid to your Aadhaar-linked bank account.",
+      "kn": "ವರ್ಷಕ್ಕೆ ₹6,000, ಮೂರು ಕಂತುಗಳಲ್ಲಿ ತಲಾ ₹2,000, ಆಧಾರ್ ಜೋಡಿಸಿದ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ."
+    },
+    "card_ids": [
+      "C-PM-KISAN"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-PMKISAN-NOT-RECEIVED",
+    "intent": "scheme",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "My PM-KISAN money has not come. What should I do?",
+      "kn": "ನನ್ನ ಪಿಎಂ-ಕಿಸಾನ್ ಹಣ ಬಂದಿಲ್ಲ, ಏನು ಮಾಡಲಿ?"
+    },
+    "paraphrases": [
+      "kisan money not credited",
+      "ಕಿಸಾನ್ ಹಣ ಬಂದಿಲ್ಲ"
+    ],
+    "answer": {
+      "en": "Check that your eKYC is complete and your bank account is Aadhaar-seeded. Check your status at pmkisan.gov.in or ask the Kisan e-Mitra chatbot. In Karnataka you can also ask at your Raitha Samparka Kendra.",
+      "kn": "ನಿಮ್ಮ ಇ-ಕೆವೈಸಿ ಪೂರ್ಣವಾಗಿದೆಯೇ, ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಆಧಾರ್ ಜೋಡಣೆಯಾಗಿದೆಯೇ ಪರಿಶೀಲಿಸಿ. pmkisan.gov.in ನಲ್ಲಿ ಸ್ಥಿತಿ ನೋಡಿ ಅಥವಾ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ."
+    },
+    "card_ids": [
+      "C-PM-KISAN"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-PMFBY-PREMIUM",
+    "intent": "scheme",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "How much premium for crop insurance?",
+      "kn": "ಬೆಳೆ ವಿಮೆಗೆ ಎಷ್ಟು ಪ್ರೀಮಿಯಂ?"
+    },
+    "paraphrases": [
+      "fasal bima premium",
+      "ವಿಮೆ ಎಷ್ಟು ಕಟ್ಟಬೇಕು"
+    ],
+    "answer": {
+      "en": "Under PMFBY you pay 2% of the sum insured for kharif crops, 1.5% for rabi crops and 5% for annual commercial or horticulture crops. Confirm the last date for your season locally.",
+      "kn": "ಫಸಲ್ ಬಿಮಾದಲ್ಲಿ ಮುಂಗಾರಿಗೆ 2%, ಹಿಂಗಾರಿಗೆ 1.5%, ವಾಣಿಜ್ಯ/ತೋಟಗಾರಿಕೆ ಬೆಳೆಗೆ 5%. ಕೊನೆಯ ದಿನಾಂಕವನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+    },
+    "card_ids": [
+      "C-PMFBY"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-PMFBY-DOCS",
+    "intent": "scheme",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "What documents are needed for crop insurance?",
+      "kn": "ಬೆಳೆ ವಿಮೆಗೆ ಯಾವ ದಾಖಲೆ ಬೇಕು?"
+    },
+    "paraphrases": [
+      "insurance documents",
+      "ವಿಮೆ ದಾಖಲೆ"
+    ],
+    "answer": {
+      "en": "Aadhaar, land record (RTC), bank passbook and a sowing certificate.",
+      "kn": "ಆಧಾರ್, ಪಹಣಿ (ಆರ್‌ಟಿಸಿ), ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಮತ್ತು ಬಿತ್ತನೆ ಪ್ರಮಾಣಪತ್ರ."
+    },
+    "card_ids": [
+      "C-PMFBY"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-KCC-INTEREST",
+    "intent": "scheme",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "What is the interest on a Kisan Credit Card loan?",
+      "kn": "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಸಾಲಕ್ಕೆ ಬಡ್ಡಿ ಎಷ್ಟು?"
+    },
+    "paraphrases": [
+      "kcc interest",
+      "kcc baddi"
+    ],
+    "answer": {
+      "en": "7% interest, which becomes 4% if you repay on time. Confirm the current loan limit at your bank.",
+      "kn": "7% ಬಡ್ಡಿ, ಸಮಯಕ್ಕೆ ಮರುಪಾವತಿಸಿದರೆ 4%. ಸಾಲದ ಮಿತಿಯನ್ನು ಬ್ಯಾಂಕಿನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+    },
+    "card_ids": [
+      "C-KCC-MISS"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-SOIL-TEST",
+    "intent": "scheme",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "How do I get my soil tested?",
+      "kn": "ಮಣ್ಣು ಪರೀಕ್ಷೆ ಹೇಗೆ ಮಾಡಿಸುವುದು?"
+    },
+    "paraphrases": [
+      "soil health card",
+      "mannu pariksha"
+    ],
+    "answer": {
+      "en": "Soil testing is free under the Soil Health Card scheme. Contact your local agriculture office or soil testing lab.",
+      "kn": "ಮಣ್ಣು ಆರೋಗ್ಯ ಚೀಟಿ ಯೋಜನೆಯಲ್ಲಿ ಮಣ್ಣು ಪರೀಕ್ಷೆ ಉಚಿತ. ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಸಂಪರ್ಕಿಸಿ."
+    },
+    "card_ids": [
+      "C-SOIL-HEALTH-CARD"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-PENSION",
+    "intent": "scheme",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "Is there a pension for farmers?",
+      "kn": "ರೈತರಿಗೆ ಪಿಂಚಣಿ ಇದೆಯೇ?"
+    },
+    "paraphrases": [
+      "farmer pension",
+      "maandhan"
+    ],
+    "answer": {
+      "en": "PM Kisan Maan-Dhan gives ₹3,000 a month after age 60 to small and marginal farmers who join between ages 18 and 40. Enrol at a CSC.",
+      "kn": "ಪಿಎಂ ಕಿಸಾನ್ ಮಾನ್-ಧನ್: 18–40 ವಯಸ್ಸಿನಲ್ಲಿ ಸೇರಿದ ಸಣ್ಣ ರೈತರಿಗೆ 60ರ ನಂತರ ತಿಂಗಳಿಗೆ ₹3,000. ಸಿಎಸ್‌ಸಿಯಲ್ಲಿ ನೋಂದಾಯಿಸಿ."
+    },
+    "card_ids": [
+      "C-PM-KMY"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-HELPLINE",
+    "intent": "helpline",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "Whom can I call for farming advice?",
+      "kn": "ಕೃಷಿ ಸಲಹೆಗೆ ಯಾರಿಗೆ ಕರೆ ಮಾಡಲಿ?"
+    },
+    "paraphrases": [
+      "helpline number",
+      "ಸಹಾಯವಾಣಿ"
+    ],
+    "answer": {
+      "en": "Call the Kisan Call Centre at 1800-180-1551 (toll-free). In Karnataka you can also call 1800 425 3553.",
+      "kn": "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ 1800-180-1551 (ಉಚಿತ). ಕರ್ನಾಟಕದಲ್ಲಿ 1800 425 3553 ಗೂ ಕರೆ ಮಾಡಬಹುದು."
+    },
+    "card_ids": [],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-FRUITS-WHAT",
+    "intent": "scheme",
+    "region_codes": [
+      "ka"
+    ],
+    "question": {
+      "en": "What is FRUITS ID and why do I need it?",
+      "kn": "ಫ್ರೂಟ್ಸ್ ಐಡಿ ಎಂದರೇನು?"
+    },
+    "paraphrases": [
+      "fruits id",
+      "fid",
+      "ಎಫ್‌ಐಡಿ"
+    ],
+    "answer": {
+      "en": "FRUITS is Karnataka's farmer ID. You need it for most state agriculture benefits and MSP procurement. Register with Aadhaar and land details at your Raitha Samparka Kendra.",
+      "kn": "ಫ್ರೂಟ್ಸ್ ಕರ್ನಾಟಕದ ರೈತ ಗುರುತು. ಹೆಚ್ಚಿನ ರಾಜ್ಯ ಸೌಲಭ್ಯಗಳು ಮತ್ತು ಬೆಂಬಲ ಬೆಲೆ ಖರೀದಿಗೆ ಬೇಕು. ಆಧಾರ್ ಮತ್ತು ಜಮೀನು ವಿವರದೊಂದಿಗೆ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ನೋಂದಾಯಿಸಿ."
+    },
+    "card_ids": [
+      "KA-FRUITS"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-FARM-POND",
+    "intent": "scheme",
+    "region_codes": [
+      "ka"
+    ],
+    "question": {
+      "en": "Is there subsidy for a farm pond?",
+      "kn": "ಕೃಷಿ ಹೊಂಡಕ್ಕೆ ಸಹಾಯಧನ ಇದೆಯೇ?"
+    },
+    "paraphrases": [
+      "krishi honda",
+      "farm pond subsidy",
+      "krishi bhagya"
+    ],
+    "answer": {
+      "en": "Yes, under Krishi Bhagya. Subsidy is reported as 80% for general and 90% for SC/ST farmers. Apply at your Raitha Samparka Kendra with your FRUITS ID.",
+      "kn": "ಹೌದು, ಕೃಷಿ ಭಾಗ್ಯ ಯೋಜನೆಯಲ್ಲಿ. ಸಾಮಾನ್ಯರಿಗೆ 80%, ಪ.ಜಾ/ಪ.ಪಂ ರೈತರಿಗೆ 90% ಎಂದು ವರದಿಯಾಗಿದೆ. ಫ್ರೂಟ್ಸ್ ಐಡಿಯೊಂದಿಗೆ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ."
+    },
+    "card_ids": [
+      "KA-KRISHI-BHAGYA"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-MILLET-INCENTIVE",
+    "intent": "scheme",
+    "region_codes": [
+      "ka"
+    ],
+    "question": {
+      "en": "Do I get money for growing millets?",
+      "kn": "ಸಿರಿಧಾನ್ಯ ಬೆಳೆದರೆ ಹಣ ಸಿಗುತ್ತದೆಯೇ?"
+    },
+    "paraphrases": [
+      "raitha siri",
+      "millet money",
+      "ರೈತ ಸಿರಿ"
+    ],
+    "answer": {
+      "en": "Under Raitha Siri, Karnataka gives ₹10,000 per hectare for minor millets, up to 2 hectares, based on the crop survey and FRUITS.",
+      "kn": "ರೈತ ಸಿರಿ ಯೋಜನೆಯಲ್ಲಿ ಸಿರಿಧಾನ್ಯಕ್ಕೆ ಹೆಕ್ಟೇರಿಗೆ ₹10,000, ಗರಿಷ್ಠ 2 ಹೆಕ್ಟೇರ್, ಬೆಳೆ ಸಮೀಕ್ಷೆ ಮತ್ತು ಫ್ರೂಟ್ಸ್ ಆಧಾರದಲ್ಲಿ."
+    },
+    "card_ids": [
+      "KA-RAITHA-SIRI"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-ZERO-LOAN",
+    "intent": "scheme",
+    "region_codes": [
+      "ka"
+    ],
+    "question": {
+      "en": "Can I get an interest-free crop loan?",
+      "kn": "ಬಡ್ಡಿರಹಿತ ಬೆಳೆ ಸಾಲ ಸಿಗುತ್ತದೆಯೇ?"
+    },
+    "paraphrases": [
+      "0 interest loan",
+      "baddi illada sala"
+    ],
+    "answer": {
+      "en": "Yes. Karnataka cooperatives (PACS/DCC banks) give short-term crop loans at 0% up to ₹5 lakh if repaid on time. Confirm the current limit at your PACS.",
+      "kn": "ಹೌದು. ಸಹಕಾರ ಸಂಘಗಳು ₹5 ಲಕ್ಷದವರೆಗೆ 0% ಬಡ್ಡಿಯಲ್ಲಿ ಅಲ್ಪಾವಧಿ ಬೆಳೆ ಸಾಲ ನೀಡುತ್ತವೆ. ಮಿತಿಯನ್ನು ನಿಮ್ಮ ಸಂಘದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+    },
+    "card_ids": [
+      "KA-ZERO-INTEREST-LOAN"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-PARAQUAT",
+    "intent": "disease_pest",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "Can I use paraquat for weeds?",
+      "kn": "ಕಳೆಗೆ ಪ್ಯಾರಾಕ್ವಾಟ್ ಬಳಸಬಹುದೇ?"
+    },
+    "paraphrases": [
+      "paraquat",
+      "gramoxone",
+      "ಪ್ಯಾರಾಕ್ವಾಟ್"
+    ],
+    "answer": {
+      "en": "No. Paraquat has been banned in India (order of 22 September 2026). Please ask your agriculture office for approved weed control.",
+      "kn": "ಇಲ್ಲ. ಪ್ಯಾರಾಕ್ವಾಟ್ ಭಾರತದಲ್ಲಿ ನಿಷೇಧಿಸಲಾಗಿದೆ (22 ಸೆಪ್ಟೆಂಬರ್ 2026ರ ಆದೇಶ). ಅನುಮೋದಿತ ಕಳೆ ನಿಯಂತ್ರಣಕ್ಕೆ ಕೃಷಿ ಕಚೇರಿಯನ್ನು ಕೇಳಿ."
+    },
+    "card_ids": [],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-MONOCROTOPHOS",
+    "intent": "disease_pest",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "Can I use monocrotophos?",
+      "kn": "ಮೋನೋಕ್ರೋಟೋಫಾಸ್ ಬಳಸಬಹುದೇ?"
+    },
+    "paraphrases": [
+      "monocrotophos",
+      "monocil"
+    ],
+    "answer": {
+      "en": "No. Monocrotophos is being phased out and must not be used. Ask your agriculture office or KVK for a safer approved option.",
+      "kn": "ಇಲ್ಲ. ಮೋನೋಕ್ರೋಟೋಫಾಸ್ ಬಳಸಬಾರದು. ಸುರಕ್ಷಿತ ಅನುಮೋದಿತ ಪರ್ಯಾಯಕ್ಕೆ ಕೃಷಿ ಕಚೇರಿ/ಕೆವಿಕೆ ಕೇಳಿ."
+    },
+    "card_ids": [],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-TUR-WILT",
+    "intent": "disease_pest",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "Tur plants are drying in patches",
+      "kn": "ತೊಗರಿ ಗಿಡಗಳು ತೇಪೆಯಾಗಿ ಒಣಗುತ್ತಿವೆ"
+    },
+    "paraphrases": [
+      "togari sorugu",
+      "togari onagide",
+      "ತೊಗರಿ ಒಣಗುತ್ತಿದೆ"
+    ],
+    "answer": {
+      "en": "→ Start decision tree TREE-TUR-WILTING",
+      "kn": "→ ನಿರ್ಧಾರ ವೃಕ್ಷ TREE-TUR-WILTING ಆರಂಭಿಸಿ"
+    },
+    "card_ids": [
+      "TUR-FUSARIUM-WILT",
+      "TUR-PHYTOPHTHORA-BLIGHT",
+      "TUR-STERILITY-MOSAIC"
+    ],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  },
+  {
+    "faq_id": "FAQ-WEATHER-SPRAY",
+    "intent": "weather",
+    "region_codes": [
+      "*"
+    ],
+    "question": {
+      "en": "Should I spray if rain is expected?",
+      "kn": "ಮಳೆ ಬರುವ ಸಾಧ್ಯತೆ ಇದ್ದರೆ ಸಿಂಪಡಣೆ ಮಾಡಬಹುದೇ?"
+    },
+    "paraphrases": [
+      "spray before rain"
+    ],
+    "answer": {
+      "en": "Avoid spraying if rain is expected in the next 48 hours, as it can wash off. Check your local weather forecast.",
+      "kn": "ಮುಂದಿನ 48 ಗಂಟೆಯಲ್ಲಿ ಮಳೆ ಸಾಧ್ಯತೆ ಇದ್ದರೆ ಸಿಂಪಡಣೆ ಬೇಡ; ತೊಳೆದು ಹೋಗಬಹುದು."
+    },
+    "card_ids": [],
+    "status": "draft",
+    "kn_status": "draft_needs_native_review"
+  }
+]
