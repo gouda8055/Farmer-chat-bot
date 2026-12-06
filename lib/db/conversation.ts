@@ -34,7 +34,7 @@ export async function sessionFor(db: SupabaseClient, sessionHash: string, region
 
 export async function saveExchange(
   db: SupabaseClient,
-  input: { sessionId: string; language: string; question: string; inputMode: "text" | "button"; answer: Answer },
+  input: { sessionId: string; language: string; question: string; inputMode: "text" | "button" | "voice"; answer: Answer },
 ): Promise<string> {
   const { sessionId, language, question, inputMode, answer } = input;
   const q = (await must(

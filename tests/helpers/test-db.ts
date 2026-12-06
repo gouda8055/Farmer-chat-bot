@@ -12,7 +12,8 @@ export const MIGRATIONS_DIR = path.resolve(
 /**
  * Minimal stand-in for what Supabase provides before our migrations run:
  * the anon / authenticated / service_role roles and the auth.jwt()/uid()/role()
- * helpers (driven by the request.jwt.claims setting, like the real thing).
+ * helpers (driven by the request.jwt.claims setting, like the real thing),
+ * plus the storage.buckets table.
  */
 const SUPABASE_STUB = `
 create role anon nologin;
@@ -28,6 +29,11 @@ $$;
 create function auth.role() returns text language sql stable as $$
   select coalesce(auth.jwt() ->> 'role', current_user)
 $$;
+create schema storage;
+create table storage.buckets (
+  id text primary key, name text not null, public boolean default false,
+  file_size_limit bigint, allowed_mime_types text[]
+);
 grant usage on schema auth to anon, authenticated, service_role;
 grant usage on schema public to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;

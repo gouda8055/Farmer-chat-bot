@@ -308,7 +308,7 @@ describe("Sarvam adapter", () => {
     expect(await llm.complete([{ role: "user", content: "hi" }])).toBe("hello");
     expect(seen?.url).toBe(SARVAM_CHAT_URL);
     expect((seen?.init.headers as Record<string, string>)["api-subscription-key"]).toBe("test-key");
-    expect(JSON.parse(String(seen?.init.body))).toMatchObject({ model: "sarvam-105b", temperature: 0 });
+    expect(JSON.parse(String(seen?.init.body))).toMatchObject({ model: "sarvam-105b", temperature: 0, reasoning_effort: null });
   });
   it("reports Sarvam errors", async () => {
     const fetchImpl = (async () => new Response("bad key", { status: 403 })) as unknown as typeof fetch;

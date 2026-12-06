@@ -1,5 +1,5 @@
-import Chat from "./_components/Chat";
+import FarmerApp from "./_components/farmer/FarmerApp";
 
 export default function Home() {
-  return <Chat />;
+  return <FarmerApp />;
 }

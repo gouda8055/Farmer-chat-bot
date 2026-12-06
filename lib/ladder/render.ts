@@ -101,14 +101,14 @@ export function renderScheme(kb: Knowledge, item: SchemeItem, language: string, 
   const L = (x: Record<string, string>) => pick(x, language);
   const sections: Section[] = [{ items: [L(b.summary)] }];
   const statusNote = b.scheme_status !== "active" ? msg(kb, "scheme_not_active", language, { status: b.scheme_status }) : "";
-  if (statusNote) sections.push({ heading: msg(kb, "h_status", language), items: [statusNote] });
-  const add = (key: Parameters<typeof msg>[1], items: string[]) => {
-    if (items.length) sections.push({ heading: msg(kb, key, language), items });
+  if (statusNote) sections.push({ heading: msg(kb, "h_status", language), items: [statusNote], style: "warning" });
+  const add = (key: Parameters<typeof msg>[1], items: string[], style?: Section["style"]) => {
+    if (items.length) sections.push({ heading: msg(kb, key, language), items, ...(style ? { style } : {}) });
   };
-  add("h_benefits", b.benefits.map((x) => L(x.text)));
+  add("h_benefits", b.benefits.map((x) => L(x.text)), "highlight");
   add("h_eligibility", b.eligibility.map(L));
-  add("h_documents", b.documents.map(L));
-  add("h_apply", [...b.how_to_apply.map(L), ...(b.portal_url ? [b.portal_url] : [])]);
+  add("h_documents", b.documents.map(L), "chips");
+  add("h_apply", [...b.how_to_apply.map(L), ...(b.portal_url ? [b.portal_url] : [])], "steps");
   if (b.helpline) add("h_helpline", [b.helpline]);
   a.sections = sections;
   a.spoken = fitSpoken(
@@ -145,8 +145,8 @@ export function renderDisease(kb: Knowledge, item: DiseaseItem, language: string
   const practices = clean(
     [...b.ipm.cultural, ...b.ipm.mechanical, ...b.ipm.biological].map((p) => (p.dose_text ? `${L(p.text)} (${p.dose_text})` : L(p.text))),
   ).slice(0, 6);
-  if (practices.length) sections.push({ heading: msg(kb, "h_do", language), items: practices });
-  if (b.resistant_varieties.length) sections.push({ heading: msg(kb, "h_varieties", language), items: b.resistant_varieties });
+  if (practices.length) sections.push({ heading: msg(kb, "h_do", language), items: practices, style: "steps" });
+  if (b.resistant_varieties.length) sections.push({ heading: msg(kb, "h_varieties", language), items: b.resistant_varieties, style: "chips" });
   if (allowedChems.length) {
     sections.push({
       heading: msg(kb, "h_chemical", language),
@@ -157,7 +157,7 @@ export function renderDisease(kb: Knowledge, item: DiseaseItem, language: string
   }
   const expert = clean(b.escalate_if);
   if (expert.length) sections.push({ heading: msg(kb, "h_expert", language), items: expert });
-  if (allowedChems.length) sections.push({ items: [msg(kb, "safety", language)] });
+  if (allowedChems.length) sections.push({ items: [msg(kb, "safety", language)], style: "warning" });
 
   a.sections = sections;
   a.allowed_chemicals = allowed;

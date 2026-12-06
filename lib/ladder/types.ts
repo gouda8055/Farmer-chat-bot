@@ -57,7 +57,12 @@ export type AnswerSource = {
   last_verified: string | null;
 };
 
-export type Section = { heading?: string; items: string[] };
+/**
+ * One block of an answer. `style` tells the screen how to lay it out
+ * (numbered steps, small chips, a yellow warning box, a highlighted benefit).
+ */
+export type SectionStyle = "steps" | "chips" | "warning" | "highlight";
+export type Section = { heading?: string; items: string[]; style?: SectionStyle };
 
 export type TraceStep = { level: LadderLevel; note: string };
 

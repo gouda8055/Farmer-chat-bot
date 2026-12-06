@@ -39,7 +39,7 @@ export async function POST(request: Request): Promise<NextResponse<AskReply>> {
         sessionId,
         language,
         question: req.choice ? (req.label ?? JSON.stringify(req.choice)) : (req.text ?? ""),
-        inputMode: req.choice ? "button" : "text",
+        inputMode: req.choice ? "button" : req.voice ? "voice" : "text",
         answer,
       });
     } catch (err) {
@@ -50,5 +50,5 @@ export async function POST(request: Request): Promise<NextResponse<AskReply>> {
     console.error("/api/ask: SESSION_HASH_SALT is not set, so the conversation was not saved");
   }
 
-  return NextResponse.json({ answer: toPublic(answer), answer_id: answerId });
+  return NextResponse.json({ answer: toPublic(answer, (id) => kb.schemes.some((x) => x.id === id)), answer_id: answerId });
 }

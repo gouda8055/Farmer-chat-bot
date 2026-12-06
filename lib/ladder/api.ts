@@ -16,6 +16,8 @@ export const AskRequest = z
     choice: ChoiceSchema.optional(),
     /** The button text, saved as the farmer's message when a button was tapped. */
     label: z.string().max(200).optional(),
+    /** True when the text came from speech-to-text (saved as a voice question). */
+    voice: z.boolean().optional(),
   })
   .refine((r) => (r.text !== undefined) !== (r.choice !== undefined), "Send either text or a choice");
 export type AskRequest = z.infer<typeof AskRequest>;
@@ -26,16 +28,33 @@ export const FeedbackRequest = z.object({
   rating: z.enum(["helpful", "not_helpful"]),
 });
 
+/**
+ * How the screen should show an answer:
+ * question = one step of a yes/no question tree; choices = a list of buttons to pick from;
+ * disease / scheme = a full card; info = any other answer (FAQ, rule, "not sure").
+ */
+export type AnswerKind = "question" | "choices" | "disease" | "scheme" | "info";
+
 /** What the farmer's screen gets (no internal trace). */
 export type PublicAnswer = Pick<
   Answer,
-  "language" | "level" | "title" | "sections" | "spoken" | "sources" | "buttons" | "escalated"
->;
+  "language" | "level" | "title" | "sections" | "spoken" | "sources" | "buttons" | "escalated" | "chemical_advice"
+> & { kind: AnswerKind };
 
 export type AskReply = { answer: PublicAnswer; answer_id: string | null } | { error: string };
 
-export function toPublic(a: Answer): PublicAnswer {
+export function answerKind(a: Answer, isScheme: (cardId: string) => boolean): AnswerKind {
+  const m = a.matched ?? "";
+  if (m.startsWith("tree:") && a.buttons.length > 0) return "question";
+  if (m.startsWith("card:")) return isScheme(m.slice(5)) ? "scheme" : "disease";
+  if (a.buttons.length > 0 && a.sections.length === 0) return "choices";
+  return "info";
+}
+
+export function toPublic(a: Answer, isScheme: (cardId: string) => boolean = () => false): PublicAnswer {
   return {
+    kind: answerKind(a, isScheme),
+    chemical_advice: a.chemical_advice,
     language: a.language,
     level: a.level,
     title: a.title,
