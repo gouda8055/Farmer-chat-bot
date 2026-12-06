@@ -150,3 +150,34 @@ describe("set_card_status workflow", () => {
     await expect(setStatus(r.id, "published")).rejects.toThrow(/not this card's crop/);
   });
 });
+
+describe("history and audit cannot be bypassed", () => {
+  it("rejects an admin changing a card table directly", async () => {
+    await expect(
+      asActor(db, admin, () => db.query("update public.disease_cards set body = '{}'::jsonb")),
+    ).rejects.toThrow(/save_card or set_card_status/);
+    await expect(
+      asActor(db, admin, () =>
+        db.query("insert into public.scheme_cards (region_code, slug, body) values ('ka', 'sneaky', '{}'::jsonb)"),
+      ),
+    ).rejects.toThrow(/save_card or set_card_status/);
+  });
+
+  it("writes an audit row for every registry and lexicon change, with before/after", async () => {
+    const res = await asActor(db, admin, async () => {
+      await db.query(
+        "insert into public.lexicon (region_code, language, term, canonical, kind) values ('ka', 'kn', 'ಜೋಳ', 'sorghum', 'crop')",
+      );
+      await db.query("update public.lexicon set notes = 'checked' where term = 'ಜೋಳ'");
+      await db.query("delete from public.lexicon where term = 'ಜೋಳ'");
+      return db.query<{ action: string; email: string }>(
+        "select action, actor_email as email from public.audit_log where entity_type = 'lexicon' order by id",
+      );
+    });
+    expect(res.rows).toEqual([
+      { action: "insert", email: "admin@example.com" },
+      { action: "update", email: "admin@example.com" },
+      { action: "delete", email: "admin@example.com" },
+    ]);
+  });
+});

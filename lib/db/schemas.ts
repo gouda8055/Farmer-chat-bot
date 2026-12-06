@@ -432,6 +432,6 @@ export function isSample(body: unknown): boolean {
 export function formatIssues(error: z.ZodError): { path: string; message: string }[] {
   return error.issues.map((issue) => ({
     path: issue.path.map(String).join("."),
-    message: issue.message,
+    message: /received undefined$/.test(issue.message) ? "This is required" : issue.message,
   }));
 }
