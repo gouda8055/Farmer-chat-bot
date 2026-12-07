@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/db/admin-auth";
 import { signOut } from "../login/actions";
 
 const NAV = [
+  { href: "/admin/questions", label: "Questions asked" },
   { href: "/admin/cards", label: "All cards" },
   { href: "/admin/cards?type=disease", label: "Disease / pest" },
   { href: "/admin/cards?type=scheme", label: "Schemes" },

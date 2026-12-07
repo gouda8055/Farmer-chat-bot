@@ -50,6 +50,9 @@ web address; unknown schemes get the scheme list, never AI eligibility.
 Secrets only in .env.local / Vercel env. Never expose service-role keys
 to the browser. RLS on every table. Hash any identifiers with a salt.
 Collect minimum data; honour deletion requests (DPDP Act 2023).
+Exception (owner's decision, 7 Dec 2026): for testing, the real IP of each
+question is kept in request_ips for 7 days, then wiped automatically; only
+admins can read it (admin "Questions asked" page).
 
 ## Folders
 app/, app/api/, lib/ladder/, lib/providers/, lib/db/,

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp } from "@/lib/db/client-ip";
 import { hashSessionId, saveExchange, sessionFor } from "@/lib/db/conversation";
 import { loadKnowledge } from "@/lib/db/knowledge-db";
 import { supabaseService } from "@/lib/db/supabase-service";
@@ -41,6 +42,7 @@ export async function POST(request: Request): Promise<NextResponse<AskReply>> {
         question: req.choice ? (req.label ?? JSON.stringify(req.choice)) : (req.text ?? ""),
         inputMode: req.choice ? "button" : req.voice ? "voice" : "text",
         answer,
+        ip: clientIp(request.headers),
       });
     } catch (err) {
       // The farmer still gets the answer; the problem is logged for the team.

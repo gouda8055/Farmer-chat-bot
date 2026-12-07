@@ -34,13 +34,20 @@ export async function sessionFor(db: SupabaseClient, sessionHash: string, region
 
 export async function saveExchange(
   db: SupabaseClient,
-  input: { sessionId: string; language: string; question: string; inputMode: "text" | "button" | "voice"; answer: Answer },
+  input: { sessionId: string; language: string; question: string; inputMode: "text" | "button" | "voice"; answer: Answer; ip?: string | null },
 ): Promise<string> {
-  const { sessionId, language, question, inputMode, answer } = input;
+  const { sessionId, language, question, inputMode, answer, ip } = input;
   const q = (await must(
     db.from("messages").insert({ session_id: sessionId, role: "farmer", input_mode: inputMode, language, text: question }).select("id").single(),
     "the question",
   )) as { id: string };
+  if (ip) {
+    // Testing aid: the IP is wiped after 7 days. A failure here never blocks the answer.
+    const { error } = await db.from("request_ips").insert({ message_id: q.id, ip });
+    if (error) console.error("Could not save the IP address:", error.message);
+    const { error: purgeError } = await db.rpc("purge_expired_ips");
+    if (purgeError) console.error("Could not wipe old IP addresses:", purgeError.message);
+  }
   const text = displayText(answer);
   await must(db.from("messages").insert({ session_id: sessionId, role: "bot", language, text }).select("id").single(), "the reply");
   const saved = (await must(
