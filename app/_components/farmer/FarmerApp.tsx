@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { AskReply, PublicAnswer } from "@/lib/ladder/api";
 import type { Menu } from "@/lib/ladder/menu";
-import type { Choice, Section } from "@/lib/ladder/types";
+import type { Choice, FollowUp, Section } from "@/lib/ladder/types";
 import AudioBar from "./AudioBar";
 import { playSpeech, sessionId, stopSpeech, unlockAudio } from "./speech";
 import { Bi, Icon, Logo, t, telHref, TEXT, type Lang, type TextKey } from "./ui";
@@ -25,6 +25,7 @@ type Screen =
   | { name: "reply"; reply: Reply };
 
 const CONSENT_VERSION = "v1";
+const CONTEXT_MINUTES = 30;
 const KCC = { name: "Kisan Call Centre", number: "1800-180-1551" };
 
 export default function FarmerApp() {
@@ -36,6 +37,10 @@ export default function FarmerApp() {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [last, setLast] = useState<Reply | null>(null);
+  // What the last answer was about, so the next question can be a follow-up. Forgotten after 30 minutes or on Home.
+  const [context, setContext] = useState<{ value: FollowUp; at: number } | null>(null);
+  const followUp = context?.value ?? null;
+  const fresh = (c: typeof context) => (c && Date.now() - c.at < CONTEXT_MINUTES * 60_000 ? c : null);
   const screen = stack[stack.length - 1];
   const helpline = menu?.helpline ?? KCC;
 
@@ -80,6 +85,7 @@ export default function FarmerApp() {
   const go = useCallback((next: Screen, replace = false) => {
     stopSpeech();
     setFailed(false);
+    if (next.name === "ask") setContext((c) => (c && Date.now() - c.at < CONTEXT_MINUTES * 60_000 ? c : null));
     if (replace) setStack((s) => [...s.slice(0, -1), next]);
     else {
       window.history.pushState({ farmer: true }, "");
@@ -91,6 +97,7 @@ export default function FarmerApp() {
   const goHome = useCallback(() => {
     stopSpeech();
     setFailed(false);
+    setContext(null);
     setStack([{ name: "home" }]);
   }, []);
 
@@ -106,10 +113,11 @@ export default function FarmerApp() {
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId(), language: lang, ...body }),
+        body: JSON.stringify({ session_id: sessionId(), language: lang, ...body, ...(body.text ? { previous: fresh(context)?.value ?? null } : {}) }),
       });
       const data = (await res.json()) as AskReply;
       if (!("answer" in data)) throw new Error(data.error);
+      setContext(data.answer.context ? { value: data.answer.context, at: Date.now() } : null);
       const reply: Reply = { answer: data.answer, answerId: data.answer_id, voice: !!body.voice, step: opts.step ?? 1 };
       if (reply.answer.kind !== "question" && reply.answer.kind !== "choices") {
         setLast(reply);
@@ -179,7 +187,21 @@ export default function FarmerApp() {
       break;
     case "ask":
       title = <Bi k="ask" lang={lang} big="text-base" />;
-      body = <VoiceAsk lang={lang} busy={busy} autoStart={screen.listen} onAsk={(text, voice) => ask({ text, voice })} fallback={fallback} />;
+      body = (
+        <>
+          {followUp && (
+            <div className="mb-3 flex items-start gap-2 rounded-xl bg-tint p-3 text-base">
+              <span className="min-w-0 flex-1">
+                <span className="font-semibold text-muted">{t("followingUp", lang)}:</span> “{followUp.question.split(" → ").pop()}”
+              </span>
+              <button type="button" onClick={() => setContext(null)} className="shrink-0 rounded-lg border border-line bg-white px-3 py-1 font-semibold">
+                {t("newTopic", lang)}
+              </button>
+            </div>
+          )}
+          <VoiceAsk lang={lang} busy={busy} autoStart={screen.listen} onAsk={(text, voice) => ask({ text, voice })} fallback={fallback} />
+        </>
+      );
       break;
     case "soon":
       title = <Bi k={screen.what} lang={lang} big="text-base" />;

@@ -15,6 +15,7 @@
  */
 import type { LlmProvider } from "@/lib/providers/llm";
 import { adviceProblems, renderAdvice } from "./advice";
+import { cleanPrevious, contextFor, describeItem, isFollowUp, itemFor } from "./followup";
 import { matchDisease, matchFaq, matchScheme, matchTree, treeForCrop } from "./match";
 import { blocksCrop, sameIngredient } from "./pesticide-check";
 import {
@@ -30,7 +31,7 @@ import {
 import { routeWithAi } from "./router";
 import { checkRules, type RuleId } from "./rules";
 import { containsPhrase, normalise } from "./text";
-import type { Answer, AnyItem, Choice, Knowledge, LadderLevel, Question, TraceStep } from "./types";
+import type { Answer, AnyItem, Choice, FollowUp, Knowledge, LadderLevel, Question, TraceStep } from "./types";
 import { understand } from "./understand";
 import { validateAnswer } from "./validate";
 
@@ -93,6 +94,23 @@ const NEW_OR_MONEY = ["new", "hosa", "ಹೊಸ", "₹", "rupees", "rs", "ರೂ
 export async function answerQuestion(kb: Knowledge, q: Question, language: string, deps: LadderDeps = {}): Promise<Answer> {
   if (q.choice) return answerChoice(kb, q.choice, language);
   const text = q.text ?? "";
+  const prev = cleanPrevious(kb, q.previous);
+  const seen = { crops: [] as string[], followUp: false };
+  const a = await answerText(kb, text, language, deps, prev, seen);
+  // Remember what this answer was about, for the next question.
+  const question = seen.followUp && prev?.question ? `${prev.question} → ${text}` : text;
+  a.context = contextFor(kb, a, question, seen.crops, seen.followUp ? prev : null);
+  return a;
+}
+
+async function answerText(
+  kb: Knowledge,
+  text: string,
+  language: string,
+  deps: LadderDeps,
+  prev: FollowUp | null,
+  seen: { crops: string[]; followUp: boolean },
+): Promise<Answer> {
   const trace: TraceStep[] = [];
 
   // L0
@@ -106,6 +124,15 @@ export async function answerQuestion(kb: Knowledge, q: Question, language: strin
   const rule = checkRules(u.tokens, u.chemicals.length);
   if (rule) return ruleAnswer(kb, rule, language, trace);
 
+  // Follow-up: a question with no crop, scheme or card of its own is read with the last one.
+  const followUp = prev !== null && isFollowUp(kb, u, prev);
+  seen.followUp = followUp;
+  if (followUp && prev.crops.length > 0) u.crops = [...prev.crops];
+  seen.crops = u.crops;
+  if (followUp) {
+    trace.push({ level: "L2", note: `follow-up to "${prev.question.slice(-80)}"${prev.crops.length ? `; crop carried over: ${prev.crops}` : ""}${prev.matched ? `; earlier page ${prev.matched}` : ""}` });
+  }
+
   trace.push({
     level: "L2",
     note: `intent ${u.intent}; crops [${u.crops}]; symptoms [${u.symptoms}]; chemicals [${u.chemicals}]; hints [${[...u.cardHints, ...u.schemeHints]}]`,
@@ -113,7 +140,8 @@ export async function answerQuestion(kb: Knowledge, q: Question, language: strin
 
   // L3
   const faq = matchFaq(kb, u);
-  const tree = matchTree(kb, u);
+  // A carried-over crop alone must not start a question tree: the new question needs signs of its own.
+  const tree = followUp && u.symptoms.length === 0 ? null : matchTree(kb, u);
   if (faq) {
     const diagnostic = faq.item.body.intent === "disease_pest" && faq.item.body.card_ids.length > 1;
     if (diagnostic && tree) {
@@ -189,7 +217,8 @@ export async function answerQuestion(kb: Knowledge, q: Question, language: strin
   let advice: string | undefined;
   if (deps.llm) {
     try {
-      const routed = await routeWithAi(deps.llm, kb, text, { crops: u.crops, language });
+      const earlier = followUp ? { question: prev.question, page: describeItem(itemFor(kb, prev.matched)) } : undefined;
+      const routed = await routeWithAi(deps.llm, kb, text, { crops: u.crops, language, previous: earlier });
       trace.push({ level: "L6", note: `${deps.llm.name}: ${routed.note}` });
       if (routed.item) return finish(kb, render(kb, routed.item, language, "L6"), language, trace, `AI picked ${routed.item.id}`);
       advice = routed.advice;
@@ -239,6 +268,13 @@ export async function answerQuestion(kb: Knowledge, q: Question, language: strin
 
 /** A tapped button: open a card, or take the next step in a question tree. */
 export function answerChoice(kb: Knowledge, choice: Choice, language: string): Answer {
+  const a = choiceAnswer(kb, choice, language);
+  const crop = choice.kind === "tree" && choice.next.startsWith("set_crop:") ? [choice.next.slice("set_crop:".length)] : [];
+  a.context = contextFor(kb, a, a.title, crop, null);
+  return a;
+}
+
+function choiceAnswer(kb: Knowledge, choice: Choice, language: string): Answer {
   const trace: TraceStep[] = [{ level: "L0", note: `button ${JSON.stringify(choice)}` }];
   if (choice.kind === "card") {
     const item =

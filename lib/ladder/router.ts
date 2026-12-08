@@ -50,6 +50,8 @@ In "advice" NEVER:
 If the question needs any of those, give safe general steps instead and say to confirm with the local agriculture office.
 If the question is not about farming, say politely that you help with farming questions.
 When a page answers the question, leave "advice" empty.
+If an "Earlier question" is given, the new question is a follow-up: read both together. If the earlier page
+answers the follow-up, choose it again; otherwise write "advice" about the same crop and problem.
 Reply with JSON only, no other words: {"id": "<ID or null>", "confident": true or false, "advice": "<text or empty>"}`;
 
 /** Pulls {"id": …, "confident": …} out of the model's reply. */
@@ -72,11 +74,13 @@ export async function routeWithAi(
   llm: LlmProvider,
   kb: Knowledge,
   question: string,
-  hints: { crops: string[]; language?: string },
+  hints: { crops: string[]; language?: string; previous?: { question: string; page: string | null } },
 ): Promise<{ item: AnyItem | null; note: string; advice?: string }> {
   const list = catalog(kb);
   if (list.length === 0) return { item: null, note: "no published pages to choose from" };
   const user = [
+    hints.previous ? `Earlier question: ${hints.previous.question}` : "",
+    hints.previous?.page ? `Page shown for the earlier question: ${hints.previous.page}` : "",
     `Question: ${question}`,
     hints.crops.length ? `Crop mentioned: ${hints.crops.join(", ")}` : "",
     `Language for "advice": ${hints.language === "kn" ? "Kannada (in Kannada script)" : "English"}`,

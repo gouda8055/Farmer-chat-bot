@@ -18,6 +18,15 @@ export const AskRequest = z
     label: z.string().max(200).optional(),
     /** True when the text came from speech-to-text (saved as a voice question). */
     voice: z.boolean().optional(),
+    /** The context of the last answer, for follow-up questions (checked on the server). */
+    previous: z
+      .object({
+        question: z.string().max(500),
+        matched: z.string().max(100).nullable(),
+        crops: z.array(z.string().max(40)).max(5),
+      })
+      .nullable()
+      .optional(),
   })
   .refine((r) => (r.text !== undefined) !== (r.choice !== undefined), "Send either text or a choice");
 export type AskRequest = z.infer<typeof AskRequest>;
@@ -38,7 +47,7 @@ export type AnswerKind = "question" | "choices" | "disease" | "scheme" | "info";
 /** What the farmer's screen gets (no internal trace). */
 export type PublicAnswer = Pick<
   Answer,
-  "language" | "level" | "title" | "sections" | "spoken" | "sources" | "buttons" | "escalated" | "chemical_advice"
+  "language" | "level" | "title" | "sections" | "spoken" | "sources" | "buttons" | "escalated" | "chemical_advice" | "context"
 > & { kind: AnswerKind };
 
 export type AskReply = { answer: PublicAnswer; answer_id: string | null } | { error: string };
@@ -63,5 +72,6 @@ export function toPublic(a: Answer, isScheme: (cardId: string) => boolean = () =
     sources: a.sources,
     buttons: a.buttons,
     escalated: a.escalated,
+    context: a.context,
   };
 }

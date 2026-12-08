@@ -86,8 +86,16 @@ export type Answer = {
   /** True when the answer recommends a chemical: it must end with the safety line. */
   chemical_advice: boolean;
   trace: TraceStep[];
+  /** Remembered for the next question (follow-ups). */
+  context?: FollowUp;
 };
 
+/**
+ * What the bot remembers from the last answer, so a follow-up question
+ * ("and how much water?") is read together with it. Sent back by the browser.
+ */
+export type FollowUp = { question: string; matched: string | null; crops: string[] };
+
 export type Question =
-  | { text: string; choice?: undefined }
-  | { text?: undefined; choice: Choice };
+  | { text: string; choice?: undefined; previous?: FollowUp | null }
+  | { text?: undefined; choice: Choice; previous?: FollowUp | null };

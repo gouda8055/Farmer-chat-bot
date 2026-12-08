@@ -72,6 +72,8 @@ export const TEXT = {
   helpful: { kn: "ಉಪಯುಕ್ತವಾಯಿತೇ?", en: "Was this helpful?" },
   thanks: { kn: "ಧನ್ಯವಾದ!", en: "Thank you!" },
   askMore: { kn: "ಇನ್ನಷ್ಟು ಕೇಳಿ", en: "Ask more" },
+  followingUp: { kn: "ಹಿಂದಿನ ಪ್ರಶ್ನೆಗೆ ಮುಂದುವರಿಕೆ", en: "Continuing from" },
+  newTopic: { kn: "ಹೊಸ ವಿಷಯ", en: "New topic" },
   expert: { kn: "ತಜ್ಞರಿಗೆ ಕರೆ", en: "Call expert" },
   call: { kn: "ಕರೆ ಮಾಡಿ", en: "Call" },
   all: { kn: "ಎಲ್ಲಾ", en: "All" },

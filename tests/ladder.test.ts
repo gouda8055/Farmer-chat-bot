@@ -385,3 +385,75 @@ describe("L6 general advice (no card fits)", () => {
     expect(parseRoute('{"id": null, "confident": false, "advice": "ಭತ್ತ {ಬೆಳೆ} ಒಳ್ಳೆಯದು"}')).toEqual({ id: null, confident: false, advice: "ಭತ್ತ {ಬೆಳೆ} ಒಳ್ಳೆಯದು" });
   });
 });
+
+describe("Follow-up questions (memory of the last answer)", () => {
+  const capture = (reply: string) => {
+    const seen: string[] = [];
+    const llm: LlmProvider = { name: "fake", complete: async (m) => (seen.push(m.map((x) => x.content).join("\n")), reply) };
+    return { llm, seen };
+  };
+  const advice = JSON.stringify({ id: null, confident: false, advice: "Keep the field wet but not flooded, and drain extra water after heavy rain." });
+
+  it("remembers the card and crop of each answer", async () => {
+    const a = await ask("paddy blast disease");
+    expect(a.matched).toBe("card:PADDY-BLAST");
+    expect(a.context).toEqual({ question: "paddy blast disease", matched: "card:PADDY-BLAST", crops: ["paddy"] });
+  });
+
+  it("carries the crop over when the follow-up names none, so the right crop's questions start", async () => {
+    const alone = await ask("the leaves are drying");
+    expect(alone.matched).not.toBe("tree:TREE-PADDY-PROBLEM");
+    const a = await answerQuestion(kb, { text: "the leaves are drying", previous: { question: "my paddy field", matched: null, crops: ["paddy"] } }, "en");
+    expect(a.matched).toBe("tree:TREE-PADDY-PROBLEM");
+    expect(a.trace.some((s) => s.note.startsWith("follow-up to"))).toBe(true);
+  });
+
+  it("tells the AI the earlier question and page, and answers in that context", async () => {
+    const { llm, seen } = capture(advice);
+    const previous = { question: "paddy blast disease", matched: "card:PADDY-BLAST", crops: ["paddy"] };
+    const a = await answerQuestion(kb, { text: "and how much water should I give?", previous }, "en", { llm });
+    expect(seen[0]).toContain("Earlier question: paddy blast disease");
+    expect(seen[0]).toContain("Page shown for the earlier question: PADDY-BLAST");
+    expect(a.rule).toBe("ai_general_advice");
+    // A carried crop alone does not start a question tree.
+    expect(a.matched).toBeUndefined();
+    // The topic stays the same for the next follow-up.
+    expect(a.context).toEqual({ question: "paddy blast disease → and how much water should I give?", matched: "card:PADDY-BLAST", crops: ["paddy"] });
+  });
+
+  it("a question about another crop or a scheme starts a new topic", async () => {
+    const { llm, seen } = capture(advice);
+    const previous = { question: "paddy blast disease", matched: "card:PADDY-BLAST", crops: ["paddy"] };
+    const a = await answerQuestion(kb, { text: "PM Kisan amount how much", previous }, "en", { llm });
+    expect(a.matched).toBe("faq:FAQ-PMKISAN-AMOUNT");
+    expect(a.trace.some((s) => s.note.startsWith("follow-up to"))).toBe(false);
+    expect(seen).toHaveLength(0);
+  });
+
+  it("after a scheme answer, 'how do I apply?' follows on from that scheme", async () => {
+    const { llm, seen } = capture(JSON.stringify({ id: "C-PM-KISAN", confident: true }));
+    const previous = { question: "pm kisan", matched: "card:C-PM-KISAN", crops: [] };
+    const a = await answerQuestion(kb, { text: "how do I apply?", previous }, "en", { llm });
+    expect(seen[0]).toContain("Page shown for the earlier question: C-PM-KISAN");
+    expect(a.matched).toBe("card:C-PM-KISAN");
+  });
+
+  it("ignores made-up crops and cards sent by the browser", async () => {
+    const { llm, seen } = capture(advice);
+    const previous = { question: "x", matched: "card:NOT-A-CARD", crops: ["unicorn"] };
+    await answerQuestion(kb, { text: "how much water should I give?", previous }, "en", { llm });
+    expect(seen[0]).not.toContain("NOT-A-CARD");
+    expect(seen[0]).not.toContain("unicorn");
+  });
+
+  it("safety rules still win on a follow-up", async () => {
+    const previous = { question: "paddy blast disease", matched: "card:PADDY-BLAST", crops: ["paddy"] };
+    const a = await answerQuestion(kb, { text: "can I use double the dose?", previous }, "en");
+    expect(a.rule).toBe("refuse_dose_change");
+  });
+
+  it("a tapped crop button is remembered too", () => {
+    const a = answerChoice(kb, { kind: "tree", tree_id: null, next: "set_crop:paddy" }, "en");
+    expect(a.context?.crops).toEqual(["paddy"]);
+  });
+});

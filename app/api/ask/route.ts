@@ -29,7 +29,12 @@ export async function POST(request: Request): Promise<NextResponse<AskReply>> {
   }
   const language = kb.region.languages.some((l) => l.code === req.language) ? req.language : "en";
 
-  const answer = await answerQuestion(kb, req.choice ? { choice: req.choice } : { text: req.text ?? "" }, language, { llm: getLlm() });
+  const answer = await answerQuestion(
+    kb,
+    req.choice ? { choice: req.choice } : { text: req.text ?? "", previous: req.previous ?? null },
+    language,
+    { llm: getLlm() },
+  );
 
   let answerId: string | null = null;
   const salt = process.env.SESSION_HASH_SALT;
