@@ -43,6 +43,7 @@ const RULE_TEXT: Record<Exclude<RuleId, never>, { title: Parameters<typeof rende
   ask_repeat: { title: "not_sure_title", body: "ask_repeat", escalate: false },
   escalate_or_emergency: { title: "emergency_title", body: "emergency", escalate: true },
   refuse_political: { title: "political_title", body: "political", escalate: false },
+  identity: { title: "identity_title", body: "identity", escalate: false },
   escalate_vet: { title: "vet_title", body: "vet", escalate: true },
   refuse_dose_change: { title: "dose_title", body: "dose", escalate: false },
 };

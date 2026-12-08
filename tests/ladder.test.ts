@@ -338,7 +338,8 @@ describe("L6 general advice (no card fits)", () => {
     expect(a.level).toBe("L6");
     expect(a.title).toBe("General advice");
     expect(a.sections.at(-1)?.style).toBe("warning");
-    expect(a.sections.at(-1)?.items[0]).toContain("not checked by experts");
+    expect(a.sections.at(-1)?.items[0]).toContain("confirm with the Kisan Call Centre");
+    expect(JSON.stringify(a)).not.toContain("not checked");
     expect(a.sources[0].source_name).toContain("Sarvam AI");
     expect(a.spoken.length).toBeLessThanOrEqual(SPOKEN_LIMIT);
     expect(a.spoken).toContain("twenty to thirty-five");
@@ -455,5 +456,33 @@ describe("Follow-up questions (memory of the last answer)", () => {
   it("a tapped crop button is remembered too", () => {
     const a = answerChoice(kb, { kind: "tree", tree_id: null, next: "set_crop:paddy" }, "en");
     expect(a.context?.crops).toEqual(["paddy"]);
+  });
+});
+
+describe("Who are you? (Farmer Helper)", () => {
+  it.each([
+    ["who are you", "en"],
+    ["What is your name?", "en"],
+    ["are you a robot", "en"],
+    ["ನೀನು ಯಾರು", "kn"],
+    ["ನಿಮ್ಮ ಹೆಸರು ಏನು?", "kn"],
+    ["neenu yaaru", "kn"],
+  ])("answers '%s' with Farmer Helper", async (q, lang) => {
+    const a = await ask(q, lang);
+    expect(a.rule).toBe("identity");
+    expect(a.level).toBe("L1");
+    expect(a.escalated).toBe(false);
+    expect(a.title).toContain(lang === "kn" ? "ಫಾರ್ಮರ್ ಹೆಲ್ಪರ್" : "Farmer Helper");
+    expect(a.spoken.length).toBeLessThanOrEqual(SPOKEN_LIMIT);
+  });
+
+  it("says it is not a government service", async () => {
+    const a = await ask("who are you");
+    expect(a.sections.flatMap((s) => s.items).join(" ")).toContain("not a government service");
+  });
+
+  it("a farming question that mentions 'you' is still answered normally", async () => {
+    const a = await ask("can you tell me about paddy blast disease");
+    expect(a.matched).toBe("card:PADDY-BLAST");
   });
 });

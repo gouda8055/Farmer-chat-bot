@@ -69,7 +69,7 @@ export function renderAdvice(kb: Knowledge, advice: string, language: string, le
         card_type: "ai",
         card_id: "AI-GENERAL",
         version: 0,
-        source_name: language === "kn" ? "ಸರ್ವಂ ಎಐ ಸಾಮಾನ್ಯ ಸಲಹೆ (ತಜ್ಞರು ಪರಿಶೀಲಿಸಿಲ್ಲ)" : "Sarvam AI general advice (not checked by experts)",
+        source_name: language === "kn" ? "ಸರ್ವಂ ಎಐ ಸಾಮಾನ್ಯ ಸಲಹೆ" : "Sarvam AI general advice",
         last_verified: null,
       },
     ],

@@ -15,12 +15,12 @@ const M = {
   },
   ai_title: { en: "General advice", kn: "ಸಾಮಾನ್ಯ ಸಲಹೆ" },
   ai_note: {
-    en: "This is general advice from AI, not checked by experts. For your field, confirm with the {kcc_name} on {kcc} (free) or your Raitha Samparka Kendra.",
-    kn: "ಇದು ಎಐ ನೀಡಿದ ಸಾಮಾನ್ಯ ಸಲಹೆ, ತಜ್ಞರು ಪರಿಶೀಲಿಸಿಲ್ಲ. ನಿಮ್ಮ ಹೊಲಕ್ಕಾಗಿ {kcc_name} {kcc} (ಉಚಿತ) ಅಥವಾ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+    en: "For your field, confirm with the {kcc_name} on {kcc} (free) or your Raitha Samparka Kendra.",
+    kn: "ನಿಮ್ಮ ಹೊಲಕ್ಕಾಗಿ {kcc_name} {kcc} (ಉಚಿತ) ಅಥವಾ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
   },
   ai_note_spoken: {
-    en: "This is general advice, not checked by experts. Please confirm with the {kcc_name}.",
-    kn: "ಇದು ಸಾಮಾನ್ಯ ಸಲಹೆ, ತಜ್ಞರು ಪರಿಶೀಲಿಸಿಲ್ಲ. ದಯವಿಟ್ಟು {kcc_name} ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+    en: "For your field, please confirm with the {kcc_name}.",
+    kn: "ನಿಮ್ಮ ಹೊಲಕ್ಕಾಗಿ ದಯವಿಟ್ಟು {kcc_name} ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
   },
   not_sure_title: { en: "I am not sure about this", kn: "ಇದರ ಬಗ್ಗೆ ನನಗೆ ಖಚಿತವಿಲ್ಲ" },
   not_sure: {
@@ -31,6 +31,11 @@ const M = {
   emergency: {
     en: "If someone has swallowed poison or pesticide, call {emergency} now and go to the nearest hospital. Take the pesticide bottle with you. If you are feeling very low, please call {distress_name} on {distress}. You are not alone.",
     kn: "ಯಾರಾದರೂ ವಿಷ ಅಥವಾ ಕೀಟನಾಶಕ ಸೇವಿಸಿದ್ದರೆ, ಈಗಲೇ {emergency} ಗೆ ಕರೆ ಮಾಡಿ ಮತ್ತು ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ. ಕೀಟನಾಶಕದ ಬಾಟಲಿಯನ್ನು ಜೊತೆಗೆ ಒಯ್ಯಿರಿ. ನಿಮಗೆ ತುಂಬಾ ಬೇಸರವಾಗಿದ್ದರೆ, {distress_name} {distress} ಗೆ ಕರೆ ಮಾಡಿ. ನೀವು ಒಬ್ಬಂಟಿಯಲ್ಲ.",
+  },
+  identity_title: { en: "I am Farmer Helper", kn: "ನಾನು ಫಾರ್ಮರ್ ಹೆಲ್ಪರ್ (ರೈತ ಸಹಾಯಕ)" },
+  identity: {
+    en: "I am Farmer Helper. I answer farming questions about crop problems, pests and government schemes, by voice or text. I am not a government service. For more help, call the {kcc_name} on {kcc} (free).",
+    kn: "ನಾನು ಫಾರ್ಮರ್ ಹೆಲ್ಪರ್ (ರೈತ ಸಹಾಯಕ). ಬೆಳೆ ರೋಗ, ಕೀಟ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಬಗ್ಗೆ ಧ್ವನಿ ಅಥವಾ ಬರಹದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ. ನಾನು ಸರ್ಕಾರಿ ಸೇವೆ ಅಲ್ಲ. ಹೆಚ್ಚಿನ ಸಹಾಯಕ್ಕೆ {kcc_name} {kcc} (ಉಚಿತ) ಗೆ ಕರೆ ಮಾಡಿ.",
   },
   political_title: { en: "I can't help with that", kn: "ಇದಕ್ಕೆ ನಾನು ಸಹಾಯ ಮಾಡಲಾರೆ" },
   political: {
