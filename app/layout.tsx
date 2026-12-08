@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Farmer Advice",
+  title: "Raitha Mitra",
   description:
     "Voice-first crop, scheme, mandi price and weather advice for farmers.",
 };
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1B6B3A",
+  themeColor: "#1E7A3C",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

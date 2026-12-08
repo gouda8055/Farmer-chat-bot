@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
-/* Colours from the UI/UX design (green + gold, high contrast for outdoor use). */
+/* Colours from the "Raitha Mitra" design: field green, soft mint, gold accent. */
 @theme {
-  --color-brand: #1b6b3a;
-  --color-brand-dark: #114a28;
+  --color-brand: #1e7a3c;
+  --color-brand-dark: #0f4d25;
+  --color-leaf: #5aa83a;
+  --color-mint: #eef6e8;
+  --color-bubble: #dcefcf;
   --color-gold: #f2c14e;
   --color-gold-dark: #d9a21b;
   --color-ink: #14213d;
@@ -17,7 +20,7 @@
 }
 
 body {
-  background: #ffffff;
+  background: #f3f7ee;
   color: var(--color-ink);
   /* System fonts: no download needed on slow rural connections. */
   font-family: system-ui, "Noto Sans Kannada", "Noto Sans", sans-serif;
@@ -28,3 +31,24 @@ body {
   100% { box-shadow: 0 0 0 22px rgb(180 35 24 / 0); }
 }
 .mic-pulse { animation: mic-pulse 1.2s ease-out infinite; }
+
+/* Listening screen: soft rings around the mic, gentle wave at the bottom. */
+@keyframes ring {
+  0% { transform: scale(0.8); opacity: 0.55; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.ring { animation: ring 1.8s ease-out infinite; }
+.ring-2 { animation-delay: 0.6s; }
+.ring-3 { animation-delay: 1.2s; }
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.wave { animation: wave 6s linear infinite; }
+@keyframes typing {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.dot { animation: typing 1.2s infinite; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }

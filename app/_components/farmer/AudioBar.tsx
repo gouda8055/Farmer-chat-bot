@@ -107,30 +107,28 @@ export default function AudioBar({
     state === "error" ? t("audioFail", lang) : state === "loading" ? t("loading", lang) : t("hearAnswer", lang);
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-brand p-3 text-white">
+    <div className="flex w-fit max-w-full items-center gap-1 rounded-full bg-mint p-1 pr-2">
       <button
         type="button"
         onClick={toggle}
         disabled={state === "loading" || state === "error"}
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-ink disabled:opacity-60"
+        className="flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-base font-bold text-brand-dark shadow-sm disabled:opacity-60"
         aria-label={playing ? "Pause" : t("hearAnswer", lang)}
       >
-        <Icon name={playing ? "pause" : "play"} size={22} />
+        <Icon name={playing ? "pause" : "speaker"} size={20} color="#1E7A3C" />
+        <span>{state === "error" || state === "loading" ? label : t("listen", lang)}</span>
       </button>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <span className="text-base font-semibold">{label}</span>
-        <span className="h-1.5 w-full overflow-hidden rounded-full bg-white/30">
-          <span className="block h-full rounded-full bg-gold transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
-        </span>
-      </div>
+      <span className="mx-1 h-1.5 w-16 overflow-hidden rounded-full bg-white sm:w-24" aria-hidden="true">
+        <span className="block h-full rounded-full bg-brand transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
+      </span>
       <button
         type="button"
         onClick={replay}
         disabled={state === "loading" || state === "error"}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/50 disabled:opacity-60"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-brand disabled:opacity-60"
         aria-label="Replay"
       >
-        <Icon name="replay" size={20} />
+        <Icon name="replay" size={18} />
       </button>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { AskReply, PublicAnswer } from "@/lib/ladder/api";
 import type { Menu } from "@/lib/ladder/menu";
 import type { Choice, FollowUp, Section } from "@/lib/ladder/types";
@@ -8,28 +8,44 @@ import AudioBar from "./AudioBar";
 import { addHistory, LOCAL_KEYS, loadHistory, searchHistory } from "./history";
 import { prepareDocument } from "./photo";
 import { playSpeech, sessionId, stopSpeech, unlockAudio } from "./speech";
-import { Bi, Icon, Logo, t, telHref, TEXT, type Lang, type TextKey } from "./ui";
-import VoiceAsk from "./VoiceAsk";
+import { Bi, Brand, Fields, Icon, Logo, t, telHref, TEXT, type Lang, type TextKey } from "./ui";
+import VoiceAsk, { TypingDots } from "./VoiceAsk";
 
 /**
- * The farmer's app (design: "Farmer Advisory App — UI/UX"): language + consent,
- * home tiles, crops, step-by-step questions, voice / typed questions, answers
- * with read-aloud, schemes. Every answer comes from /api/ask (published cards only).
+ * The farmer's app, "Raitha Mitra" design: home with greeting and tiles, a chat
+ * conversation (farmer's bubbles on the right, answers on the left), a full-screen
+ * listening view, and a green sidebar on big screens. Every answer still comes
+ * from /api/ask (published cards only) — this file only changes how it looks.
  */
 
 type Reply = { answer: PublicAnswer; answerId: string | null; voice: boolean; step: number; docText?: string };
+type Turn = { id: number; q: string | null; reply: Reply };
+type Soon = "prices" | "weather" | "complaint" | "status";
 type Screen =
   | { name: "home" }
   | { name: "crops" }
   | { name: "schemes" }
-  | { name: "ask"; listen?: boolean; quiet?: boolean }
-  | { name: "soon"; what: "prices" | "weather" }
-  | { name: "history" }
-  | { name: "reply"; reply: Reply };
+  | { name: "chat"; listen?: boolean }
+  | { name: "soon"; what: Soon }
+  | { name: "history" };
+type IconName = Parameters<typeof Icon>[0]["name"];
 
 const CONSENT_VERSION = "v1";
 const CONTEXT_MINUTES = 30;
 const KCC = { name: "Kisan Call Centre", number: "1800-180-1551" };
+const SOON_ICON: Record<Soon, IconName> = { prices: "chart", weather: "cloud", complaint: "headset", status: "clipboard" };
+
+const EXAMPLES: Record<Lang, string[]> = {
+  kn: ["ಕಡಲೆ ಗಿಡ ಒಣಗುತ್ತಿದೆ", "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಬಡ್ಡಿ ಎಷ್ಟು?", "ಮಣ್ಣು ಪರೀಕ್ಷೆ ಹೇಗೆ ಮಾಡಿಸುವುದು?"],
+  en: ["My chickpea plants are drying", "What is the interest on Kisan Credit Card?", "How do I get a soil test?"],
+};
+
+let turnId = 0;
+const now = () => Date.now();
+/** The follow-up context, if it is still recent enough to use. */
+function fresh<T extends { at: number }>(c: T | null): T | null {
+  return c && now() - c.at < CONTEXT_MINUTES * 60_000 ? c : null;
+}
 
 export default function FarmerApp() {
   const [ready, setReady] = useState(false);
@@ -38,16 +54,18 @@ export default function FarmerApp() {
   const [stack, setStack] = useState<Screen[]>([{ name: "home" }]);
   const [menu, setMenu] = useState<Menu | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [handsFree, setHandsFree] = useState(false);
+  const [listenSignal, setListenSignal] = useState(0);
   const [docState, setDocState] = useState<null | "reading" | "docTooBig" | "docWrongType" | "docFailed">(null);
+  const [turns, setTurns] = useState<Turn[]>([]);
   const [last, setLast] = useState<Reply | null>(null);
   // What the last answer was about, so the next question can be a follow-up. Forgotten after 30 minutes or on Home.
   const [context, setContext] = useState<{ value: FollowUp; at: number } | null>(null);
-  const followUp = context?.value ?? null;
-  const fresh = (c: typeof context) => (c && Date.now() - c.at < CONTEXT_MINUTES * 60_000 ? c : null);
   const screen = stack[stack.length - 1];
   const helpline = menu?.helpline ?? KCC;
+  const chatEnd = useRef<HTMLDivElement | null>(null);
 
   // Saved choices, read once after the page loads.
   useEffect(() => {
@@ -88,33 +106,62 @@ export default function FarmerApp() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const go = useCallback((next: Screen, replace = false) => {
+  // New messages scroll into view.
+  useEffect(() => {
+    if (screen.name === "chat") chatEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [turns.length, pending, docState, screen.name]);
+
+  const go = useCallback((next: Screen) => {
     stopSpeech();
     setFailed(false);
-    if (next.name === "ask") setContext((c) => (c && Date.now() - c.at < CONTEXT_MINUTES * 60_000 ? c : null));
-    if (replace) setStack((s) => [...s.slice(0, -1), next]);
-    else {
-      window.history.pushState({ farmer: true }, "");
-      setStack((s) => [...s, next]);
-    }
+    window.history.pushState({ farmer: true }, "");
+    setStack((s) => [...s, next]);
     window.scrollTo(0, 0);
+  }, []);
+
+  /** Open the chat (once): later questions stay on it. */
+  const toChat = useCallback(() => {
+    setStack((s) => {
+      if (s[s.length - 1].name === "chat") return s;
+      window.history.pushState({ farmer: true }, "");
+      return [...s, { name: "chat" }];
+    });
   }, []);
 
   const goHome = useCallback(() => {
     stopSpeech();
     setFailed(false);
     setContext(null);
+    setTurns([]);
     setStack([{ name: "home" }]);
   }, []);
 
   const back = () => window.history.back();
 
-  async function ask(body: { text?: string; choice?: Choice; label?: string; voice?: boolean }, opts: { step?: number; replace?: boolean } = {}) {
+  function newTopic() {
+    stopSpeech();
+    setContext(null);
+    setTurns([]);
+  }
+
+  function showReply(q: string | null, reply: Reply, replaceAll = false) {
+    const turn = { id: ++turnId, q, reply };
+    setTurns((ts) => (replaceAll ? [turn] : [...ts, turn]));
+  }
+
+  async function ask(body: { text?: string; choice?: Choice; label?: string; voice?: boolean }, opts: { step?: number } = {}) {
     if (busy) return;
     // Runs inside the farmer's tap: lets the phone play the answer aloud later.
     unlockAudio();
+    stopSpeech();
+    const q = body.text ?? body.label ?? null;
+    // A question from the menus starts a new conversation; typed/spoken ones continue it.
+    const fromMenu = screen.name !== "chat";
+    if (fromMenu && !body.text) setTurns([]);
     setBusy(true);
     setFailed(false);
+    setPending(q);
+    toChat();
     try {
       const res = await fetch("/api/ask", {
         method: "POST",
@@ -123,17 +170,18 @@ export default function FarmerApp() {
       });
       const data = (await res.json()) as AskReply;
       if (!("answer" in data)) throw new Error(data.error);
-      setContext(data.answer.context ? { value: data.answer.context, at: Date.now() } : null);
+      setContext(data.answer.context ? { value: data.answer.context, at: now() } : null);
       const reply: Reply = { answer: data.answer, answerId: data.answer_id, voice: !!body.voice, step: opts.step ?? 1 };
       if (reply.answer.kind !== "question" && reply.answer.kind !== "choices") {
-        addHistory({ at: new Date().toISOString(), question: body.text ?? body.label ?? data.answer.title, answer: data.answer, answerId: data.answer_id });
+        addHistory({ at: new Date().toISOString(), question: q ?? data.answer.title, answer: data.answer, answerId: data.answer_id });
         setLast(reply);
         localStorage.setItem("fab_last", JSON.stringify({ ...reply, voice: false }));
       }
-      go({ name: "reply", reply }, opts.replace);
+      showReply(q, reply);
     } catch {
       setFailed(true);
     } finally {
+      setPending(null);
       setBusy(false);
     }
   }
@@ -142,7 +190,9 @@ export default function FarmerApp() {
   async function readDocument(file: File) {
     if (busy) return;
     unlockAudio();
+    stopSpeech();
     setFailed(false);
+    toChat();
     if (!/^(image\/|application\/pdf)/.test(file.type)) return setDocState("docWrongType");
     setBusy(true);
     setDocState("reading");
@@ -159,11 +209,11 @@ export default function FarmerApp() {
       const data = (await res.json()) as AskReply & { document_text?: string };
       if (!("answer" in data)) return setDocState("docFailed");
       setDocState(null);
-      setContext(data.answer.context ? { value: data.answer.context, at: Date.now() } : null);
+      setContext(data.answer.context ? { value: data.answer.context, at: now() } : null);
       const reply: Reply = { answer: data.answer, answerId: data.answer_id, voice: false, step: 1, docText: data.document_text };
       addHistory({ at: new Date().toISOString(), question: `📄 ${t("docSent", lang)}`, answer: data.answer, answerId: data.answer_id });
       setLast(reply);
-      go({ name: "reply", reply });
+      showReply(`📄 ${file.name || t("docSent", lang)}`, reply);
     } catch {
       setDocState("docFailed");
     } finally {
@@ -171,9 +221,20 @@ export default function FarmerApp() {
     }
   }
 
+  function openOld(q: string, reply: Reply) {
+    setContext(null);
+    showReply(q, { ...reply, voice: false }, true);
+    go({ name: "chat" });
+  }
+
   function chooseLang(l: Lang) {
     setLang(l);
     localStorage.setItem("fab_lang", l);
+  }
+
+  function toggleHandsFree(on: boolean) {
+    setHandsFree(on);
+    localStorage.setItem("fab_handsfree", on ? "1" : "0");
   }
 
   if (!ready) return <div className="min-h-dvh" />;
@@ -192,156 +253,290 @@ export default function FarmerApp() {
     );
   }
 
+  const languages = (menu?.languages ?? ["kn", "en"]) as Lang[];
   const fallback = (
     <div className="grid gap-2">
       <BigChoice icon="leaf" k="cropProblem" lang={lang} onClick={() => go({ name: "crops" })} />
-      <BigChoice icon="doc" k="schemes" lang={lang} onClick={() => go({ name: "schemes" })} />
-      <a href={telHref(helpline.number)} className="flex min-h-14 items-center gap-3 rounded-xl bg-brand px-4 text-lg font-bold text-white">
+      <BigChoice icon="bank" k="schemes" lang={lang} onClick={() => go({ name: "schemes" })} />
+      <a href={telHref(helpline.number)} className="flex min-h-14 items-center gap-3 rounded-2xl bg-brand px-4 text-lg font-bold text-white">
         <Icon name="phone" /> {helpline.name} · {helpline.number}
       </a>
     </div>
+  );
+
+  const composer = (key: string, placeholder: TextKey, extra: { autoStart?: boolean } = {}) => (
+    <VoiceAsk
+      key={key}
+      lang={lang}
+      busy={busy}
+      placeholder={placeholder}
+      autoStart={extra.autoStart}
+      listenSignal={screen.name === "chat" ? listenSignal : 0}
+      quietFail={false}
+      handsFree={handsFree}
+      onAsk={(text, voice) => void ask({ text, voice })}
+      onFile={(f) => void readDocument(f)}
+      fallback={fallback}
+    />
   );
 
   let body: React.ReactNode;
   let title: React.ReactNode = null;
   switch (screen.name) {
     case "home":
-      body = <Home lang={lang} onLang={chooseLang} languages={(menu?.languages ?? ["kn", "en"]) as Lang[]} go={go} last={last} />;
+      body = (
+        <Home
+          lang={lang}
+          languages={languages}
+          onLang={chooseLang}
+          go={go}
+          last={last}
+          onLast={() => last && openOld(last.answer.title, last)}
+          helpline={helpline}
+          composer={composer("home", "typeHere")}
+        />
+      );
       break;
     case "crops":
-      title = <Bi k="cropProblem" lang={lang} big="text-base" />;
+      title = <Bi k="cropProblem" lang={lang} big="text-lg" />;
       body = (
         <Crops
           lang={lang}
           menu={menu}
           busy={busy}
-          onCrop={(id, label) => ask({ choice: { kind: "tree", tree_id: null, next: `set_crop:${id}` }, label })}
-          onCard={(id, label) => ask({ choice: { kind: "card", card_type: "disease", card_id: id }, label })}
-          onVoice={() => go({ name: "ask", listen: true })}
+          onCrop={(id, label) => void ask({ choice: { kind: "tree", tree_id: null, next: `set_crop:${id}` }, label })}
+          onCard={(id, label) => void ask({ choice: { kind: "card", card_type: "disease", card_id: id }, label })}
+          onVoice={() => go({ name: "chat", listen: true })}
         />
       );
       break;
     case "schemes":
-      title = <Bi k="schemes" lang={lang} big="text-base" />;
-      body = <Schemes lang={lang} menu={menu} busy={busy} onPick={(id, label) => ask({ choice: { kind: "card", card_type: "scheme", card_id: id }, label })} />;
-      break;
-    case "ask":
-      title = <Bi k="ask" lang={lang} big="text-base" />;
-      body = (
-        <>
-          {followUp && (
-            <div className="mb-3 flex items-start gap-2 rounded-xl bg-tint p-3 text-base">
-              <span className="min-w-0 flex-1">
-                <span className="font-semibold text-muted">{t("followingUp", lang)}:</span> “{followUp.question.split(" → ").pop()}”
-              </span>
-              <button type="button" onClick={() => setContext(null)} className="shrink-0 rounded-lg border border-line bg-white px-3 py-1 font-semibold">
-                {t("newTopic", lang)}
-              </button>
-            </div>
-          )}
-          <VoiceAsk
-            key={stack.length}
-            lang={lang}
-            busy={busy}
-            autoStart={screen.listen}
-            quietFail={screen.quiet}
-            handsFree={handsFree}
-            onHandsFree={(on) => {
-              setHandsFree(on);
-              localStorage.setItem("fab_handsfree", on ? "1" : "0");
-            }}
-            onAsk={(text, voice) => ask({ text, voice })}
-            fallback={fallback}
-          />
-          <DocButton lang={lang} busy={busy} state={docState} onFile={(f) => void readDocument(f)} />
-        </>
-      );
+      title = <Bi k="schemes" lang={lang} big="text-lg" />;
+      body = <Schemes lang={lang} menu={menu} busy={busy} onPick={(id, label) => void ask({ choice: { kind: "card", card_type: "scheme", card_id: id }, label })} />;
       break;
     case "history":
-      title = <Bi k="history" lang={lang} big="text-base" />;
+      title = <Bi k="history" lang={lang} big="text-lg" />;
       body = (
         <History
           lang={lang}
-          onOpen={(e) => go({ name: "reply", reply: { answer: e.answer, answerId: e.answerId, voice: false, step: 1 } })}
+          onOpen={(e) => openOld(e.question, { answer: e.answer, answerId: e.answerId, voice: false, step: 1 })}
           onDeleted={() => {
             setLast(null);
             setContext(null);
+            setTurns([]);
           }}
         />
       );
       break;
     case "soon":
-      title = <Bi k={screen.what} lang={lang} big="text-base" />;
+      title = <Bi k={screen.what} lang={lang} big="text-lg" />;
       body = <ComingSoon lang={lang} helpline={helpline} what={screen.what} />;
       break;
-    case "reply": {
-      const r = screen.reply;
-      title = <Bi k={r.answer.kind === "question" ? "question" : "answer"} lang={lang} big="text-base" />;
-      body =
-        r.answer.kind === "question" ? (
-          <Diagnose
-            reply={r}
-            lang={lang}
-            busy={busy}
-            onPick={(choice, label) => ask({ choice, label }, { step: r.step + 1 })}
-            onRestart={() => go({ name: "crops" }, true)}
-            onVoice={() => go({ name: "ask", listen: true })}
-          />
-        ) : r.answer.kind === "choices" ? (
-          <Choices reply={r} busy={busy} onPick={(choice, label) => ask({ choice, label })} />
-        ) : (
-          <AnswerView
-            reply={r}
-            lang={lang}
-            helpline={helpline}
-            busy={busy}
-            onPick={(choice, label) => ask({ choice, label })}
-            onAskMore={() => go({ name: "ask" })}
-            onSpeak={() => go({ name: "ask", listen: true })}
-            onEnded={
-              handsFree && r.voice ? () => go({ name: "ask", listen: true, quiet: true }) : undefined
-            }
-          />
-        );
+    case "chat": {
+      title = <Brand lang={lang} size={36} />;
+      const lastTurn = turns[turns.length - 1];
+      body = (
+        <div className="flex flex-1 flex-col">
+          <div className="flex items-center justify-between gap-2 pb-3">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white px-3 text-sm font-semibold shadow-sm" title={t("handsFreeHint", lang)}>
+              <input type="checkbox" checked={handsFree} onChange={(e) => toggleHandsFree(e.target.checked)} className="h-5 w-5 accent-[#1E7A3C]" />
+              {t("handsFree", lang)}
+            </label>
+            {turns.length > 0 && (
+              <button type="button" onClick={newTopic} className="min-h-11 rounded-full bg-white px-4 text-sm font-semibold text-brand-dark shadow-sm">
+                + {t("newTopic", lang)}
+              </button>
+            )}
+          </div>
+          <div className="flex flex-1 flex-col gap-4 pb-4">
+            {turns.length === 0 && !pending && !docState && (
+              <BotBubble>
+                <p className="text-lg font-semibold">{t("greeting", lang)}</p>
+                <p className="text-base text-muted">{t("chatEmpty", lang)}</p>
+                <div className="mt-1 flex flex-col gap-2">
+                  <span className="text-sm font-semibold text-muted">{t("examples", lang)}:</span>
+                  {EXAMPLES[lang].map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      disabled={busy}
+                      onClick={() => void ask({ text: q })}
+                      className="min-h-11 rounded-2xl bg-mint px-4 py-2 text-left text-base font-medium text-brand-dark"
+                    >
+                      “{q}”
+                    </button>
+                  ))}
+                </div>
+              </BotBubble>
+            )}
+            {turns.map((turn) => (
+              <div key={turn.id} className="flex flex-col gap-3">
+                {turn.q && <UserBubble lang={lang}>{turn.q}</UserBubble>}
+                <ReplyBubble
+                  reply={turn.reply}
+                  latest={turn === lastTurn}
+                  lang={lang}
+                  helpline={helpline}
+                  busy={busy}
+                  onPick={(choice, label) => void ask({ choice, label }, { step: turn.reply.step + 1 })}
+                  onRestart={() => go({ name: "crops" })}
+                  onEnded={handsFree && turn === lastTurn && turn.reply.voice ? () => setListenSignal((n) => n + 1) : undefined}
+                />
+              </div>
+            ))}
+            {pending && <UserBubble lang={lang}>{pending}</UserBubble>}
+            {(pending !== null || (busy && docState !== "reading")) && (
+              <BotBubble>
+                <span className="flex items-center gap-2 text-base font-semibold text-brand-dark" role="status">
+                  {t("thinking", lang)} <TypingDots />
+                </span>
+              </BotBubble>
+            )}
+            {docState === "reading" && (
+              <BotBubble>
+                <span className="flex items-center gap-2 text-base font-semibold text-brand-dark" role="status">
+                  {t("readingDoc", lang)} <TypingDots />
+                </span>
+              </BotBubble>
+            )}
+            {docState && docState !== "reading" && (
+              <p className="rounded-2xl bg-warn-bg p-3.5 text-base text-warn-ink" role="alert">
+                {t(docState, lang)}
+              </p>
+            )}
+            {failed && <ErrorNote lang={lang} helpline={helpline} />}
+            <div ref={chatEnd} />
+          </div>
+          <div className="sticky bottom-0 -mx-4 bg-gradient-to-t from-[#f3f7ee] via-[#f3f7ee] to-transparent px-4 pb-4 pt-3">
+            {composer(`chat-${stack.length}`, turns.length ? "askNext" : "typeHere", { autoStart: screen.listen })}
+          </div>
+        </div>
+      );
       break;
     }
   }
 
+  const page = screen.name;
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-white">
-      {screen.name !== "home" && (
-        <header className="sticky top-0 z-10 flex min-h-14 items-center gap-2 border-b border-line bg-white px-3">
-          <button type="button" onClick={back} className="flex h-11 w-11 items-center justify-center rounded-full" aria-label={t("back", lang)}>
-            <Icon name="back" size={24} />
+    <div className="flex min-h-dvh w-full">
+      <Sidebar lang={lang} page={page} soon={screen.name === "soon" ? screen.what : null} go={go} goHome={goHome} helpline={helpline} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="hidden items-center justify-end gap-3 px-8 pt-5 lg:flex">
+          <LangToggle lang={lang} languages={languages} onLang={chooseLang} />
+        </div>
+        <div className={`mx-auto flex w-full flex-1 flex-col ${page === "home" ? "max-w-md lg:max-w-3xl" : "max-w-md lg:max-w-3xl"}`}>
+          {page !== "home" && (
+            <header className="sticky top-0 z-10 flex min-h-16 items-center gap-2 bg-[#f3f7ee]/95 px-3 backdrop-blur lg:static lg:bg-transparent">
+              <button type="button" onClick={back} className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-sm" aria-label={t("back", lang)}>
+                <Icon name="back" size={22} />
+              </button>
+              <div className="min-w-0 flex-1">{title}</div>
+            </header>
+          )}
+          <main className="flex flex-1 flex-col gap-4 px-4 pb-4 pt-2">
+            {failed && page !== "chat" && <ErrorNote lang={lang} helpline={helpline} />}
+            {body}
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------- layout parts ----------
+
+function Sidebar(props: { lang: Lang; page: Screen["name"]; soon: Soon | null; go: (s: Screen) => void; goHome: () => void; helpline: { name: string; number: string } }) {
+  const { lang, page, go } = props;
+  const items: { icon: IconName; k: TextKey; active: boolean; onClick: () => void }[] = [
+    { icon: "home", k: "home", active: page === "home", onClick: props.goHome },
+    { icon: "mic", k: "chat", active: page === "chat", onClick: () => go({ name: "chat" }) },
+    { icon: "leaf", k: "cropProblem", active: page === "crops", onClick: () => go({ name: "crops" }) },
+    { icon: "cloud", k: "weather", active: props.soon === "weather", onClick: () => go({ name: "soon", what: "weather" }) },
+    { icon: "chart", k: "prices", active: props.soon === "prices", onClick: () => go({ name: "soon", what: "prices" }) },
+    { icon: "bank", k: "schemes", active: page === "schemes", onClick: () => go({ name: "schemes" }) },
+    { icon: "headset", k: "complaint", active: props.soon === "complaint", onClick: () => go({ name: "soon", what: "complaint" }) },
+    { icon: "clipboard", k: "status", active: props.soon === "status", onClick: () => go({ name: "soon", what: "status" }) },
+    { icon: "list", k: "history", active: page === "history", onClick: () => go({ name: "history" }) },
+  ];
+  return (
+    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-hidden bg-gradient-to-b from-brand to-brand-dark text-white lg:flex">
+      <div className="flex justify-center px-4 py-6">
+        <span className="rounded-2xl bg-white/95 px-3 py-2">
+          <Brand lang={lang} size={44} />
+        </span>
+      </div>
+      <nav className="flex flex-col gap-1 px-3" aria-label={t("menuTitle", lang)}>
+        {items.map((it) => (
+          <button
+            key={it.k}
+            type="button"
+            onClick={it.onClick}
+            aria-current={it.active ? "page" : undefined}
+            className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-left text-base font-semibold ${it.active ? "bg-white/20" : "hover:bg-white/10"}`}
+          >
+            <Icon name={it.icon} size={20} />
+            {t(it.k, lang)}
           </button>
-          <div className="min-w-0 flex-1">{title}</div>
-        </header>
-      )}
-      <main className="flex flex-1 flex-col gap-4 px-5 py-4">
-        {failed && (
-          <div className="rounded-2xl border border-gold-dark bg-warn-bg p-4 text-lg text-warn-ink" role="alert">
-            {t("error", lang)}{" "}
-            <a className="font-bold underline" href={telHref(helpline.number)}>
-              {helpline.number}
-            </a>
-          </div>
-        )}
-        {busy && docState !== "reading" && (
-          <p className="animate-pulse rounded-xl bg-tint p-3 text-center text-base font-semibold text-brand-dark" role="status">
-            {t("thinking", lang)}
-          </p>
-        )}
-        {body}
-      </main>
-      <nav className="sticky bottom-0 grid grid-cols-4 border-t border-line bg-white" aria-label="Main">
-        <NavItem icon="home" k="home" lang={lang} active={screen.name === "home"} onClick={goHome} />
-        <NavItem icon="mic" k="ask" lang={lang} active={screen.name === "ask"} onClick={() => go({ name: "ask" })} />
-        <NavItem icon="list" k="history" lang={lang} active={screen.name === "history"} onClick={() => go({ name: "history" })} />
-        <a href={telHref(helpline.number)} className="flex min-h-16 flex-col items-center justify-center gap-0.5 text-muted">
-          <Icon name="phone" />
-          <span className="text-xs font-semibold">{t("help", lang)}</span>
-        </a>
+        ))}
       </nav>
+      <div className="mt-auto flex flex-col gap-3 px-4 pb-4">
+        <a href={telHref(props.helpline.number)} className="flex min-h-12 items-center gap-2 rounded-xl bg-white/15 px-3 text-sm font-semibold">
+          <Icon name="phone" size={18} /> {props.helpline.name}: {props.helpline.number}
+        </a>
+        <p className="text-xs text-white/70">{t("notGov", lang)}</p>
+      </div>
+      <Fields className="h-28 w-full opacity-90" />
+    </aside>
+  );
+}
+
+function LangToggle({ lang, languages, onLang }: { lang: Lang; languages: Lang[]; onLang: (l: Lang) => void }) {
+  const names: Record<Lang, string> = { kn: "ಕನ್ನಡ", en: "English" };
+  return (
+    <div className="flex rounded-full bg-white p-1 shadow-sm" role="radiogroup" aria-label="Language">
+      {languages.map((l) => (
+        <button
+          key={l}
+          type="button"
+          role="radio"
+          aria-checked={lang === l}
+          onClick={() => onLang(l)}
+          className={`min-h-9 rounded-full px-4 text-sm font-bold ${lang === l ? "bg-brand text-white" : "text-muted"}`}
+        >
+          {names[l]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function BotBubble({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-2">
+      <Logo size={34} />
+      <div className="flex min-w-0 max-w-[88%] flex-col gap-3 rounded-2xl rounded-tl-md bg-white p-4 shadow-sm">{children}</div>
+    </div>
+  );
+}
+
+function UserBubble({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start justify-end gap-2">
+      <p className="max-w-[80%] rounded-2xl rounded-tr-md bg-bubble px-4 py-3 text-lg font-medium text-ink shadow-sm">{children}</p>
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-dark text-white" aria-label={t("you", lang)}>
+        <Icon name="user" size={18} />
+      </span>
+    </div>
+  );
+}
+
+function ErrorNote({ lang, helpline }: { lang: Lang; helpline: { number: string } }) {
+  return (
+    <div className="rounded-2xl border border-gold-dark bg-warn-bg p-4 text-lg text-warn-ink" role="alert">
+      {t("error", lang)}{" "}
+      <a className="font-bold underline" href={telHref(helpline.number)}>
+        {helpline.number}
+      </a>
     </div>
   );
 }
@@ -351,12 +546,15 @@ export default function FarmerApp() {
 function Welcome(props: { lang: Lang; languages: Lang[]; onLang: (l: Lang) => void; onDone: () => void }) {
   const { lang } = props;
   const [agree, setAgree] = useState(false);
-  const names: Record<Lang, string> = { kn: "ಕನ್ನಡ", en: "English" };
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 bg-white px-5 py-6">
-      <div className="flex items-center gap-2.5">
-        <Logo />
-        <span className="text-base font-bold">{TEXT.app[lang]}</span>
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-5 py-6">
+      <div className="flex flex-col items-center gap-2 text-center">
+        <Brand lang={lang} size={64} />
+        <p className="text-sm text-muted">{t("tagline", lang)}</p>
+      </div>
+      <div className="relative overflow-hidden rounded-3xl shadow-sm">
+        <Fields className="h-32 w-full" />
+        <span className="absolute left-4 top-4 text-2xl font-extrabold text-brand-dark">{t("greeting", lang)}</span>
       </div>
       <Bi k="chooseLang" lang={lang} big="text-2xl" />
       <div className="grid grid-cols-2 gap-3" role="radiogroup">
@@ -367,15 +565,15 @@ function Welcome(props: { lang: Lang; languages: Lang[]; onLang: (l: Lang) => vo
             role="radio"
             aria-checked={lang === l}
             onClick={() => props.onLang(l)}
-            className={`flex min-h-16 items-center justify-center rounded-2xl border-2 text-xl font-bold ${
-              lang === l ? "border-brand bg-tint text-brand-dark" : "border-line bg-white"
+            className={`flex min-h-16 items-center justify-center rounded-2xl border-2 text-xl font-bold shadow-sm ${
+              lang === l ? "border-brand bg-mint text-brand-dark" : "border-transparent bg-white"
             }`}
           >
-            {names[l]}
+            {l === "kn" ? "ಕನ್ನಡ" : "English"}
           </button>
         ))}
       </div>
-      <section className="flex flex-col gap-3 rounded-2xl border border-line bg-soft p-4">
+      <section className="flex flex-col gap-3 rounded-3xl bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-lg font-bold">{t("consentTitle", lang)}</h2>
           <button
@@ -384,14 +582,14 @@ function Welcome(props: { lang: Lang; languages: Lang[]; onLang: (l: Lang) => vo
               unlockAudio();
               void playSpeech({ ui_key: "consent", language: lang }).catch(() => undefined);
             }}
-            className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-sm font-semibold"
+            className="flex min-h-11 items-center gap-1.5 rounded-full bg-mint px-3 text-sm font-bold text-brand-dark"
           >
-            <Icon name="speaker" size={18} color="#1B6B3A" /> {t("listen", lang)}
+            <Icon name="speaker" size={18} color="#1E7A3C" /> {t("listen", lang)}
           </button>
         </div>
         <p className="text-base leading-relaxed">{t("consentBody", lang)}</p>
         <label className="flex min-h-12 items-center gap-3 text-lg font-semibold">
-          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="h-6 w-6 accent-[#1B6B3A]" />
+          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="h-6 w-6 accent-[#1E7A3C]" />
           {t("agree", lang)}
         </label>
       </section>
@@ -402,65 +600,76 @@ function Welcome(props: { lang: Lang; languages: Lang[]; onLang: (l: Lang) => vo
           stopSpeech();
           props.onDone();
         }}
-        className="min-h-14 rounded-xl bg-brand text-lg font-bold text-white disabled:opacity-40"
+        className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-brand text-lg font-bold text-white shadow disabled:opacity-40"
       >
-        {t("continue", lang)}
+        {t("continue", lang)} <Icon name="next" size={20} />
       </button>
       <p className="text-center text-sm text-muted">{t("notGov", lang)}</p>
     </div>
   );
 }
 
-function Home(props: { lang: Lang; languages: Lang[]; onLang: (l: Lang) => void; go: (s: Screen) => void; last: Reply | null }) {
+function Home(props: {
+  lang: Lang;
+  languages: Lang[];
+  onLang: (l: Lang) => void;
+  go: (s: Screen) => void;
+  last: Reply | null;
+  onLast: () => void;
+  helpline: { name: string; number: string };
+  composer: React.ReactNode;
+}) {
   const { lang, go } = props;
-  const other = props.languages.find((l) => l !== lang);
+  function shareApp() {
+    const text = `${t("shareApp", lang)} ${window.location.origin}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  }
   return (
     <>
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <Logo />
-          <span className="text-base font-bold">{TEXT.app[lang]}</span>
+      <div className="flex items-center justify-between gap-2 pt-2 lg:hidden">
+        <Brand lang={lang} size={48} />
+        <a href={telHref(props.helpline.number)} className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand shadow-sm" aria-label={t("help", lang)}>
+          <Icon name="phone" size={20} />
+        </a>
+      </div>
+      <section className="relative overflow-hidden rounded-3xl bg-white shadow-sm">
+        <Fields className="h-40 w-full sm:h-48" />
+        <div className="absolute inset-x-0 top-0 flex flex-col gap-1 p-5">
+          <span className="text-[26px] font-extrabold leading-tight text-brand-dark">{t("greeting", lang)}</span>
+          <span className="max-w-[70%] text-base font-medium text-ink/80">{t("greetingSub", lang)}</span>
         </div>
-        {other && (
-          <button
-            type="button"
-            onClick={() => props.onLang(other)}
-            className="min-h-11 rounded-full border border-line px-3 text-sm font-semibold"
-          >
-            {other === "kn" ? "ಕನ್ನಡ" : "English"}
+      </section>
+      <div className="grid grid-cols-3 gap-3">
+        <Tile icon="leaf" k="cropProblem" lang={lang} primary onClick={() => go({ name: "crops" })} />
+        <Tile icon="cloud" k="weather" lang={lang} onClick={() => go({ name: "soon", what: "weather" })} />
+        <Tile icon="chart" k="prices" lang={lang} onClick={() => go({ name: "soon", what: "prices" })} />
+        <Tile icon="bank" k="schemes" lang={lang} onClick={() => go({ name: "schemes" })} />
+        <Tile icon="headset" k="complaint" lang={lang} onClick={() => go({ name: "soon", what: "complaint" })} />
+        <Tile icon="clipboard" k="status" lang={lang} onClick={() => go({ name: "soon", what: "status" })} />
+      </div>
+      {props.composer}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => go({ name: "history" })} className="flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-brand-dark shadow-sm">
+          <Icon name="list" size={18} /> {t("history", lang)}
+        </button>
+        {props.last && (
+          <button type="button" onClick={props.onLast} className="flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full bg-white px-4 text-left text-sm font-semibold text-brand-dark shadow-sm">
+            <span className="truncate">
+              {t("recent", lang)}: {props.last.answer.title}
+            </span>
+            <Icon name="next" size={16} className="shrink-0" />
           </button>
         )}
       </div>
-      <Bi k="howHelp" lang={lang} big="text-[26px]" />
-      <div className="grid grid-cols-2 gap-3">
-        <Tile icon="leaf" k="cropProblem" lang={lang} primary onClick={() => go({ name: "crops" })} />
-        <Tile icon="doc" k="schemes" lang={lang} onClick={() => go({ name: "schemes" })} />
-        <Tile icon="chart" k="prices" lang={lang} onClick={() => go({ name: "soon", what: "prices" })} />
-        <Tile icon="cloud" k="weather" lang={lang} onClick={() => go({ name: "soon", what: "weather" })} />
-      </div>
-      <button
-        type="button"
-        onClick={() => go({ name: "ask", listen: true })}
-        className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-soft p-4 text-left"
-      >
-        <Bi k="askVoice" lang={lang} />
-        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gold-dark text-white shadow">
-          <Icon name="mic" size={30} />
-        </span>
-      </button>
-      {props.last && (
-        <button
-          type="button"
-          onClick={() => go({ name: "reply", reply: props.last! })}
-          className="flex min-h-12 items-center justify-between rounded-xl px-1 text-left text-base font-semibold text-brand"
-        >
-          <span>
-            {t("recent", lang)}: {props.last.answer.title}
-          </span>
-          <Icon name="next" size={20} />
+      <div className="mt-auto flex flex-col items-center gap-3 pt-2">
+        <div className="lg:hidden">
+          <LangToggle lang={lang} languages={props.languages} onLang={props.onLang} />
+        </div>
+        <button type="button" onClick={shareApp} className="flex min-h-11 items-center gap-2 rounded-full bg-[#1f9d55] px-5 text-sm font-bold text-white shadow">
+          <Icon name="whatsapp" size={18} /> {t("shareWa", lang)}
         </button>
-      )}
-      <p className="mt-auto text-center text-xs text-muted">{t("notGov", lang)}</p>
+        <p className="text-center text-xs text-muted">{t("notGov", lang)}</p>
+      </div>
     </>
   );
 }
@@ -478,16 +687,16 @@ function Crops(props: {
   return (
     <>
       <Bi k="tapCrop" lang={lang} big="text-2xl" />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {menu.crops.map((c) => (
           <button
             key={c.id}
             type="button"
             disabled={props.busy}
             onClick={() => props.onCrop(c.id, c.name)}
-            className="flex min-h-28 flex-col items-start justify-between rounded-2xl border border-line bg-soft p-3.5 text-left disabled:opacity-60"
+            className="flex min-h-28 flex-col items-start justify-between rounded-2xl bg-white p-3.5 text-left shadow-sm disabled:opacity-60"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-lg font-bold text-gold">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-mint text-lg font-bold text-brand">
               {c.name_en.charAt(0).toUpperCase()}
             </span>
             <span className="flex flex-col">
@@ -506,7 +715,7 @@ function Crops(props: {
               type="button"
               disabled={props.busy}
               onClick={() => props.onCard(p.id, p.name)}
-              className="flex min-h-12 items-center justify-between gap-2 rounded-xl border border-line bg-white px-4 py-2 text-left disabled:opacity-60"
+              className="flex min-h-12 items-center justify-between gap-2 rounded-2xl bg-white px-4 py-2 text-left shadow-sm disabled:opacity-60"
             >
               <span className="flex flex-col">
                 <span className="text-base font-semibold">{p.name}</span>
@@ -517,9 +726,9 @@ function Crops(props: {
           ))}
         </section>
       )}
-      <button type="button" onClick={props.onVoice} className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-soft p-4 text-left">
+      <button type="button" onClick={props.onVoice} className="flex items-center justify-between gap-3 rounded-2xl bg-white p-4 text-left shadow-sm">
         <Bi k="otherCrop" lang={lang} big="text-base" />
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-dark text-white">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white">
           <Icon name="mic" size={24} />
         </span>
       </button>
@@ -527,34 +736,34 @@ function Crops(props: {
   );
 }
 
-function Diagnose(props: {
+/** One answer from the bot, as a chat bubble: question steps, choices or a full answer. */
+function ReplyBubble(props: {
   reply: Reply;
+  latest: boolean;
   lang: Lang;
+  helpline: { name: string; number: string };
   busy: boolean;
   onPick: (c: Choice, label: string) => void;
   onRestart: () => void;
-  onVoice: () => void;
+  onEnded?: () => void;
 }) {
-  const { reply, lang } = props;
+  const { reply, lang, latest } = props;
   const a = reply.answer;
-  const hasNotSure = a.buttons.some((b) => b.choice.kind === "tree" && b.choice.next === "escalate");
-  const treeId = a.buttons.find((b) => b.choice.kind === "tree")?.choice;
-  const buttons = [...a.buttons];
-  if (!hasNotSure && treeId && treeId.kind === "tree") {
-    buttons.push({ label: t("notSure", lang), choice: { kind: "tree", tree_id: treeId.tree_id, next: "escalate" } });
-  }
-  return (
-    <>
-      <div className="flex flex-col gap-1.5">
+  const disabled = props.busy || !latest;
+
+  if (a.kind === "question") {
+    const hasNotSure = a.buttons.some((b) => b.choice.kind === "tree" && b.choice.next === "escalate");
+    const treeId = a.buttons.find((b) => b.choice.kind === "tree")?.choice;
+    const buttons = [...a.buttons];
+    if (!hasNotSure && treeId && treeId.kind === "tree") {
+      buttons.push({ label: t("notSure", lang), choice: { kind: "tree", tree_id: treeId.tree_id, next: "escalate" } });
+    }
+    return (
+      <BotBubble>
         <span className="text-sm font-semibold text-muted">
           {t("question", lang)} {reply.step}
         </span>
-        <span className="h-1.5 w-full overflow-hidden rounded-full bg-soft">
-          <span className="block h-full rounded-full bg-brand" style={{ width: `${Math.min(100, reply.step * 30)}%` }} />
-        </span>
-      </div>
-      <section className="flex flex-col gap-3 rounded-2xl border border-line bg-tint p-4">
-        <h2 className="text-2xl font-bold leading-snug">{a.title}</h2>
+        <h2 className="text-xl font-bold leading-snug">{a.title}</h2>
         {reply.answerId && (
           <button
             type="button"
@@ -562,73 +771,68 @@ function Diagnose(props: {
               unlockAudio();
               void playSpeech({ session_id: sessionId(), answer_id: reply.answerId! }).catch(() => undefined);
             }}
-            className="flex min-h-11 w-fit items-center gap-1.5 rounded-full border border-line bg-white px-3 text-sm font-semibold"
+            className="flex min-h-11 w-fit items-center gap-1.5 rounded-full bg-mint px-4 text-sm font-bold text-brand-dark"
           >
-            <Icon name="speaker" size={18} color="#1B6B3A" /> {t("hearQuestion", lang)}
+            <Icon name="speaker" size={18} color="#1E7A3C" /> {t("hearQuestion", lang)}
           </button>
         )}
-      </section>
-      <div className="grid gap-3">
-        {buttons.map((b, i) => (
-          <button
-            key={i}
-            type="button"
-            disabled={props.busy}
-            onClick={() => props.onPick(b.choice, b.label)}
-            className={`min-h-14 rounded-xl px-4 text-xl font-bold disabled:opacity-60 ${
-              i === 0 ? "bg-brand text-white" : "border-2 border-brand bg-white text-brand-dark"
-            }`}
-          >
-            {b.label}
+        <div className="grid gap-2">
+          {buttons.map((b, i) => (
+            <button
+              key={i}
+              type="button"
+              disabled={disabled}
+              onClick={() => props.onPick(b.choice, b.label)}
+              className={`min-h-12 rounded-full px-4 text-lg font-bold disabled:opacity-50 ${i === 0 ? "bg-brand text-white" : "border-2 border-brand bg-white text-brand-dark"}`}
+            >
+              {b.label}
+            </button>
+          ))}
+        </div>
+        {latest && (
+          <button type="button" onClick={props.onRestart} className="min-h-11 w-fit text-base font-semibold text-brand underline">
+            {t("startAgain", lang)}
           </button>
-        ))}
-      </div>
-      <div className="flex items-center justify-between gap-2">
-        <button type="button" onClick={props.onRestart} className="min-h-11 text-base font-semibold text-brand underline">
-          {t("startAgain", lang)}
-        </button>
-        <button type="button" onClick={props.onVoice} className="flex min-h-11 items-center gap-1 text-base font-semibold text-brand">
-          <Icon name="mic" size={18} /> {t("describeVoice", lang)}
-        </button>
-      </div>
-    </>
-  );
+        )}
+      </BotBubble>
+    );
+  }
+
+  if (a.kind === "choices") {
+    return (
+      <BotBubble>
+        <h2 className="text-xl font-bold leading-snug">{a.title}</h2>
+        <div className="grid gap-2">
+          {a.buttons.map((b, i) => (
+            <button
+              key={i}
+              type="button"
+              disabled={disabled}
+              onClick={() => props.onPick(b.choice, b.label)}
+              className="flex min-h-12 items-center justify-between gap-2 rounded-2xl bg-mint px-4 py-2 text-left text-lg font-semibold text-brand-dark disabled:opacity-50"
+            >
+              {b.label}
+              <Icon name="next" size={18} />
+            </button>
+          ))}
+        </div>
+      </BotBubble>
+    );
+  }
+
+  return <AnswerBubble {...props} />;
 }
 
-function Choices({ reply, busy, onPick }: { reply: Reply; busy: boolean; onPick: (c: Choice, label: string) => void }) {
-  return (
-    <>
-      <h2 className="text-2xl font-bold leading-snug">{reply.answer.title}</h2>
-      <div className="grid gap-2">
-        {reply.answer.buttons.map((b, i) => (
-          <button
-            key={i}
-            type="button"
-            disabled={busy}
-            onClick={() => onPick(b.choice, b.label)}
-            className="flex min-h-14 items-center justify-between gap-2 rounded-xl border border-line bg-soft px-4 py-2 text-left text-lg font-semibold disabled:opacity-60"
-          >
-            {b.label}
-            <Icon name="next" size={18} />
-          </button>
-        ))}
-      </div>
-    </>
-  );
-}
-
-function AnswerView(props: {
+function AnswerBubble(props: {
   reply: Reply;
+  latest: boolean;
   lang: Lang;
   helpline: { name: string; number: string };
   busy: boolean;
   onPick: (c: Choice, label: string) => void;
-  onAskMore: () => void;
-  /** Stop the answer and speak straight away (interrupt). */
-  onSpeak: () => void;
   onEnded?: () => void;
 }) {
-  const { reply, lang, helpline, onAskMore } = props;
+  const { reply, lang, helpline } = props;
   const a = reply.answer;
   const [rated, setRated] = useState(false);
 
@@ -641,37 +845,21 @@ function AnswerView(props: {
     }).catch(() => undefined);
   }
 
+  function share() {
+    const lines = [a.title, ...a.sections.flatMap((s) => [s.heading ?? "", ...s.items]).filter(Boolean)];
+    const src = a.sources.map((s) => `${t("source", lang)}: ${s.source_name}${s.last_verified ? ` (${t("verified", lang)} ${s.last_verified})` : ""}`);
+    const text = [...lines, ...src, "", `${TEXT.app[lang]} · ${window.location.origin}`].join("\n");
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  }
+
   return (
-    <>
-      <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1">
-          <AudioBar
-            key={reply.answerId ?? a.title}
-            req={reply.answerId ? { session_id: sessionId(), answer_id: reply.answerId } : null}
-            lang={lang}
-            autoPlay={reply.voice}
-            onEnded={props.onEnded}
-          />
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            stopSpeech();
-            props.onSpeak();
-          }}
-          className="flex h-[72px] w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-gold-dark text-white"
-          aria-label={t("speak", lang)}
-        >
-          <Icon name="mic" size={26} />
-          <span className="text-[11px] font-semibold">{t("speak", lang)}</span>
-        </button>
-      </div>
-      <h2 className={`text-2xl font-bold leading-snug ${a.escalated ? "text-warn-ink" : ""}`}>{a.title}</h2>
+    <BotBubble>
+      <h2 className={`text-xl font-bold leading-snug ${a.escalated ? "text-warn-ink" : "text-ink"}`}>{a.title}</h2>
       {a.sections.map((s, i) => (
         <SectionView key={i} s={s} />
       ))}
       {reply.docText && (
-        <details className="rounded-xl border border-line p-3">
+        <details className="rounded-2xl bg-soft p-3">
           <summary className="cursor-pointer text-base font-semibold">{t("docText", lang)}</summary>
           <p className="mt-2 whitespace-pre-line text-base text-muted">{reply.docText}</p>
         </details>
@@ -682,9 +870,9 @@ function AnswerView(props: {
             <button
               key={i}
               type="button"
-              disabled={props.busy}
+              disabled={props.busy || !props.latest}
               onClick={() => props.onPick(b.choice, b.label)}
-              className="flex min-h-12 items-center justify-between gap-2 rounded-xl border-2 border-brand bg-white px-4 py-2 text-left text-lg font-semibold text-brand-dark disabled:opacity-60"
+              className="flex min-h-12 items-center justify-between gap-2 rounded-full border-2 border-brand bg-white px-4 py-2 text-left text-base font-bold text-brand-dark disabled:opacity-50"
             >
               {b.label}
               <Icon name="next" size={18} />
@@ -696,7 +884,7 @@ function AnswerView(props: {
         <ul className="flex flex-col gap-1 border-t border-line pt-3 text-sm text-muted">
           {a.sources.map((s, i) => (
             <li key={i} className="flex items-start gap-1.5">
-              <Icon name="check" size={16} color="#1B6B3A" className="mt-0.5 shrink-0" />
+              <Icon name="check" size={16} color="#1E7A3C" className="mt-0.5 shrink-0" />
               <span>
                 {t("source", lang)}: {s.source_name}
                 {s.last_verified && ` · ${t("verified", lang)} ${formatDate(s.last_verified, lang)}`}
@@ -706,32 +894,37 @@ function AnswerView(props: {
           ))}
         </ul>
       )}
-      {reply.answerId && (
-        <div className="flex items-center gap-3 text-base">
-          {rated ? (
-            <span className="font-semibold text-brand">{t("thanks", lang)}</span>
+      <AudioBar
+        key={reply.answerId ?? a.title}
+        req={reply.answerId ? { session_id: sessionId(), answer_id: reply.answerId } : null}
+        lang={lang}
+        autoPlay={reply.voice && props.latest}
+        onEnded={props.onEnded}
+      />
+      <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
+        {reply.answerId &&
+          (rated ? (
+            <span className="text-sm font-semibold text-brand">{t("thanks", lang)}</span>
           ) : (
             <>
-              <span>{t("helpful", lang)}</span>
-              <button type="button" onClick={() => rate("helpful")} className="flex h-11 w-11 items-center justify-center rounded-full border border-line" aria-label="Yes">
-                <Icon name="up" size={20} color="#1B6B3A" />
+              <span className="text-sm text-muted">{t("helpful", lang)}</span>
+              <button type="button" onClick={() => rate("helpful")} className="flex h-10 w-10 items-center justify-center rounded-full bg-mint" aria-label="Yes">
+                <Icon name="up" size={18} color="#1E7A3C" />
               </button>
-              <button type="button" onClick={() => rate("not_helpful")} className="flex h-11 w-11 items-center justify-center rounded-full border border-line" aria-label="No">
-                <Icon name="down" size={20} color="#B42318" />
+              <button type="button" onClick={() => rate("not_helpful")} className="flex h-10 w-10 items-center justify-center rounded-full bg-soft" aria-label="No">
+                <Icon name="down" size={18} color="#B42318" />
               </button>
             </>
-          )}
-        </div>
-      )}
-      <div className="mt-auto grid grid-cols-2 gap-3 pt-2">
-        <button type="button" onClick={onAskMore} className="min-h-14 rounded-xl border-2 border-brand bg-white text-lg font-bold text-brand-dark">
-          {t("askMore", lang)}
+          ))}
+        <span className="flex-1" />
+        <button type="button" onClick={share} className="flex min-h-10 items-center gap-1.5 rounded-full bg-[#1f9d55] px-3 text-sm font-bold text-white" aria-label={t("shareWa", lang)}>
+          <Icon name="whatsapp" size={16} /> WhatsApp
         </button>
-        <a href={telHref(helpline.number)} className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand text-lg font-bold text-white">
-          <Icon name="phone" size={20} /> {t("expert", lang)}
+        <a href={telHref(helpline.number)} className="flex min-h-10 items-center gap-1.5 rounded-full bg-brand px-3 text-sm font-bold text-white">
+          <Icon name="phone" size={16} /> {t("expert", lang)}
         </a>
       </div>
-    </>
+    </BotBubble>
   );
 }
 
@@ -754,7 +947,7 @@ function SectionView({ s }: { s: Section }) {
   }
   if (s.style === "highlight") {
     return (
-      <section className="flex flex-col gap-1 rounded-2xl bg-tint p-4">
+      <section className="flex flex-col gap-1 rounded-2xl bg-mint p-4">
         {heading}
         {s.items.map((x, i) => (
           <p key={i} className="text-lg font-semibold leading-relaxed text-brand-dark">
@@ -770,7 +963,7 @@ function SectionView({ s }: { s: Section }) {
         {heading}
         <div className="flex flex-wrap gap-2">
           {s.items.map((x, i) => (
-            <span key={i} className="rounded-full border border-line bg-soft px-3 py-1.5 text-base">
+            <span key={i} className="rounded-full bg-mint px-3 py-1.5 text-base">
               {x}
             </span>
           ))}
@@ -815,7 +1008,7 @@ function Schemes({ lang, menu, busy, onPick }: { lang: Lang; menu: Menu | null; 
   const list = menu.schemes.filter((s) => tab === "all" || (tab === "central" ? s.level === "central" : s.level !== "central"));
   return (
     <>
-      <div className="grid grid-cols-3 gap-1 rounded-xl bg-soft p-1" role="tablist">
+      <div className="grid grid-cols-3 gap-1 rounded-full bg-white p-1 shadow-sm" role="tablist">
         {(["all", "central", "state"] as const).map((k) => (
           <button
             key={k}
@@ -823,7 +1016,7 @@ function Schemes({ lang, menu, busy, onPick }: { lang: Lang; menu: Menu | null; 
             role="tab"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`min-h-11 rounded-lg text-base font-semibold ${tab === k ? "bg-white text-brand-dark shadow" : "text-muted"}`}
+            className={`min-h-11 rounded-full text-base font-semibold ${tab === k ? "bg-brand text-white" : "text-muted"}`}
           >
             {t(k, lang)}
           </button>
@@ -836,13 +1029,13 @@ function Schemes({ lang, menu, busy, onPick }: { lang: Lang; menu: Menu | null; 
               type="button"
               disabled={busy}
               onClick={() => onPick(s.id, s.name)}
-              className="flex w-full flex-col gap-1 rounded-2xl border border-line bg-white p-4 text-left disabled:opacity-60"
+              className="flex w-full flex-col gap-1 rounded-2xl bg-white p-4 text-left shadow-sm disabled:opacity-60"
             >
               <span className="flex items-start justify-between gap-2">
                 <span className="text-lg font-bold leading-snug">{s.name}</span>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                    s.active ? "bg-tint text-brand-dark" : "bg-warn-bg text-warn-ink"
+                    s.active ? "bg-mint text-brand-dark" : "bg-warn-bg text-warn-ink"
                   }`}
                 >
                   {t(s.active ? "active" : "unclear", lang)}
@@ -856,41 +1049,6 @@ function Schemes({ lang, menu, busy, onPick }: { lang: Lang; menu: Menu | null; 
       </ul>
       <p className="text-center text-sm text-muted">{t("schemesNote", lang)}</p>
     </>
-  );
-}
-
-function DocButton({ lang, busy, state, onFile }: { lang: Lang; busy: boolean; state: string | null; onFile: (f: File) => void }) {
-  return (
-    <div className="flex flex-col gap-2">
-      {state === "reading" && (
-        <p className="animate-pulse rounded-xl bg-tint p-3 text-center text-base font-semibold text-brand-dark" role="status">
-          {t("readingDoc", lang)}
-        </p>
-      )}
-      {state && state !== "reading" && (
-        <p className="rounded-xl bg-warn-bg p-3 text-base text-warn-ink" role="alert">
-          {t(state as "docTooBig" | "docWrongType" | "docFailed", lang)}
-        </p>
-      )}
-      <label className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-line bg-soft px-4 py-2 ${busy ? "pointer-events-none opacity-50" : ""}`}>
-        <Icon name="doc" color="#1B6B3A" />
-        <span className="flex flex-col">
-          <span className="text-lg font-bold">{t("readDoc", lang)}</span>
-          <span className="text-sm text-muted">{t("readDocHint", lang)}</span>
-        </span>
-        <input
-          type="file"
-          accept="image/*,application/pdf"
-          className="sr-only"
-          disabled={busy}
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            e.target.value = "";
-            if (f) onFile(f);
-          }}
-        />
-      </label>
-    </div>
   );
 }
 
@@ -921,7 +1079,7 @@ function History({ lang, onOpen, onDeleted }: { lang: Lang; onOpen: (e: ReturnTy
   return (
     <>
       {note && (
-        <p className={`rounded-xl p-3 text-base font-semibold ${note === "deleted" ? "bg-tint text-brand-dark" : "bg-warn-bg text-warn-ink"}`} role="status">
+        <p className={`rounded-xl p-3 text-base font-semibold ${note === "deleted" ? "bg-mint text-brand-dark" : "bg-warn-bg text-warn-ink"}`} role="status">
           {t(note, lang)}
         </p>
       )}
@@ -931,14 +1089,14 @@ function History({ lang, onOpen, onDeleted }: { lang: Lang; onOpen: (e: ReturnTy
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("searchHistory", lang)}
           aria-label={t("searchHistory", lang)}
-          className="min-h-12 rounded-xl border border-line px-3 text-lg"
+          className="min-h-12 rounded-full bg-white px-4 text-lg shadow-sm"
         />
       )}
-      {all.length === 0 && !note && <p className="rounded-xl bg-soft p-4 text-lg">{t("noHistory", lang)}</p>}
+      {all.length === 0 && !note && <p className="rounded-2xl bg-white p-4 text-lg shadow-sm">{t("noHistory", lang)}</p>}
       <ul className="flex flex-col gap-2">
         {shown.map((e, i) => (
           <li key={`${e.at}-${i}`}>
-            <button type="button" onClick={() => onOpen(e)} className="flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left">
+            <button type="button" onClick={() => onOpen(e)} className="flex w-full items-center gap-3 rounded-2xl bg-white p-3.5 text-left shadow-sm">
               <span className="min-w-0 flex-1">
                 <span className="block text-xs text-muted">{formatDate(e.at, lang)}</span>
                 <span className="block text-lg font-semibold">“{e.question}”</span>
@@ -950,24 +1108,24 @@ function History({ lang, onOpen, onDeleted }: { lang: Lang; onOpen: (e: ReturnTy
         ))}
       </ul>
       <p className="text-sm text-muted">{t("historyNote", lang)}</p>
-      <button type="button" onClick={() => void forget()} className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line text-base font-semibold text-rec">
+      <button type="button" onClick={() => void forget()} className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-full bg-white text-base font-semibold text-rec shadow-sm">
         <Icon name="trash" size={18} /> {t("deleteData", lang)}
       </button>
     </>
   );
 }
 
-function ComingSoon({ lang, helpline, what }: { lang: Lang; helpline: { name: string; number: string }; what: "prices" | "weather" }) {
+function ComingSoon({ lang, helpline, what }: { lang: Lang; helpline: { name: string; number: string }; what: Soon }) {
   return (
     <>
-      <div className="flex flex-col items-center gap-3 rounded-2xl bg-soft p-6 text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white">
-          <Icon name={what === "prices" ? "chart" : "cloud"} size={32} color="#1B6B3A" />
+      <div className="flex flex-col items-center gap-3 rounded-3xl bg-white p-6 text-center shadow-sm">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint">
+          <Icon name={SOON_ICON[what]} size={32} color="#1E7A3C" />
         </span>
         <Bi k="soonTitle" lang={lang} big="text-2xl" className="items-center" />
         <p className="text-lg">{t("soonBody", lang)}</p>
       </div>
-      <a href={telHref(helpline.number)} className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand text-lg font-bold text-white">
+      <a href={telHref(helpline.number)} className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-brand text-lg font-bold text-white shadow">
         <Icon name="phone" /> {helpline.name} · {helpline.number}
       </a>
     </>
@@ -976,42 +1134,29 @@ function ComingSoon({ lang, helpline, what }: { lang: Lang; helpline: { name: st
 
 // ---------- small parts ----------
 
-function Tile(props: { icon: Parameters<typeof Icon>[0]["name"]; k: TextKey; lang: Lang; primary?: boolean; onClick: () => void }) {
+function Tile(props: { icon: IconName; k: TextKey; lang: Lang; primary?: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={props.onClick}
-      className={`flex min-h-[120px] flex-col items-start justify-between rounded-2xl p-3.5 text-left ${
-        props.primary ? "bg-tint" : "border border-line bg-soft"
-      }`}
+      className={`flex min-h-[104px] flex-col items-center justify-center gap-2 rounded-2xl p-2.5 text-center shadow-sm ${props.primary ? "bg-brand text-white" : "bg-white"}`}
     >
-      <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${props.primary ? "bg-brand" : "border border-line bg-white"}`}>
-        <Icon name={props.icon} size={24} color={props.primary ? "#F2C14E" : "#1B6B3A"} />
+      <span className={`flex h-11 w-11 items-center justify-center rounded-full ${props.primary ? "bg-white/20" : "bg-mint"}`}>
+        <Icon name={props.icon} size={24} color={props.primary ? "#FFFFFF" : "#1E7A3C"} />
       </span>
-      <Bi k={props.k} lang={props.lang} />
+      <span className="flex flex-col leading-tight">
+        <span className="text-[15px] font-bold">{t(props.k, props.lang)}</span>
+        {props.lang !== "en" && <span className={`text-[11px] ${props.primary ? "text-white/80" : "text-muted"}`}>({TEXT[props.k].en})</span>}
+      </span>
     </button>
   );
 }
 
-function BigChoice(props: { icon: Parameters<typeof Icon>[0]["name"]; k: TextKey; lang: Lang; onClick: () => void }) {
+function BigChoice(props: { icon: IconName; k: TextKey; lang: Lang; onClick: () => void }) {
   return (
-    <button type="button" onClick={props.onClick} className="flex min-h-14 items-center gap-3 rounded-xl border-2 border-brand bg-white px-4 text-left">
-      <Icon name={props.icon} color="#1B6B3A" />
+    <button type="button" onClick={props.onClick} className="flex min-h-14 items-center gap-3 rounded-2xl bg-white px-4 text-left shadow-sm">
+      <Icon name={props.icon} color="#1E7A3C" />
       <Bi k={props.k} lang={props.lang} />
-    </button>
-  );
-}
-
-function NavItem(props: { icon: Parameters<typeof Icon>[0]["name"]; k: TextKey; lang: Lang; active: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={props.onClick}
-      aria-current={props.active ? "page" : undefined}
-      className={`flex min-h-16 flex-col items-center justify-center gap-0.5 ${props.active ? "text-brand" : "text-muted"}`}
-    >
-      <Icon name={props.icon} />
-      <span className="text-xs font-semibold">{t(props.k, props.lang)}</span>
     </button>
   );
 }

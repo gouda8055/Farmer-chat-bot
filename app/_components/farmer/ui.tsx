@@ -6,7 +6,24 @@ import type { ReactNode } from "react";
 export type Lang = "kn" | "en";
 
 export const TEXT = {
-  app: { kn: "ರೈತ ಸಲಹೆ", en: "Farmer Advice" },
+  app: { kn: "ರೈತ ಮಿತ್ರ", en: "Raitha Mitra" },
+  appLatin: { kn: "Raitha Mitra", en: "Raitha Mitra" },
+  tagline: { kn: "ರೈತರಿಗೆ ಬೆಳೆ, ಯೋಜನೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಸಲಹೆ", en: "Crop, scheme and market advice for farmers" },
+  greeting: { kn: "ನಮಸ್ಕಾರ ರೈತರೇ!", en: "Namaskara, farmer!" },
+  greetingSub: { kn: "ನಿಮ್ಮ ಕೃಷಿ ಪ್ರಶ್ನೆಗಳನ್ನು ನನ್ನೊಡನೆ ಕೇಳಿ…", en: "Ask me your farming questions…" },
+  complaint: { kn: "ಸಮಸ್ಯೆ ದಾಖಲಿಸಿ", en: "Register problem" },
+  status: { kn: "ದೂರು ಸ್ಥಿತಿ", en: "Complaint status" },
+  typeHere: { kn: "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ…", en: "Type your question here…" },
+  askNext: { kn: "ಮುಂದೆ ಪ್ರಶ್ನೆ ಕೇಳಿ…", en: "Ask your next question…" },
+  shareWa: { kn: "WhatsApp ನಲ್ಲಿ ಹಂಚಿ", en: "Share on WhatsApp" },
+  shareApp: { kn: "ರೈತ ಮಿತ್ರ: ಬೆಳೆ, ಯೋಜನೆ ಸಲಹೆ ಕನ್ನಡದಲ್ಲಿ. ಮಾತನಾಡಿ ಕೇಳಿ:", en: "Raitha Mitra: crop and scheme advice by voice, in Kannada and English:" },
+  listeningNow: { kn: "ಕೇಳಿಸುತ್ತಿದೆ…", en: "Listening…" },
+  cancelRec: { kn: "ರದ್ದುಮಾಡಿ", en: "Cancel" },
+  attach: { kn: "ದಾಖಲೆ ಕಳುಹಿಸಿ (ಫೋಟೋ / PDF)", en: "Send a document (photo / PDF)" },
+  chat: { kn: "ಸಂಭಾಷಣೆ", en: "Chat" },
+  chatEmpty: { kn: "ಮೈಕ್ ಒತ್ತಿ ಮಾತನಾಡಿ, ಅಥವಾ ಕೆಳಗೆ ಬರೆಯಿರಿ.", en: "Tap the mic and speak, or type below." },
+  you: { kn: "ನೀವು", en: "You" },
+  menuTitle: { kn: "ಮೆನು", en: "Menu" },
   chooseLang: { kn: "ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ", en: "Choose your language" },
   consentTitle: { kn: "ನಿಮ್ಮ ಧ್ವನಿ ಮತ್ತು ಮಾಹಿತಿ", en: "Your voice and data" },
   consentBody: {
@@ -232,6 +249,42 @@ const paths: Record<string, ReactNode> = {
       <path d="M4 20h4L19 9l-4-4L4 16z" />
     </>
   ),
+  clip: <path d="M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  bank: (
+    <>
+      <path d="M3 10l9-6 9 6" />
+      <path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8" />
+      <path d="M3 21h18" />
+    </>
+  ),
+  headset: (
+    <>
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+      <rect x="3" y="14" width="4" height="6" rx="1.5" />
+      <rect x="17" y="14" width="4" height="6" rx="1.5" />
+    </>
+  ),
+  clipboard: (
+    <>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 4V3h6v1" />
+      <path d="M9 11l2 2 4-4" />
+      <path d="M9 17h6" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
+  whatsapp: (
+    <>
+      <path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z" />
+      <path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1 0-2.5-1.5-2.5-2.5l1-1-1-2z" />
+    </>
+  ),
   alert: (
     <>
       <path d="M12 3l10 18H2z" />
@@ -260,10 +313,65 @@ export function Icon({ name, size = 22, color = "currentColor", className = "" }
   );
 }
 
-export function Logo() {
+/** Round emblem: a sprout over a field, in a wheat ring. Not a government seal. */
+export function Logo({ size = 40 }: { size?: number }) {
   return (
-    <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand">
-      <Icon name="leaf" size={20} color="#F2C14E" />
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+      <circle cx="24" cy="24" r="23" fill="#ffffff" stroke="#1e7a3c" strokeWidth="2" />
+      <circle cx="24" cy="24" r="18" fill="#eef6e8" />
+      <path d="M8 31c5-3 11-4 16-4s11 1 16 4v2c-5 7-11 10-16 10S13 40 8 33z" fill="#5aa83a" />
+      <path d="M11 35c4-2 9-3 13-3s9 1 13 3" stroke="#1e7a3c" strokeWidth="1.5" fill="none" />
+      <path d="M24 30V16" stroke="#1e7a3c" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M24 21c-1-4-4-6-8-6 0 4 3 6.5 8 6z" fill="#1e7a3c" />
+      <path d="M24 18c1-4 4-6 8-6 0 4-3 6.5-8 6z" fill="#5aa83a" />
+      <circle cx="35" cy="13" r="3" fill="#f2c14e" />
+      <g fill="#d9a21b">
+        <ellipse cx="6" cy="22" rx="1.3" ry="2.6" transform="rotate(-20 6 22)" />
+        <ellipse cx="5.6" cy="28" rx="1.3" ry="2.6" transform="rotate(-5 5.6 28)" />
+        <ellipse cx="42" cy="22" rx="1.3" ry="2.6" transform="rotate(20 42 22)" />
+        <ellipse cx="42.4" cy="28" rx="1.3" ry="2.6" transform="rotate(5 42.4 28)" />
+      </g>
+    </svg>
+  );
+}
+
+/** App name block: Kannada name, Latin name under it. */
+export function Brand({ lang, size = 40, light = false }: { lang: Lang; size?: number; light?: boolean }) {
+  return (
+    <span className="flex items-center gap-2.5">
+      <Logo size={size} />
+      <span className="flex flex-col leading-tight">
+        <span className={`text-xl font-extrabold ${light ? "text-white" : "text-brand-dark"}`}>{TEXT.app.kn}</span>
+        <span className={`text-xs font-semibold ${light ? "text-white/80" : "text-brand"}`}>{TEXT.appLatin[lang]}</span>
+      </span>
     </span>
+  );
+}
+
+/** Drawn field landscape (no photo download): sky, hills, crop rows, sun. */
+export function Fields({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f6f9ef" />
+          <stop offset="1" stopColor="#e3efd6" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="160" fill="url(#sky)" />
+      <circle cx="330" cy="38" r="16" fill="#f7dc8a" opacity="0.8" />
+      <path d="M0 92c60-30 120-34 190-14s140 10 210-12v94H0z" fill="#b9d89a" />
+      <path d="M0 110c70-18 150-20 220-6s120 6 180-10v66H0z" fill="#8cc061" />
+      <path d="M0 126c90-12 190-10 270-2s100 0 130-6v42H0z" fill="#5aa83a" />
+      <g stroke="#3f8a2a" strokeWidth="1.4" opacity="0.7">
+        <path d="M-10 160L60 128M40 160L110 128M90 160L160 128M140 160L210 128M190 160L260 128M240 160L310 128M290 160L360 128M340 160L410 128" />
+      </g>
+      <g fill="#3e7d2b">
+        <circle cx="70" cy="86" r="9" />
+        <rect x="68.5" y="88" width="3" height="10" />
+        <circle cx="300" cy="84" r="11" />
+        <rect x="298.5" y="88" width="3" height="12" />
+      </g>
+    </svg>
   );
 }
