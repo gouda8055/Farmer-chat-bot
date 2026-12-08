@@ -95,6 +95,17 @@ export const TEXT = {
     en: "Sorry, we cannot answer right now. Please call the Kisan Call Centre.",
   },
   loading: { kn: "ತೆರೆಯುತ್ತಿದೆ…", en: "Loading…" },
+  history: { kn: "ನನ್ನ ಪ್ರಶ್ನೆಗಳು", en: "My questions" },
+  searchHistory: { kn: "ಹಳೆಯ ಪ್ರಶ್ನೆ ಹುಡುಕಿ", en: "Search my questions" },
+  noHistory: { kn: "ಇನ್ನೂ ಯಾವುದೇ ಪ್ರಶ್ನೆ ಇಲ್ಲ. ಮೈಕ್ ಒತ್ತಿ ಕೇಳಿ.", en: "No questions yet. Tap the mic to ask." },
+  historyNote: { kn: "ಇವು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ.", en: "These are kept on this phone only." },
+  deleteData: { kn: "ನನ್ನ ಮಾಹಿತಿ ಅಳಿಸಿ", en: "Delete my data" },
+  deleteConfirm: {
+    kn: "ನಿಮ್ಮ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಉತ್ತರಗಳನ್ನು ಈ ಫೋನ್ ಮತ್ತು ನಮ್ಮ ಸರ್ವರ್‌ನಿಂದ ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ಹಿಂಪಡೆಯಲು ಆಗುವುದಿಲ್ಲ.",
+    en: "Delete all your questions and answers from this phone and our server? This cannot be undone.",
+  },
+  deleted: { kn: "ನಿಮ್ಮ ಮಾಹಿತಿ ಅಳಿಸಲಾಗಿದೆ.", en: "Your data has been deleted." },
+  deleteFailed: { kn: "ಈಗ ಅಳಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", en: "Could not delete right now. Please try again." },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type TextKey = keyof typeof TEXT;
@@ -182,6 +193,18 @@ const paths: Record<string, ReactNode> = {
     </>
   ),
   check: <path d="M5 12l5 5 9-10" />,
+  list: (
+    <>
+      <path d="M9 6h12M9 12h12M9 18h12" />
+      <path d="M4 6h.5M4 12h.5M4 18h.5" />
+    </>
+  ),
+  trash: (
+    <>
+      <path d="M4 7h16M9 7V4h6v3" />
+      <path d="M6 7l1 13h10l1-13" />
+    </>
+  ),
   up: <path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 1H7" />,
   down: <path d="M7 13V4H4v9zM7 13l4 8a2 2 0 0 0 3-2l-1-5h6a2 2 0 0 0 2-2l-2-7a2 2 0 0 0-2-1H7" />,
   send: (

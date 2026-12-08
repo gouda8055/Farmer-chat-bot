@@ -5,6 +5,7 @@ import type { AskReply, PublicAnswer } from "@/lib/ladder/api";
 import type { Menu } from "@/lib/ladder/menu";
 import type { Choice, FollowUp, Section } from "@/lib/ladder/types";
 import AudioBar from "./AudioBar";
+import { addHistory, LOCAL_KEYS, loadHistory, searchHistory } from "./history";
 import { playSpeech, sessionId, stopSpeech, unlockAudio } from "./speech";
 import { Bi, Icon, Logo, t, telHref, TEXT, type Lang, type TextKey } from "./ui";
 import VoiceAsk from "./VoiceAsk";
@@ -22,6 +23,7 @@ type Screen =
   | { name: "schemes" }
   | { name: "ask"; listen?: boolean }
   | { name: "soon"; what: "prices" | "weather" }
+  | { name: "history" }
   | { name: "reply"; reply: Reply };
 
 const CONSENT_VERSION = "v1";
@@ -120,6 +122,7 @@ export default function FarmerApp() {
       setContext(data.answer.context ? { value: data.answer.context, at: Date.now() } : null);
       const reply: Reply = { answer: data.answer, answerId: data.answer_id, voice: !!body.voice, step: opts.step ?? 1 };
       if (reply.answer.kind !== "question" && reply.answer.kind !== "choices") {
+        addHistory({ at: new Date().toISOString(), question: body.text ?? body.label ?? data.answer.title, answer: data.answer, answerId: data.answer_id });
         setLast(reply);
         localStorage.setItem("fab_last", JSON.stringify({ ...reply, voice: false }));
       }
@@ -203,6 +206,19 @@ export default function FarmerApp() {
         </>
       );
       break;
+    case "history":
+      title = <Bi k="history" lang={lang} big="text-base" />;
+      body = (
+        <History
+          lang={lang}
+          onOpen={(e) => go({ name: "reply", reply: { answer: e.answer, answerId: e.answerId, voice: false, step: 1 } })}
+          onDeleted={() => {
+            setLast(null);
+            setContext(null);
+          }}
+        />
+      );
+      break;
     case "soon":
       title = <Bi k={screen.what} lang={lang} big="text-base" />;
       body = <ComingSoon lang={lang} helpline={helpline} what={screen.what} />;
@@ -262,9 +278,10 @@ export default function FarmerApp() {
         )}
         {body}
       </main>
-      <nav className="sticky bottom-0 grid grid-cols-3 border-t border-line bg-white" aria-label="Main">
+      <nav className="sticky bottom-0 grid grid-cols-4 border-t border-line bg-white" aria-label="Main">
         <NavItem icon="home" k="home" lang={lang} active={screen.name === "home"} onClick={goHome} />
         <NavItem icon="mic" k="ask" lang={lang} active={screen.name === "ask"} onClick={() => go({ name: "ask" })} />
+        <NavItem icon="list" k="history" lang={lang} active={screen.name === "history"} onClick={() => go({ name: "history" })} />
         <a href={telHref(helpline.number)} className="flex min-h-16 flex-col items-center justify-center gap-0.5 text-muted">
           <Icon name="phone" />
           <span className="text-xs font-semibold">{t("help", lang)}</span>
@@ -757,6 +774,69 @@ function Schemes({ lang, menu, busy, onPick }: { lang: Lang; menu: Menu | null; 
         ))}
       </ul>
       <p className="text-center text-sm text-muted">{t("schemesNote", lang)}</p>
+    </>
+  );
+}
+
+function History({ lang, onOpen, onDeleted }: { lang: Lang; onOpen: (e: ReturnType<typeof loadHistory>[number]) => void; onDeleted: () => void }) {
+  const [all, setAll] = useState(() => loadHistory());
+  const [q, setQ] = useState("");
+  const [note, setNote] = useState<"deleted" | "deleteFailed" | null>(null);
+  const shown = searchHistory(all, q);
+
+  async function forget() {
+    if (!window.confirm(t("deleteConfirm", lang))) return;
+    try {
+      const res = await fetch("/api/forget", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId() }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      for (const k of LOCAL_KEYS) localStorage.removeItem(k);
+      setAll([]);
+      setNote("deleted");
+      onDeleted();
+    } catch {
+      setNote("deleteFailed");
+    }
+  }
+
+  return (
+    <>
+      {note && (
+        <p className={`rounded-xl p-3 text-base font-semibold ${note === "deleted" ? "bg-tint text-brand-dark" : "bg-warn-bg text-warn-ink"}`} role="status">
+          {t(note, lang)}
+        </p>
+      )}
+      {all.length > 0 && (
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t("searchHistory", lang)}
+          aria-label={t("searchHistory", lang)}
+          className="min-h-12 rounded-xl border border-line px-3 text-lg"
+        />
+      )}
+      {all.length === 0 && !note && <p className="rounded-xl bg-soft p-4 text-lg">{t("noHistory", lang)}</p>}
+      <ul className="flex flex-col gap-2">
+        {shown.map((e, i) => (
+          <li key={`${e.at}-${i}`}>
+            <button type="button" onClick={() => onOpen(e)} className="flex w-full items-center gap-3 rounded-xl border border-line p-3 text-left">
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs text-muted">{formatDate(e.at, lang)}</span>
+                <span className="block text-lg font-semibold">“{e.question}”</span>
+                <span className="block truncate text-base text-muted">{e.answer.title}</span>
+              </span>
+              <Icon name="next" size={20} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm text-muted">{t("historyNote", lang)}</p>
+      <button type="button" onClick={() => void forget()} className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line text-base font-semibold text-rec">
+        <Icon name="trash" size={18} /> {t("deleteData", lang)}
+      </button>
     </>
   );
 }
