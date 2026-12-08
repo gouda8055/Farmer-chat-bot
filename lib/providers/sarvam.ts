@@ -93,3 +93,76 @@ export function sarvamTts({ apiKey, model, speaker, timeoutMs = 30_000, fetchImp
     },
   };
 }
+
+// ---------- documents (Sarvam Vision "Parse", field names from the "sarvamai" SDK types) ----------
+
+export const SARVAM_DOC_URL = "https://api.sarvam.ai/doc-ai/v1/job";
+
+type DocOptions = { apiKey: string; timeoutMs?: number; pollMs?: number; fetchImpl?: typeof fetch; sleep?: (ms: number) => Promise<void> };
+
+type ParseResults = {
+  documents?: { pages?: { page_num?: number; blocks?: { text?: string; reading_order?: number; layout_tag?: string }[] }[] }[];
+};
+
+/** A table comes back as HTML: keep the cell text, one row per line. */
+export function tableToText(html: string): string {
+  return html
+    .replace(/<\/(td|th)>/gi, " | ")
+    .replace(/<\/tr>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/[ \t]+\|\s*\n/g, "\n")
+    .replace(/[ \t]+/g, " ")
+    .trim();
+}
+
+/** The text of every page, block by block in reading order. */
+export function parseResultsText(results: ParseResults): string {
+  const out: string[] = [];
+  for (const doc of results.documents ?? []) {
+    for (const page of [...(doc.pages ?? [])].sort((a, b) => (a.page_num ?? 0) - (b.page_num ?? 0))) {
+      for (const b of [...(page.blocks ?? [])].sort((x, y) => (x.reading_order ?? 0) - (y.reading_order ?? 0))) {
+        const text = b.layout_tag === "table" || /<table/i.test(b.text ?? "") ? tableToText(b.text ?? "") : (b.text ?? "").trim();
+        if (text) out.push(text);
+      }
+    }
+  }
+  return out.join("\n");
+}
+
+const TERMINAL = new Set(["completed", "partially_completed", "failed", "rejected"]);
+
+export function sarvamDocReader({ apiKey, timeoutMs = 50_000, pollMs = 1500, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) }: DocOptions) {
+  const headers = { "api-subscription-key": apiKey };
+  return {
+    name: "sarvam:vision",
+    /** Reads a photo or PDF and returns its text. Nothing is stored. */
+    async read(file: Uint8Array, filename: string, mime: string, language: string): Promise<string> {
+      const started = Date.now();
+      const form = new FormData();
+      form.append("file", new Blob([file as Uint8Array<ArrayBuffer>], { type: mime }), filename);
+      form.append("language", sarvamLanguage(language));
+      form.append("output_format", "md");
+      const res = await fetchImpl(`${SARVAM_DOC_URL}/parse`, { method: "POST", headers, body: form, signal: AbortSignal.timeout(20_000) });
+      if (!res.ok) throw await failed(res);
+      const { job_id } = (await res.json()) as { job_id?: string };
+      if (!job_id) throw new Error("Sarvam did not start the document job");
+      const job = encodeURIComponent(job_id);
+      for (;;) {
+        if (Date.now() - started > timeoutMs) throw new Error("Reading the document took too long");
+        await sleep(pollMs);
+        const s = await fetchImpl(`${SARVAM_DOC_URL}/${job}/status`, { headers, signal: AbortSignal.timeout(10_000) });
+        if (!s.ok) throw await failed(s);
+        const { status } = (await s.json()) as { status?: string };
+        if (!status || !TERMINAL.has(status)) continue;
+        if (status === "failed" || status === "rejected") throw new Error(`Sarvam could not read the document (${status})`);
+        const r = await fetchImpl(`${SARVAM_DOC_URL}/${job}/results`, { headers, signal: AbortSignal.timeout(15_000) });
+        if (!r.ok) throw await failed(r);
+        return parseResultsText((await r.json()) as ParseResults);
+      }
+    },
+  };
+}
+
+export type DocReader = ReturnType<typeof sarvamDocReader>;

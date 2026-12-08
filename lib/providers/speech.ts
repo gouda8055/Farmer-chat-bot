@@ -2,7 +2,7 @@
  * Speech-to-text and text-to-speech go through these adapters, so the
  * provider can be swapped with an environment variable. Today: Sarvam only.
  */
-import { sarvamStt, sarvamTts } from "./sarvam";
+import { sarvamDocReader, sarvamStt, sarvamTts, type DocReader } from "./sarvam";
 
 export type SttProvider = {
   name: string;
@@ -40,4 +40,10 @@ export function getTts(env: Env = process.env, regionVoice?: string | null): Tts
   if (!provider(env, "TTS_PROVIDER") || !env.SARVAM_API_KEY) return null;
   const speaker = regionVoice && /^[a-z]{2,20}$/.test(regionVoice) ? regionVoice : env.SARVAM_TTS_SPEAKER || "shubh";
   return sarvamTts({ apiKey: env.SARVAM_API_KEY, model: env.SARVAM_TTS_MODEL || "bulbul:v3", speaker });
+}
+
+/** The configured document reader (photos and PDFs), or null. DOC_PROVIDER = sarvam | none. */
+export function getDocReader(env: Env = process.env): DocReader | null {
+  if (!provider(env, "DOC_PROVIDER") || !env.SARVAM_API_KEY) return null;
+  return sarvamDocReader({ apiKey: env.SARVAM_API_KEY });
 }

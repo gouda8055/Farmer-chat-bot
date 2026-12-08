@@ -6,6 +6,7 @@ import type { Menu } from "@/lib/ladder/menu";
 import type { Choice, FollowUp, Section } from "@/lib/ladder/types";
 import AudioBar from "./AudioBar";
 import { addHistory, LOCAL_KEYS, loadHistory, searchHistory } from "./history";
+import { prepareDocument } from "./photo";
 import { playSpeech, sessionId, stopSpeech, unlockAudio } from "./speech";
 import { Bi, Icon, Logo, t, telHref, TEXT, type Lang, type TextKey } from "./ui";
 import VoiceAsk from "./VoiceAsk";
@@ -16,7 +17,7 @@ import VoiceAsk from "./VoiceAsk";
  * with read-aloud, schemes. Every answer comes from /api/ask (published cards only).
  */
 
-type Reply = { answer: PublicAnswer; answerId: string | null; voice: boolean; step: number };
+type Reply = { answer: PublicAnswer; answerId: string | null; voice: boolean; step: number; docText?: string };
 type Screen =
   | { name: "home" }
   | { name: "crops" }
@@ -38,6 +39,7 @@ export default function FarmerApp() {
   const [menu, setMenu] = useState<Menu | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [docState, setDocState] = useState<null | "reading" | "docTooBig" | "docWrongType" | "docFailed">(null);
   const [last, setLast] = useState<Reply | null>(null);
   // What the last answer was about, so the next question can be a follow-up. Forgotten after 30 minutes or on Home.
   const [context, setContext] = useState<{ value: FollowUp; at: number } | null>(null);
@@ -134,6 +136,39 @@ export default function FarmerApp() {
     }
   }
 
+  /** "Read a document": photo or PDF -> Sarvam Vision -> short explanation. */
+  async function readDocument(file: File) {
+    if (busy) return;
+    unlockAudio();
+    setFailed(false);
+    if (!/^(image\/|application\/pdf)/.test(file.type)) return setDocState("docWrongType");
+    setBusy(true);
+    setDocState("reading");
+    try {
+      const blob = await prepareDocument(file);
+      if (blob.size > 5 * 1024 * 1024) return setDocState("docTooBig");
+      const form = new FormData();
+      form.append("file", blob, file.name || "document");
+      form.append("language", lang);
+      form.append("session_id", sessionId());
+      const res = await fetch("/api/doc", { method: "POST", body: form });
+      if (res.status === 413) return setDocState("docTooBig");
+      if (res.status === 415) return setDocState("docWrongType");
+      const data = (await res.json()) as AskReply & { document_text?: string };
+      if (!("answer" in data)) return setDocState("docFailed");
+      setDocState(null);
+      setContext(data.answer.context ? { value: data.answer.context, at: Date.now() } : null);
+      const reply: Reply = { answer: data.answer, answerId: data.answer_id, voice: false, step: 1, docText: data.document_text };
+      addHistory({ at: new Date().toISOString(), question: `📄 ${t("docSent", lang)}`, answer: data.answer, answerId: data.answer_id });
+      setLast(reply);
+      go({ name: "reply", reply });
+    } catch {
+      setDocState("docFailed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function chooseLang(l: Lang) {
     setLang(l);
     localStorage.setItem("fab_lang", l);
@@ -203,6 +238,7 @@ export default function FarmerApp() {
             </div>
           )}
           <VoiceAsk lang={lang} busy={busy} autoStart={screen.listen} onAsk={(text, voice) => ask({ text, voice })} fallback={fallback} />
+          <DocButton lang={lang} busy={busy} state={docState} onFile={(f) => void readDocument(f)} />
         </>
       );
       break;
@@ -271,7 +307,7 @@ export default function FarmerApp() {
             </a>
           </div>
         )}
-        {busy && (
+        {busy && docState !== "reading" && (
           <p className="animate-pulse rounded-xl bg-tint p-3 text-center text-base font-semibold text-brand-dark" role="status">
             {t("thinking", lang)}
           </p>
@@ -595,6 +631,12 @@ function AnswerView(props: {
       {a.sections.map((s, i) => (
         <SectionView key={i} s={s} />
       ))}
+      {reply.docText && (
+        <details className="rounded-xl border border-line p-3">
+          <summary className="cursor-pointer text-base font-semibold">{t("docText", lang)}</summary>
+          <p className="mt-2 whitespace-pre-line text-base text-muted">{reply.docText}</p>
+        </details>
+      )}
       {a.buttons.length > 0 && (
         <div className="grid gap-2">
           {a.buttons.map((b, i) => (
@@ -775,6 +817,41 @@ function Schemes({ lang, menu, busy, onPick }: { lang: Lang; menu: Menu | null; 
       </ul>
       <p className="text-center text-sm text-muted">{t("schemesNote", lang)}</p>
     </>
+  );
+}
+
+function DocButton({ lang, busy, state, onFile }: { lang: Lang; busy: boolean; state: string | null; onFile: (f: File) => void }) {
+  return (
+    <div className="flex flex-col gap-2">
+      {state === "reading" && (
+        <p className="animate-pulse rounded-xl bg-tint p-3 text-center text-base font-semibold text-brand-dark" role="status">
+          {t("readingDoc", lang)}
+        </p>
+      )}
+      {state && state !== "reading" && (
+        <p className="rounded-xl bg-warn-bg p-3 text-base text-warn-ink" role="alert">
+          {t(state as "docTooBig" | "docWrongType" | "docFailed", lang)}
+        </p>
+      )}
+      <label className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-line bg-soft px-4 py-2 ${busy ? "pointer-events-none opacity-50" : ""}`}>
+        <Icon name="doc" color="#1B6B3A" />
+        <span className="flex flex-col">
+          <span className="text-lg font-bold">{t("readDoc", lang)}</span>
+          <span className="text-sm text-muted">{t("readDocHint", lang)}</span>
+        </span>
+        <input
+          type="file"
+          accept="image/*,application/pdf"
+          className="sr-only"
+          disabled={busy}
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) onFile(f);
+          }}
+        />
+      </label>
+    </div>
   );
 }
 

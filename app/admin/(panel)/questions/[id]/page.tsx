@@ -15,7 +15,7 @@ const LEVELS: Record<string, string> = {
   L8: "Sent to expert",
 };
 
-const MODE: Record<string, string> = { voice: "🎤 Spoken", text: "⌨️ Typed", button: "👆 Tapped a button" };
+const MODE: Record<string, string> = { voice: "🎤 Spoken", text: "⌨️ Typed", button: "👆 Tapped a button", document: "📄 Sent a document" };
 
 /** One question in full: the answer shown, what was spoken, sources and the steps the bot took. */
 export default async function QuestionDetail({ params }: PageProps<"/admin/questions/[id]">) {

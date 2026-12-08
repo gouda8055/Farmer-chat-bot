@@ -22,6 +22,24 @@ const M = {
     en: "For your field, please confirm with the {kcc_name}.",
     kn: "ನಿಮ್ಮ ಹೊಲಕ್ಕಾಗಿ ದಯವಿಟ್ಟು {kcc_name} ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
   },
+  doc_title: { en: "About your document", kn: "ನಿಮ್ಮ ದಾಖಲೆಯ ಬಗ್ಗೆ" },
+  doc_note: {
+    en: "For exact amounts and what to do, show this document at your Raitha Samparka Kendra or call the {kcc_name} on {kcc} (free).",
+    kn: "ನಿಖರ ಪ್ರಮಾಣ ಮತ್ತು ಏನು ಮಾಡಬೇಕು ಎಂದು ತಿಳಿಯಲು ಈ ದಾಖಲೆಯನ್ನು ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ತೋರಿಸಿ ಅಥವಾ {kcc_name} {kcc} (ಉಚಿತ) ಗೆ ಕರೆ ಮಾಡಿ.",
+  },
+  doc_note_spoken: {
+    en: "For exact amounts, show it at your Raitha Samparka Kendra or call the {kcc_name}.",
+    kn: "ನಿಖರ ಪ್ರಮಾಣಕ್ಕಾಗಿ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ತೋರಿಸಿ ಅಥವಾ {kcc_name} ಗೆ ಕರೆ ಮಾಡಿ.",
+  },
+  doc_empty_title: { en: "I could not read this", kn: "ಇದನ್ನು ಓದಲು ಆಗಲಿಲ್ಲ" },
+  doc_empty: {
+    en: "I could not read any writing. Please take a clear photo of the whole page, flat, in good light, and try again.",
+    kn: "ಯಾವುದೇ ಬರಹ ಓದಲು ಆಗಲಿಲ್ಲ. ಇಡೀ ಪುಟವನ್ನು ಚಪ್ಪಟೆಯಾಗಿ, ಒಳ್ಳೆಯ ಬೆಳಕಿನಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಫೋಟೋ ತೆಗೆದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  },
+  doc_unsafe: {
+    en: "I read your document but could not explain it safely. Please show it at your Raitha Samparka Kendra or call the {kcc_name} on {kcc} (free).",
+    kn: "ನಿಮ್ಮ ದಾಖಲೆ ಓದಿದೆ, ಆದರೆ ಸುರಕ್ಷಿತವಾಗಿ ವಿವರಿಸಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ತೋರಿಸಿ ಅಥವಾ {kcc_name} {kcc} (ಉಚಿತ) ಗೆ ಕರೆ ಮಾಡಿ.",
+  },
   not_sure_title: { en: "I am not sure about this", kn: "ಇದರ ಬಗ್ಗೆ ನನಗೆ ಖಚಿತವಿಲ್ಲ" },
   not_sure: {
     en: "I do not have checked information to answer this safely. Please call the {kcc_name} on {kcc} (free), or visit your nearest Raitha Samparka Kendra or KVK.",

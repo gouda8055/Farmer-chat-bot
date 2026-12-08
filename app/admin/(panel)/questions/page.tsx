@@ -21,7 +21,7 @@ const PERIODS = [
   ["all", "All time"],
 ] as const;
 
-const MODE: Record<string, string> = { voice: "🎤 Voice", text: "⌨️ Typed", button: "👆 Tapped" };
+const MODE: Record<string, string> = { voice: "🎤 Voice", text: "⌨️ Typed", button: "👆 Tapped", document: "📄 Document" };
 const LIMIT = 500;
 
 const pick = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -112,6 +112,7 @@ export default async function QuestionsPage({ searchParams }: PageProps<"/admin/
             <option value="voice">Voice</option>
             <option value="text">Typing</option>
             <option value="button">Tapping a button</option>
+            <option value="document">Sending a document</option>
           </select>
         </label>
         <label className="flex flex-col gap-1 font-semibold">
