@@ -11,10 +11,25 @@ type State = "loading" | "ready" | "playing" | "paused" | "error";
  * The audio is fetched as soon as the answer opens, so a tap plays it at once
  * (iPhones only allow sound that starts directly from a tap).
  */
-export default function AudioBar({ req, lang, autoPlay = false }: { req: SpeechRequest | null; lang: Lang; autoPlay?: boolean }) {
+export default function AudioBar({
+  req,
+  lang,
+  autoPlay = false,
+  onEnded,
+}: {
+  req: SpeechRequest | null;
+  lang: Lang;
+  autoPlay?: boolean;
+  /** Called when the answer has been read to the end (hands-free listens again). */
+  onEnded?: () => void;
+}) {
   const [state, setState] = useState<State>("loading");
   const [progress, setProgress] = useState(0);
   const url = useRef<string | null>(null);
+  const endedRef = useRef(onEnded);
+  useEffect(() => {
+    endedRef.current = onEnded;
+  }, [onEnded]);
   const reqKey = req ? JSON.stringify(req) : "";
 
   const mine = () => url.current !== null && sharedPlayer().src === url.current;
@@ -47,6 +62,7 @@ export default function AudioBar({ req, lang, autoPlay = false }: { req: SpeechR
       if (!mine()) return;
       setState("paused");
       setProgress(1);
+      endedRef.current?.();
     };
     const onPause = () => mine() && setState((s) => (s === "playing" ? "paused" : s));
     p.addEventListener("timeupdate", onTime);

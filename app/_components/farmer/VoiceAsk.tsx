@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createEndpointer } from "@/lib/audio/endpoint";
 import { startRecording, type Recording } from "@/lib/audio/recorder";
 import { MAX_SECONDS } from "@/lib/audio/wav";
 import { playSpeech, unlockAudio } from "./speech";
@@ -10,7 +11,7 @@ type State =
   | { s: "idle" }
   | { s: "listening"; seconds: number }
   | { s: "understanding" }
-  | { s: "heard"; text: string; editing: boolean }
+  | { s: "heard"; text: string; editing: boolean; auto: boolean }
   | { s: "not_heard" }
   | { s: "blocked" }
   | { s: "down" };
@@ -28,10 +29,19 @@ export default function VoiceAsk(props: {
   lang: Lang;
   busy: boolean;
   autoStart?: boolean;
+  /** Started by itself (hands-free), not by a tap: if the phone refuses the mic, just wait for a tap. */
+  quietFail?: boolean;
+  handsFree: boolean;
+  onHandsFree: (on: boolean) => void;
   onAsk: (text: string, voice: boolean) => void;
   fallback: React.ReactNode;
 }) {
-  const { lang, busy, onAsk } = props;
+  const { lang, busy, onAsk, handsFree } = props;
+  const [countdown, setCountdown] = useState(0);
+  const askRef = useRef(onAsk);
+  useEffect(() => {
+    askRef.current = onAsk;
+  }, [onAsk]);
   const [state, setState] = useState<State>({ s: "idle" });
   const [typed, setTyped] = useState("");
   const [level, setLevel] = useState(0);
@@ -43,12 +53,28 @@ export default function VoiceAsk(props: {
     timer.current = null;
   }
 
-  async function start() {
+  async function start(auto = false) {
     if (busy) return;
+    // Stops by itself when the farmer stops talking (or never starts).
+    const ep = createEndpointer();
+    let ended = false;
+    const end = (noSpeech: boolean) => {
+      if (ended) return;
+      ended = true;
+      void stop(noSpeech);
+    };
     try {
-      rec.current = await startRecording({ onLevel: setLevel, onAutoStop: () => void stop() });
+      rec.current = await startRecording({
+        onLevel: (l) => {
+          setLevel(l);
+          const st = ep.push(l, performance.now());
+          if (st === "done") end(false);
+          if (st === "no_speech") end(true);
+        },
+        onAutoStop: () => end(false),
+      });
     } catch {
-      setState({ s: "blocked" });
+      setState(auto ? { s: "idle" } : { s: "blocked" });
       return;
     }
     const began = Date.now();
@@ -56,12 +82,18 @@ export default function VoiceAsk(props: {
     timer.current = setInterval(() => setState({ s: "listening", seconds: Math.min(MAX_SECONDS, Math.floor((Date.now() - began) / 1000)) }), 250);
   }
 
-  async function stop() {
+  async function stop(noSpeech = false) {
     unlockAudio();
     const r = rec.current;
     rec.current = null;
     clearTimer();
     if (!r) return;
+    if (noSpeech) {
+      r.cancel();
+      setState({ s: "not_heard" });
+      void playSpeech({ ui_key: "ask_again", language: lang }).catch(() => undefined);
+      return;
+    }
     const wav = await r.stop();
     setState({ s: "understanding" });
     try {
@@ -76,7 +108,8 @@ export default function VoiceAsk(props: {
         void playSpeech({ ui_key: "ask_again", language: lang }).catch(() => undefined);
         return;
       }
-      setState({ s: "heard", text: data.transcript, editing: false });
+      setState({ s: "heard", text: data.transcript, editing: false, auto: handsFree });
+      if (handsFree) setCountdown(3);
     } catch {
       setState({ s: "not_heard" });
     }
@@ -84,13 +117,24 @@ export default function VoiceAsk(props: {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the home screen's mic button opens this screen already listening
-    if (props.autoStart) void start();
+    if (props.autoStart) void start(props.quietFail);
     return () => {
       clearTimer();
       rec.current?.cancel();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the screen opens
   }, []);
+
+  // Hands-free: "You said: …" stays on screen for 3 seconds (Edit or Cancel stops it), then it is sent.
+  const autoSend = state.s === "heard" && state.auto && !state.editing && !busy;
+  useEffect(() => {
+    if (!autoSend) return;
+    const id = setTimeout(() => {
+      if (countdown > 1) setCountdown(countdown - 1);
+      else if (state.s === "heard") askRef.current(state.text.trim(), true);
+    }, 1000);
+    return () => clearTimeout(id);
+  }, [autoSend, countdown, state]);
 
   const listening = state.s === "listening";
 
@@ -118,7 +162,7 @@ export default function VoiceAsk(props: {
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => setState({ ...state, editing: !state.editing })}
+              onClick={() => setState({ ...state, editing: !state.editing, auto: false })}
               className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-white text-base font-semibold"
             >
               <Icon name="edit" size={18} color="#1B6B3A" /> {t("edit", lang)}
@@ -131,6 +175,16 @@ export default function VoiceAsk(props: {
               <Icon name="mic" size={18} color="#1B6B3A" /> {t("sayAgain", lang)}
             </button>
           </div>
+          {autoSend && (
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-tint p-3 text-base font-semibold text-brand-dark" role="status">
+              <span>
+                {t("sendingIn", lang)} {countdown}…
+              </span>
+              <button type="button" onClick={() => setState({ ...state, auto: false })} className="rounded-lg border border-line bg-white px-3 py-1">
+                {t("cancel", lang)}
+              </button>
+            </div>
+          )}
           <button
             type="button"
             disabled={busy || !state.text.trim()}
@@ -169,7 +223,7 @@ export default function VoiceAsk(props: {
               <span className="font-mono text-lg">
                 0:{String(state.seconds).padStart(2, "0")} / 0:{MAX_SECONDS}
               </span>
-              <span className="text-base text-muted">{t("tapStop", lang)}</span>
+              <span className="text-base text-muted">{t("autoStop", lang)}</span>
             </>
           )}
           {state.s === "understanding" && <span className="animate-pulse text-base text-muted">{t("understanding", lang)}</span>}
@@ -179,6 +233,13 @@ export default function VoiceAsk(props: {
             </div>
           )}
           {state.s === "not_heard" && <div className="w-full">{props.fallback}</div>}
+          <label className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border border-line px-4 text-left">
+            <input type="checkbox" checked={handsFree} onChange={(e) => props.onHandsFree(e.target.checked)} className="h-6 w-6 accent-[#1B6B3A]" />
+            <span className="flex flex-col">
+              <span className="text-base font-bold">{t("handsFree", lang)}</span>
+              <span className="text-sm text-muted">{t("handsFreeHint", lang)}</span>
+            </span>
+          </label>
           {state.s === "idle" && (
             <div className="flex w-full flex-col gap-2 text-left">
               <span className="text-sm font-semibold text-muted">{t("examples", lang)}:</span>

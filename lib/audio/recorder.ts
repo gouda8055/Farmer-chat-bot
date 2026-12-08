@@ -9,6 +9,8 @@ export type Recording = { stop(): Promise<Uint8Array>; cancel(): void };
 export async function startRecording(opts: { onLevel?: (level: number) => void; onAutoStop?: () => void } = {}): Promise<Recording> {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
   const ctx = new AudioContext();
+  // Some phones start the audio engine paused; ask it to run.
+  if (ctx.state === "suspended") await ctx.resume().catch(() => undefined);
   const source = ctx.createMediaStreamSource(stream);
   // ScriptProcessor is old but works on every phone browser we care about.
   const node = ctx.createScriptProcessor(4096, 1, 1);

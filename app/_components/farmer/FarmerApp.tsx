@@ -22,7 +22,7 @@ type Screen =
   | { name: "home" }
   | { name: "crops" }
   | { name: "schemes" }
-  | { name: "ask"; listen?: boolean }
+  | { name: "ask"; listen?: boolean; quiet?: boolean }
   | { name: "soon"; what: "prices" | "weather" }
   | { name: "history" }
   | { name: "reply"; reply: Reply };
@@ -39,6 +39,7 @@ export default function FarmerApp() {
   const [menu, setMenu] = useState<Menu | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [handsFree, setHandsFree] = useState(false);
   const [docState, setDocState] = useState<null | "reading" | "docTooBig" | "docWrongType" | "docFailed">(null);
   const [last, setLast] = useState<Reply | null>(null);
   // What the last answer was about, so the next question can be a follow-up. Forgotten after 30 minutes or on Home.
@@ -54,6 +55,7 @@ export default function FarmerApp() {
     /* eslint-disable react-hooks/set-state-in-effect -- read saved choices once, after the page loads */
     if (l === "kn" || l === "en") setLang(l);
     setConsented(localStorage.getItem("fab_consent") === CONSENT_VERSION);
+    setHandsFree(localStorage.getItem("fab_handsfree") === "1");
     try {
       const saved = localStorage.getItem("fab_last");
       if (saved) setLast(JSON.parse(saved) as Reply);
@@ -237,7 +239,20 @@ export default function FarmerApp() {
               </button>
             </div>
           )}
-          <VoiceAsk lang={lang} busy={busy} autoStart={screen.listen} onAsk={(text, voice) => ask({ text, voice })} fallback={fallback} />
+          <VoiceAsk
+            key={stack.length}
+            lang={lang}
+            busy={busy}
+            autoStart={screen.listen}
+            quietFail={screen.quiet}
+            handsFree={handsFree}
+            onHandsFree={(on) => {
+              setHandsFree(on);
+              localStorage.setItem("fab_handsfree", on ? "1" : "0");
+            }}
+            onAsk={(text, voice) => ask({ text, voice })}
+            fallback={fallback}
+          />
           <DocButton lang={lang} busy={busy} state={docState} onFile={(f) => void readDocument(f)} />
         </>
       );
@@ -282,6 +297,10 @@ export default function FarmerApp() {
             busy={busy}
             onPick={(choice, label) => ask({ choice, label })}
             onAskMore={() => go({ name: "ask" })}
+            onSpeak={() => go({ name: "ask", listen: true })}
+            onEnded={
+              handsFree && r.voice ? () => go({ name: "ask", listen: true, quiet: true }) : undefined
+            }
           />
         );
       break;
@@ -605,6 +624,9 @@ function AnswerView(props: {
   busy: boolean;
   onPick: (c: Choice, label: string) => void;
   onAskMore: () => void;
+  /** Stop the answer and speak straight away (interrupt). */
+  onSpeak: () => void;
+  onEnded?: () => void;
 }) {
   const { reply, lang, helpline, onAskMore } = props;
   const a = reply.answer;
@@ -621,12 +643,29 @@ function AnswerView(props: {
 
   return (
     <>
-      <AudioBar
-        key={reply.answerId ?? a.title}
-        req={reply.answerId ? { session_id: sessionId(), answer_id: reply.answerId } : null}
-        lang={lang}
-        autoPlay={reply.voice}
-      />
+      <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <AudioBar
+            key={reply.answerId ?? a.title}
+            req={reply.answerId ? { session_id: sessionId(), answer_id: reply.answerId } : null}
+            lang={lang}
+            autoPlay={reply.voice}
+            onEnded={props.onEnded}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            stopSpeech();
+            props.onSpeak();
+          }}
+          className="flex h-[72px] w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-gold-dark text-white"
+          aria-label={t("speak", lang)}
+        >
+          <Icon name="mic" size={26} />
+          <span className="text-[11px] font-semibold">{t("speak", lang)}</span>
+        </button>
+      </div>
       <h2 className={`text-2xl font-bold leading-snug ${a.escalated ? "text-warn-ink" : ""}`}>{a.title}</h2>
       {a.sections.map((s, i) => (
         <SectionView key={i} s={s} />
