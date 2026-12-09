@@ -50,10 +50,10 @@ const M = {
     en: "If someone has swallowed poison or pesticide, call {emergency} now and go to the nearest hospital. Take the pesticide bottle with you. If you are feeling very low, please call {distress_name} on {distress}. You are not alone.",
     kn: "ಯಾರಾದರೂ ವಿಷ ಅಥವಾ ಕೀಟನಾಶಕ ಸೇವಿಸಿದ್ದರೆ, ಈಗಲೇ {emergency} ಗೆ ಕರೆ ಮಾಡಿ ಮತ್ತು ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ. ಕೀಟನಾಶಕದ ಬಾಟಲಿಯನ್ನು ಜೊತೆಗೆ ಒಯ್ಯಿರಿ. ನಿಮಗೆ ತುಂಬಾ ಬೇಸರವಾಗಿದ್ದರೆ, {distress_name} {distress} ಗೆ ಕರೆ ಮಾಡಿ. ನೀವು ಒಬ್ಬಂಟಿಯಲ್ಲ.",
   },
-  identity_title: { en: "I am Farmer Helper", kn: "ನಾನು ಫಾರ್ಮರ್ ಹೆಲ್ಪರ್ (ರೈತ ಸಹಾಯಕ)" },
+  identity_title: { en: "I am Raitha Mitra", kn: "ನಾನು ರೈತ ಮಿತ್ರ" },
   identity: {
-    en: "I am Farmer Helper. I answer farming questions about crop problems, pests and government schemes, by voice or text. I am not a government service. For more help, call the {kcc_name} on {kcc} (free).",
-    kn: "ನಾನು ಫಾರ್ಮರ್ ಹೆಲ್ಪರ್ (ರೈತ ಸಹಾಯಕ). ಬೆಳೆ ರೋಗ, ಕೀಟ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಬಗ್ಗೆ ಧ್ವನಿ ಅಥವಾ ಬರಹದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ. ನಾನು ಸರ್ಕಾರಿ ಸೇವೆ ಅಲ್ಲ. ಹೆಚ್ಚಿನ ಸಹಾಯಕ್ಕೆ {kcc_name} {kcc} (ಉಚಿತ) ಗೆ ಕರೆ ಮಾಡಿ.",
+    en: "I am Raitha Mitra, the farmer's friend. I answer farming questions about crop problems, pests, government schemes and weather, by voice or text. I am not a government service. For more help, call the {kcc_name} on {kcc} (free).",
+    kn: "ನಾನು ರೈತ ಮಿತ್ರ. ಬೆಳೆ ರೋಗ, ಕೀಟ, ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು ಮತ್ತು ಹವಾಮಾನದ ಬಗ್ಗೆ ಧ್ವನಿ ಅಥವಾ ಬರಹದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ. ನಾನು ಸರ್ಕಾರಿ ಸೇವೆ ಅಲ್ಲ. ಹೆಚ್ಚಿನ ಸಹಾಯಕ್ಕೆ {kcc_name} {kcc} (ಉಚಿತ) ಗೆ ಕರೆ ಮಾಡಿ.",
   },
   political_title: { en: "I can't help with that", kn: "ಇದಕ್ಕೆ ನಾನು ಸಹಾಯ ಮಾಡಲಾರೆ" },
   political: {

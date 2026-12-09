@@ -21,7 +21,7 @@ const POLITICAL = [
   "chief minister", "prime minister", "ಚುನಾವಣೆ", "ಮತದಾನ", "ಮತ ಹಾಕ", "ರಾಜಕೀಯ", "ಪಕ್ಷ", "chunavane", "rajakiya",
 ];
 
-/** "Who are you?" — the bot introduces itself as Farmer Helper. */
+/** "Who are you?" — the bot introduces itself as Raitha Mitra. */
 const IDENTITY = [
   "who are you", "what are you", "who r u", "what is your name", "whats your name", "what's your name", "tell me your name",
   "are you a robot", "are you a bot", "are you human", "are you a human", "are you ai", "are you an ai", "who made you",

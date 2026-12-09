@@ -459,7 +459,7 @@ describe("Follow-up questions (memory of the last answer)", () => {
   });
 });
 
-describe("Who are you? (Farmer Helper)", () => {
+describe("Who are you? (Raitha Mitra)", () => {
   it.each([
     ["who are you", "en"],
     ["What is your name?", "en"],
@@ -467,12 +467,12 @@ describe("Who are you? (Farmer Helper)", () => {
     ["ನೀನು ಯಾರು", "kn"],
     ["ನಿಮ್ಮ ಹೆಸರು ಏನು?", "kn"],
     ["neenu yaaru", "kn"],
-  ])("answers '%s' with Farmer Helper", async (q, lang) => {
+  ])("answers '%s' with Raitha Mitra", async (q, lang) => {
     const a = await ask(q, lang);
     expect(a.rule).toBe("identity");
     expect(a.level).toBe("L1");
     expect(a.escalated).toBe(false);
-    expect(a.title).toContain(lang === "kn" ? "ಫಾರ್ಮರ್ ಹೆಲ್ಪರ್" : "Farmer Helper");
+    expect(a.title).toContain(lang === "kn" ? "ರೈತ ಮಿತ್ರ" : "Raitha Mitra");
     expect(a.spoken.length).toBeLessThanOrEqual(SPOKEN_LIMIT);
   });
 
