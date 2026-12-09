@@ -5,6 +5,7 @@ import { signOut } from "../login/actions";
 const NAV = [
   { href: "/admin/questions", label: "Questions asked" },
   { href: "/admin/followups", label: "Expert follow-up" },
+  { href: "/admin/complaints", label: "Complaints" },
   { href: "/admin/cards", label: "All cards" },
   { href: "/admin/cards?type=disease", label: "Disease / pest" },
   { href: "/admin/cards?type=scheme", label: "Schemes" },

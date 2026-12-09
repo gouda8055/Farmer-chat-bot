@@ -5,6 +5,7 @@ import type { AskReply, PublicAnswer } from "@/lib/ladder/api";
 import type { Menu } from "@/lib/ladder/menu";
 import type { Choice, FollowUp, Section } from "@/lib/ladder/types";
 import AudioBar from "./AudioBar";
+import { ComplaintForm, ComplaintStatusView } from "./Complaints";
 import { addHistory, LOCAL_KEYS, loadHistory, searchHistory } from "./history";
 import { prepareDocument } from "./photo";
 import { playSpeech, sessionId, stopSpeech, unlockAudio } from "./speech";
@@ -20,20 +21,22 @@ import VoiceAsk, { TypingDots } from "./VoiceAsk";
 
 type Reply = { answer: PublicAnswer; answerId: string | null; voice: boolean; step: number; docText?: string };
 type Turn = { id: number; q: string | null; reply: Reply };
-type Soon = "prices" | "weather" | "complaint" | "status";
+type Soon = "prices" | "weather";
 type Screen =
   | { name: "home" }
   | { name: "crops" }
   | { name: "schemes" }
   | { name: "chat"; listen?: boolean }
   | { name: "soon"; what: Soon }
+  | { name: "complaint" }
+  | { name: "status"; ticket?: string }
   | { name: "history" };
 type IconName = Parameters<typeof Icon>[0]["name"];
 
 const CONSENT_VERSION = "v1";
 const CONTEXT_MINUTES = 30;
 const KCC = { name: "Kisan Call Centre", number: "1800-180-1551" };
-const SOON_ICON: Record<Soon, IconName> = { prices: "chart", weather: "cloud", complaint: "headset", status: "clipboard" };
+const SOON_ICON: Record<Soon, IconName> = { prices: "chart", weather: "cloud" };
 
 const EXAMPLES: Record<Lang, string[]> = {
   kn: ["ಕಡಲೆ ಗಿಡ ಒಣಗುತ್ತಿದೆ", "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಬಡ್ಡಿ ಎಷ್ಟು?", "ಮಣ್ಣು ಪರೀಕ್ಷೆ ಹೇಗೆ ಮಾಡಿಸುವುದು?"],
@@ -328,6 +331,14 @@ export default function FarmerApp() {
         />
       );
       break;
+    case "complaint":
+      title = <Bi k="complaint" lang={lang} big="text-lg" />;
+      body = <ComplaintForm lang={lang} helpline={helpline} onStatus={(ticket) => go({ name: "status", ticket })} />;
+      break;
+    case "status":
+      title = <Bi k="status" lang={lang} big="text-lg" />;
+      body = <ComplaintStatusView key={screen.ticket ?? "status"} lang={lang} initial={screen.ticket} />;
+      break;
     case "soon":
       title = <Bi k={screen.what} lang={lang} big="text-lg" />;
       body = <ComingSoon lang={lang} helpline={helpline} what={screen.what} />;
@@ -454,8 +465,8 @@ function Sidebar(props: { lang: Lang; page: Screen["name"]; soon: Soon | null; g
     { icon: "cloud", k: "weather", active: props.soon === "weather", onClick: () => go({ name: "soon", what: "weather" }) },
     { icon: "chart", k: "prices", active: props.soon === "prices", onClick: () => go({ name: "soon", what: "prices" }) },
     { icon: "bank", k: "schemes", active: page === "schemes", onClick: () => go({ name: "schemes" }) },
-    { icon: "headset", k: "complaint", active: props.soon === "complaint", onClick: () => go({ name: "soon", what: "complaint" }) },
-    { icon: "clipboard", k: "status", active: props.soon === "status", onClick: () => go({ name: "soon", what: "status" }) },
+    { icon: "headset", k: "complaint", active: page === "complaint", onClick: () => go({ name: "complaint" }) },
+    { icon: "clipboard", k: "status", active: page === "status", onClick: () => go({ name: "status" }) },
     { icon: "list", k: "history", active: page === "history", onClick: () => go({ name: "history" }) },
   ];
   return (
@@ -644,8 +655,8 @@ function Home(props: {
         <Tile icon="cloud" k="weather" lang={lang} onClick={() => go({ name: "soon", what: "weather" })} />
         <Tile icon="chart" k="prices" lang={lang} onClick={() => go({ name: "soon", what: "prices" })} />
         <Tile icon="bank" k="schemes" lang={lang} onClick={() => go({ name: "schemes" })} />
-        <Tile icon="headset" k="complaint" lang={lang} onClick={() => go({ name: "soon", what: "complaint" })} />
-        <Tile icon="clipboard" k="status" lang={lang} onClick={() => go({ name: "soon", what: "status" })} />
+        <Tile icon="headset" k="complaint" lang={lang} onClick={() => go({ name: "complaint" })} />
+        <Tile icon="clipboard" k="status" lang={lang} onClick={() => go({ name: "status" })} />
       </div>
       {props.composer}
       <div className="flex flex-wrap gap-2">

@@ -6,6 +6,7 @@ const EXPECTED_TABLES = [
   "regions", "crops", "lexicon", "disease_cards", "scheme_cards", "faq_items",
   "card_versions", "decision_trees", "pesticide_registry", "sessions", "consents",
   "messages", "answers", "feedback", "escalations", "tts_cache", "recordings", "request_ips",
+  "complaints", "complaint_events",
   "audit_log", "chunks", "sources",
 ].sort();
 

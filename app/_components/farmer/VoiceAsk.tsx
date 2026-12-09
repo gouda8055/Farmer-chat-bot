@@ -35,6 +35,8 @@ export default function VoiceAsk(props: {
   onAsk: (text: string, voice: boolean) => void;
   onFile?: (f: File) => void;
   fallback?: React.ReactNode;
+  /** Dictation only (complaint form): a single "Say it instead" button; the heard words are handed back with onAsk. */
+  micOnly?: boolean;
 }) {
   const { lang, busy, onAsk, handsFree } = props;
   const [countdown, setCountdown] = useState(0);
@@ -213,7 +215,7 @@ export default function VoiceAsk(props: {
             onClick={() => send(state.text.trim(), true)}
             className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand text-lg font-bold text-white disabled:opacity-50"
           >
-            {busy ? t("thinking", lang) : t("getAnswer", lang)} <Icon name="next" size={18} />
+            {props.micOnly ? t("useThis", lang) : busy ? t("thinking", lang) : t("getAnswer", lang)} <Icon name="next" size={18} />
           </button>
         </section>
       )}
@@ -234,6 +236,16 @@ export default function VoiceAsk(props: {
         </div>
       )}
 
+      {props.micOnly ? (
+        <button
+          type="button"
+          onClick={() => void start()}
+          disabled={busy || state.s === "understanding"}
+          className="flex min-h-12 w-fit items-center gap-2 rounded-full bg-brand px-5 text-base font-bold text-white shadow disabled:opacity-60"
+        >
+          <Icon name="mic" size={20} /> {t("speakInstead", lang)}
+        </button>
+      ) : (
       <form
         className="flex items-center gap-2 rounded-full border border-line bg-white p-1.5 shadow-sm"
         onSubmit={(e) => {
@@ -290,6 +302,7 @@ export default function VoiceAsk(props: {
           <Icon name="send" size={20} />
         </button>
       </form>
+      )}
 
       {listening && <Listening lang={lang} seconds={state.seconds} level={level} onStop={() => void stop()} onCancel={cancel} />}
     </div>
