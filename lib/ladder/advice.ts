@@ -62,7 +62,7 @@ export function renderAdvice(kb: Knowledge, advice: string, language: string, le
     language,
     level,
     title: msg(kb, "ai_title", language),
-    sections: [{ items: [advice.trim()] }, { style: "warning", items: [note] }],
+    sections: [{ items: [advice.trim()] }, { items: [note] }],
     spoken: fitSpoken([forSpeech(advice.trim(), language, phones)], "", forSpeech(msg(kb, "ai_note_spoken", language), language, phones)),
     sources: [
       {

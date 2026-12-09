@@ -15,12 +15,12 @@ const M = {
   },
   ai_title: { en: "General advice", kn: "ಸಾಮಾನ್ಯ ಸಲಹೆ" },
   ai_note: {
-    en: "For your field, confirm with the {kcc_name} on {kcc} (free) or your Raitha Samparka Kendra.",
-    kn: "ನಿಮ್ಮ ಹೊಲಕ್ಕಾಗಿ {kcc_name} {kcc} (ಉಚಿತ) ಅಥವಾ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+    en: "{kcc_name}: {kcc} (free call)",
+    kn: "{kcc_name}: {kcc} (ಉಚಿತ ಕರೆ)",
   },
   ai_note_spoken: {
-    en: "For your field, please confirm with the {kcc_name}.",
-    kn: "ನಿಮ್ಮ ಹೊಲಕ್ಕಾಗಿ ದಯವಿಟ್ಟು {kcc_name} ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+    en: "{kcc_name}: {kcc}.",
+    kn: "{kcc_name}: {kcc}.",
   },
   doc_title: { en: "About your document", kn: "ನಿಮ್ಮ ದಾಖಲೆಯ ಬಗ್ಗೆ" },
   doc_note: {

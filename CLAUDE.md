@@ -42,8 +42,10 @@ L0 normalise → L1 rules → L2 intent+entities → L3 FAQ match → L4 card
 lookup → L5 decision tree → L6 retrieval + constrained LLM → L7 validators
 → L8 escalation. Every answer records its level and a trace.
 When no published card fits, L6 shows Sarvam's short general advice (owner's
-decision, 6 Dec 2026), titled "General advice", source "Sarvam AI general advice",
-ending with the helpline line (owner removed the "not checked by experts" wording, 8 Dec 2026).
+decision, 6 Dec 2026), titled "General advice", ending with a plain line giving the
+Kisan Call Centre number (owner removed the "not checked by experts" wording, 8 Dec 2026,
+and the "for your field, confirm with…" warning, 9 Dec 2026). Its source "Sarvam AI general
+advice" is kept in the answer record for admins but not shown to farmers (owner, 9 Dec 2026).
 The bot calls itself "Raitha Mitra" (ರೈತ ಮಿತ್ರ) when asked who it is (owner's decision, 9 Dec 2026;
 the app is also named Raitha Mitra, with no government look).
 It is discarded if it names a chemical, dose, ₹ amount, date, phone number or

@@ -862,9 +862,12 @@ function AnswerBubble(props: {
     }).catch(() => undefined);
   }
 
+  // General AI advice keeps its source in the record (for admins) but does not show it (owner's decision, 9 Dec 2026).
+  const shownSources = a.sources.filter((s) => s.card_type !== "ai");
+
   function share() {
     const lines = [a.title, ...a.sections.flatMap((s) => [s.heading ?? "", ...s.items]).filter(Boolean)];
-    const src = a.sources.map((s) => `${t("source", lang)}: ${s.source_name}${s.last_verified ? ` (${t("verified", lang)} ${s.last_verified})` : ""}`);
+    const src = shownSources.map((s) => `${t("source", lang)}: ${s.source_name}${s.last_verified ? ` (${t("verified", lang)} ${s.last_verified})` : ""}`);
     const text = [...lines, ...src, "", `${TEXT.app[lang]} · ${window.location.origin}`].join("\n");
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   }
@@ -897,9 +900,9 @@ function AnswerBubble(props: {
           ))}
         </div>
       )}
-      {a.sources.length > 0 && (
+      {shownSources.length > 0 && (
         <ul className="flex flex-col gap-1 border-t border-line pt-3 text-sm text-muted">
-          {a.sources.map((s, i) => (
+          {shownSources.map((s, i) => (
             <li key={i} className="flex items-start gap-1.5">
               <Icon name="check" size={16} color="#1E7A3C" className="mt-0.5 shrink-0" />
               <span>

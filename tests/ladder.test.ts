@@ -331,14 +331,15 @@ describe("L6 general advice (no card fits)", () => {
   // Like the live site today: question trees are still drafts.
   const live = knowledgeFromPack(pack, "ka", (id) => !id.startsWith("TREE-"));
 
-  it("answers with Sarvam's general advice instead of 'not sure', labelled as unchecked", async () => {
+  it("answers with Sarvam's general advice instead of 'not sure', ending with the helpline number", async () => {
     const a = await ask("What is the temperature required to grow paddy?", "en", live, advise("Paddy grows best in warm weather, roughly 20 to 35 degrees. Keep the field wet and avoid cold nights at flowering."));
     expect(a.escalated).toBe(false);
     expect(a.rule).toBe("ai_general_advice");
     expect(a.level).toBe("L6");
     expect(a.title).toBe("General advice");
-    expect(a.sections.at(-1)?.style).toBe("warning");
-    expect(a.sections.at(-1)?.items[0]).toContain("confirm with the Kisan Call Centre");
+    expect(a.sections.at(-1)?.style).toBeUndefined();
+    expect(a.sections.at(-1)?.items[0]).toBe("Kisan Call Centre: 1800-180-1551 (free call)");
+    expect(a.sections.at(-1)?.items[0]).not.toContain("confirm");
     expect(JSON.stringify(a)).not.toContain("not checked");
     expect(a.sources[0].source_name).toContain("Sarvam AI");
     expect(a.spoken.length).toBeLessThanOrEqual(SPOKEN_LIMIT);
