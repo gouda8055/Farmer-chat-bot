@@ -11,6 +11,7 @@ import { prepareDocument } from "./photo";
 import { playSpeech, sessionId, stopSpeech, unlockAudio } from "./speech";
 import { Bi, Brand, Fields, Icon, Logo, t, telHref, TEXT, type Lang, type TextKey } from "./ui";
 import VoiceAsk, { TypingDots } from "./VoiceAsk";
+import Weather from "./Weather";
 
 /**
  * The farmer's app, "Raitha Mitra" design: home with greeting and tiles, a chat
@@ -21,7 +22,7 @@ import VoiceAsk, { TypingDots } from "./VoiceAsk";
 
 type Reply = { answer: PublicAnswer; answerId: string | null; voice: boolean; step: number; docText?: string };
 type Turn = { id: number; q: string | null; reply: Reply };
-type Soon = "prices" | "weather";
+type Soon = "prices";
 type Screen =
   | { name: "home" }
   | { name: "crops" }
@@ -29,6 +30,7 @@ type Screen =
   | { name: "chat"; listen?: boolean }
   | { name: "soon"; what: Soon }
   | { name: "complaint" }
+  | { name: "weather" }
   | { name: "status"; ticket?: string }
   | { name: "history" };
 type IconName = Parameters<typeof Icon>[0]["name"];
@@ -36,7 +38,7 @@ type IconName = Parameters<typeof Icon>[0]["name"];
 const CONSENT_VERSION = "v1";
 const CONTEXT_MINUTES = 30;
 const KCC = { name: "Kisan Call Centre", number: "1800-180-1551" };
-const SOON_ICON: Record<Soon, IconName> = { prices: "chart", weather: "cloud" };
+const SOON_ICON: Record<Soon, IconName> = { prices: "chart" };
 
 const EXAMPLES: Record<Lang, string[]> = {
   kn: ["ಕಡಲೆ ಗಿಡ ಒಣಗುತ್ತಿದೆ", "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಬಡ್ಡಿ ಎಷ್ಟು?", "ಮಣ್ಣು ಪರೀಕ್ಷೆ ಹೇಗೆ ಮಾಡಿಸುವುದು?"],
@@ -331,6 +333,10 @@ export default function FarmerApp() {
         />
       );
       break;
+    case "weather":
+      title = <Bi k="weather" lang={lang} big="text-lg" />;
+      body = <Weather lang={lang} helpline={helpline} />;
+      break;
     case "complaint":
       title = <Bi k="complaint" lang={lang} big="text-lg" />;
       body = <ComplaintForm lang={lang} helpline={helpline} onStatus={(ticket) => go({ name: "status", ticket })} />;
@@ -462,7 +468,7 @@ function Sidebar(props: { lang: Lang; page: Screen["name"]; soon: Soon | null; g
     { icon: "home", k: "home", active: page === "home", onClick: props.goHome },
     { icon: "mic", k: "chat", active: page === "chat", onClick: () => go({ name: "chat" }) },
     { icon: "leaf", k: "cropProblem", active: page === "crops", onClick: () => go({ name: "crops" }) },
-    { icon: "cloud", k: "weather", active: props.soon === "weather", onClick: () => go({ name: "soon", what: "weather" }) },
+    { icon: "cloud", k: "weather", active: page === "weather", onClick: () => go({ name: "weather" }) },
     { icon: "chart", k: "prices", active: props.soon === "prices", onClick: () => go({ name: "soon", what: "prices" }) },
     { icon: "bank", k: "schemes", active: page === "schemes", onClick: () => go({ name: "schemes" }) },
     { icon: "headset", k: "complaint", active: page === "complaint", onClick: () => go({ name: "complaint" }) },
@@ -652,7 +658,7 @@ function Home(props: {
       </section>
       <div className="grid grid-cols-3 gap-3">
         <Tile icon="leaf" k="cropProblem" lang={lang} primary onClick={() => go({ name: "crops" })} />
-        <Tile icon="cloud" k="weather" lang={lang} onClick={() => go({ name: "soon", what: "weather" })} />
+        <Tile icon="cloud" k="weather" lang={lang} onClick={() => go({ name: "weather" })} />
         <Tile icon="chart" k="prices" lang={lang} onClick={() => go({ name: "soon", what: "prices" })} />
         <Tile icon="bank" k="schemes" lang={lang} onClick={() => go({ name: "schemes" })} />
         <Tile icon="headset" k="complaint" lang={lang} onClick={() => go({ name: "complaint" })} />

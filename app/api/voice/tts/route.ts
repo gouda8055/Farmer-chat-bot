@@ -6,15 +6,19 @@ import { supabaseService } from "@/lib/db/supabase-service";
 import { cachedSpeech } from "@/lib/db/tts-cache";
 import { uiSpeech } from "@/lib/ladder/ui-speech";
 import { getTts } from "@/lib/providers/speech";
+import { fetchForecast, weatherSpoken } from "@/lib/weather/forecast";
+import { resolveWhere, WhereQuery } from "@/lib/weather/where";
 
 /**
  * Read aloud: either one of the bot's own saved answers (only for the session
- * that got it), or one fixed screen text from a short list. Never any other text,
+ * that got it), one fixed screen text from a short list, or the weather report the
+ * server itself builds from the forecast. Never any other text,
  * so nobody can use this to spend the speech credits on their own words.
  */
 const Body = z.union([
   z.object({ session_id: z.uuid(), answer_id: z.uuid() }),
   z.object({ ui_key: z.string().max(40), language: z.string().regex(/^[a-z]{2,3}$/) }),
+  z.object({ weather: WhereQuery, language: z.enum(["kn", "en"]), updated: z.string().max(40).optional() }),
 ]);
 
 export async function POST(request: Request) {
@@ -30,6 +34,15 @@ export async function POST(request: Request) {
   if ("ui_key" in req) {
     language = req.language;
     text = uiSpeech(req.ui_key, language);
+  } else if ("weather" in req) {
+    language = req.language;
+    const where = resolveWhere(req.weather, region);
+    if (!where) return NextResponse.json({ error: "bad_place" }, { status: 400 });
+    try {
+      text = weatherSpoken(await fetchForecast(where.lat, where.lon), where.name[req.language], req.language);
+    } catch {
+      return NextResponse.json({ error: "weather_unavailable" }, { status: 502 });
+    }
   } else {
     const salt = process.env.SESSION_HASH_SALT;
     if (!salt) return NextResponse.json({ error: "not_configured" }, { status: 503 });

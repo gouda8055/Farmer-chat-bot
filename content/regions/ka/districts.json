@@ -1,0 +1,222 @@
+{
+ "_note": "District headquarters, approximate latitude/longitude (2 decimals), used only to ask Open-Meteo for a model forecast. Check before adding more states.",
+ "districts": [
+  {
+   "id": "bagalkot",
+   "name_en": "Bagalkot",
+   "name_kn": "ಬಾಗಲಕೋಟೆ",
+   "lat": 16.18,
+   "lon": 75.7
+  },
+  {
+   "id": "ballari",
+   "name_en": "Ballari",
+   "name_kn": "ಬಳ್ಳಾರಿ",
+   "lat": 15.14,
+   "lon": 76.92
+  },
+  {
+   "id": "belagavi",
+   "name_en": "Belagavi",
+   "name_kn": "ಬೆಳಗಾವಿ",
+   "lat": 15.85,
+   "lon": 74.5
+  },
+  {
+   "id": "bengaluru-rural",
+   "name_en": "Bengaluru Rural",
+   "name_kn": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+   "lat": 13.29,
+   "lon": 77.54
+  },
+  {
+   "id": "bengaluru-urban",
+   "name_en": "Bengaluru Urban",
+   "name_kn": "ಬೆಂಗಳೂರು ನಗರ",
+   "lat": 12.97,
+   "lon": 77.59
+  },
+  {
+   "id": "bidar",
+   "name_en": "Bidar",
+   "name_kn": "ಬೀದರ್",
+   "lat": 17.91,
+   "lon": 77.52
+  },
+  {
+   "id": "chamarajanagar",
+   "name_en": "Chamarajanagar",
+   "name_kn": "ಚಾಮರಾಜನಗರ",
+   "lat": 11.92,
+   "lon": 76.94
+  },
+  {
+   "id": "chikkaballapur",
+   "name_en": "Chikkaballapur",
+   "name_kn": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+   "lat": 13.43,
+   "lon": 77.73
+  },
+  {
+   "id": "chikkamagaluru",
+   "name_en": "Chikkamagaluru",
+   "name_kn": "ಚಿಕ್ಕಮಗಳೂರು",
+   "lat": 13.32,
+   "lon": 75.77
+  },
+  {
+   "id": "chitradurga",
+   "name_en": "Chitradurga",
+   "name_kn": "ಚಿತ್ರದುರ್ಗ",
+   "lat": 14.23,
+   "lon": 76.4
+  },
+  {
+   "id": "dakshina-kannada",
+   "name_en": "Dakshina Kannada",
+   "name_kn": "ದಕ್ಷಿಣ ಕನ್ನಡ",
+   "lat": 12.91,
+   "lon": 74.86
+  },
+  {
+   "id": "davanagere",
+   "name_en": "Davanagere",
+   "name_kn": "ದಾವಣಗೆರೆ",
+   "lat": 14.46,
+   "lon": 75.92
+  },
+  {
+   "id": "dharwad",
+   "name_en": "Dharwad",
+   "name_kn": "ಧಾರವಾಡ",
+   "lat": 15.46,
+   "lon": 75.01
+  },
+  {
+   "id": "gadag",
+   "name_en": "Gadag",
+   "name_kn": "ಗದಗ",
+   "lat": 15.43,
+   "lon": 75.63
+  },
+  {
+   "id": "hassan",
+   "name_en": "Hassan",
+   "name_kn": "ಹಾಸನ",
+   "lat": 13.01,
+   "lon": 76.1
+  },
+  {
+   "id": "haveri",
+   "name_en": "Haveri",
+   "name_kn": "ಹಾವೇರಿ",
+   "lat": 14.79,
+   "lon": 75.4
+  },
+  {
+   "id": "kalaburagi",
+   "name_en": "Kalaburagi",
+   "name_kn": "ಕಲಬುರಗಿ",
+   "lat": 17.33,
+   "lon": 76.83
+  },
+  {
+   "id": "kodagu",
+   "name_en": "Kodagu",
+   "name_kn": "ಕೊಡಗು",
+   "lat": 12.42,
+   "lon": 75.74
+  },
+  {
+   "id": "kolar",
+   "name_en": "Kolar",
+   "name_kn": "ಕೋಲಾರ",
+   "lat": 13.14,
+   "lon": 78.13
+  },
+  {
+   "id": "koppal",
+   "name_en": "Koppal",
+   "name_kn": "ಕೊಪ್ಪಳ",
+   "lat": 15.35,
+   "lon": 76.15
+  },
+  {
+   "id": "mandya",
+   "name_en": "Mandya",
+   "name_kn": "ಮಂಡ್ಯ",
+   "lat": 12.52,
+   "lon": 76.9
+  },
+  {
+   "id": "mysuru",
+   "name_en": "Mysuru",
+   "name_kn": "ಮೈಸೂರು",
+   "lat": 12.3,
+   "lon": 76.64
+  },
+  {
+   "id": "raichur",
+   "name_en": "Raichur",
+   "name_kn": "ರಾಯಚೂರು",
+   "lat": 16.21,
+   "lon": 77.36
+  },
+  {
+   "id": "ramanagara",
+   "name_en": "Ramanagara (Bengaluru South)",
+   "name_kn": "ರಾಮನಗರ",
+   "lat": 12.72,
+   "lon": 77.28
+  },
+  {
+   "id": "shivamogga",
+   "name_en": "Shivamogga",
+   "name_kn": "ಶಿವಮೊಗ್ಗ",
+   "lat": 13.93,
+   "lon": 75.57
+  },
+  {
+   "id": "tumakuru",
+   "name_en": "Tumakuru",
+   "name_kn": "ತುಮಕೂರು",
+   "lat": 13.34,
+   "lon": 77.1
+  },
+  {
+   "id": "udupi",
+   "name_en": "Udupi",
+   "name_kn": "ಉಡುಪಿ",
+   "lat": 13.34,
+   "lon": 74.75
+  },
+  {
+   "id": "uttara-kannada",
+   "name_en": "Uttara Kannada",
+   "name_kn": "ಉತ್ತರ ಕನ್ನಡ",
+   "lat": 14.81,
+   "lon": 74.13
+  },
+  {
+   "id": "vijayapura",
+   "name_en": "Vijayapura",
+   "name_kn": "ವಿಜಯಪುರ",
+   "lat": 16.83,
+   "lon": 75.71
+  },
+  {
+   "id": "vijayanagara",
+   "name_en": "Vijayanagara",
+   "name_kn": "ವಿಜಯನಗರ",
+   "lat": 15.27,
+   "lon": 76.39
+  },
+  {
+   "id": "yadgir",
+   "name_en": "Yadgir",
+   "name_kn": "ಯಾದಗಿರಿ",
+   "lat": 16.77,
+   "lon": 77.14
+  }
+ ]
+}

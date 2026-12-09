@@ -38,4 +38,4 @@ export function searchHistory(list: HistoryEntry[], q: string): HistoryEntry[] {
 }
 
 /** Everything this app keeps on the phone about the farmer. */
-export const LOCAL_KEYS = [KEY, "fab_last", "fab_session", "fab_tickets"];
+export const LOCAL_KEYS = [KEY, "fab_last", "fab_session", "fab_tickets", "fab_place"];

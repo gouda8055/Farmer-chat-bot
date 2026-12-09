@@ -90,10 +90,10 @@ const M = {
     en: "I cannot give today's market prices yet. Please check at your nearest APMC market, or call the {kcc_name} on {kcc}.",
     kn: "ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರಗಳನ್ನು ನಾನು ಇನ್ನೂ ನೀಡಲಾರೆ. ಹತ್ತಿರದ ಎಪಿಎಂಸಿ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಕೇಳಿ, ಅಥವಾ {kcc_name} {kcc} ಗೆ ಕರೆ ಮಾಡಿ.",
   },
-  weather_title: { en: "Weather forecasts are coming soon", kn: "ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ" },
+  weather_title: { en: "See the weather on the Weather screen", kn: "ಹವಾಮಾನವನ್ನು ಹವಾಮಾನ ಪರದೆಯಲ್ಲಿ ನೋಡಿ" },
   weather: {
-    en: "I cannot give the weather forecast yet. Please call the {weather_name} on {weather}.",
-    kn: "ಹವಾಮಾನ ಮುನ್ಸೂಚನೆಯನ್ನು ನಾನು ಇನ್ನೂ ನೀಡಲಾರೆ. ದಯವಿಟ್ಟು {weather_name} {weather} ಗೆ ಕರೆ ಮಾಡಿ.",
+    en: "For today's weather and the next three days in your district, go to Home and tap Weather. You can also call the {weather_name} on {weather}.",
+    kn: "ನಿಮ್ಮ ಜಿಲ್ಲೆಯ ಇಂದಿನ ಮತ್ತು ಮುಂದಿನ ಮೂರು ದಿನಗಳ ಹವಾಮಾನಕ್ಕಾಗಿ ಮುಖಪುಟದಲ್ಲಿ ಹವಾಮಾನ ಒತ್ತಿ. {weather_name} {weather} ಗೆ ಕರೆ ಕೂಡ ಮಾಡಬಹುದು.",
   },
   safety: {
     en: "Before spraying: read the label, wear gloves, a mask and full clothes, and confirm with your local agriculture office, KVK or the {kcc_name} on {kcc}.",

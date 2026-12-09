@@ -161,7 +161,7 @@ async function answerText(
   if (u.intent === "weather") {
     const a = renderFixed(kb, language, "L1", "weather_title", "weather");
     a.rule = "weather_not_available";
-    a.trace = [...trace, { level: "L1", note: "weather is not connected yet" }];
+    a.trace = [...trace, { level: "L1", note: "weather is shown on the Weather screen (Open-Meteo), not in chat" }];
     return a;
   }
   // L1 (chemical safety): a chemical named in the question

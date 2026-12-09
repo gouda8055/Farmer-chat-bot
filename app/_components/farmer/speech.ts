@@ -29,7 +29,10 @@ export function unlockAudio() {
   p.play().catch(() => undefined);
 }
 
-export type SpeechRequest = { session_id: string; answer_id: string } | { ui_key: string; language: string };
+export type SpeechRequest =
+  | { session_id: string; answer_id: string }
+  | { ui_key: string; language: string }
+  | { weather: { place: string } | { lat: number; lon: number }; language: string; updated?: string };
 
 export async function speechUrl(req: SpeechRequest): Promise<string> {
   const key = JSON.stringify(req);

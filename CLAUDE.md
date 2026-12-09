@@ -48,6 +48,11 @@ The bot calls itself "Farmer Helper" when asked who it is.
 It is discarded if it names a chemical, dose, ₹ amount, date, phone number or
 web address; unknown schemes get the scheme list, never AI eligibility.
 
+Weather (owner's decision, 9 Dec 2026): Open-Meteo model forecast on the Weather
+screen, labelled as a model forecast with its update time. Numbers come only from
+the forecast; the farming tip is one of a few fixed sentences picked by rules
+(lib/weather/). District locations live in content/regions/<code>/districts.json.
+
 ## Security & privacy
 Secrets only in .env.local / Vercel env. Never expose service-role keys
 to the browser. RLS on every table. Hash any identifiers with a salt.
