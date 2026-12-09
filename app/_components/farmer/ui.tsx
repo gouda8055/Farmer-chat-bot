@@ -86,10 +86,6 @@ export const TEXT = {
   listen: { kn: "ಕೇಳಿ", en: "Listen" },
   agree: { kn: "ನಾನು ಒಪ್ಪುತ್ತೇನೆ", en: "I agree" },
   continue: { kn: "ಮುಂದುವರಿಸಿ", en: "Continue" },
-  notGov: {
-    kn: "ಇದು ಸರ್ಕಾರಿ ಸೇವೆ ಅಲ್ಲ. ಸಲಹೆ ಮಾತ್ರ.",
-    en: "This is not a government service. Advice only.",
-  },
   howHelp: { kn: "ಏನು ಸಹಾಯ ಬೇಕು?", en: "How can we help you today?" },
   cropProblem: { kn: "ಬೆಳೆ ಸಮಸ್ಯೆ", en: "Crop problem" },
   schemes: { kn: "ಯೋಜನೆಗಳು", en: "Schemes" },

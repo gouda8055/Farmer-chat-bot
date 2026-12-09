@@ -47,7 +47,9 @@ Kisan Call Centre number (owner removed the "not checked by experts" wording, 8 
 and the "for your field, confirm with…" warning, 9 Dec 2026). Its source "Sarvam AI general
 advice" is kept in the answer record for admins but not shown to farmers (owner, 9 Dec 2026).
 The bot calls itself "Raitha Mitra" (ರೈತ ಮಿತ್ರ) when asked who it is (owner's decision, 9 Dec 2026;
-the app is also named Raitha Mitra, with no government look).
+the app is also named Raitha Mitra, with no government look). The screens no longer
+show the "This is not a government service" line (owner, 9 Dec 2026); the bot still says
+so when asked who it is.
 It is discarded if it names a chemical, dose, ₹ amount, date, phone number or
 web address; unknown schemes get the scheme list, never AI eligibility.
 

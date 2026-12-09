@@ -500,7 +500,6 @@ function Sidebar(props: { lang: Lang; page: Screen["name"]; soon: Soon | null; g
         <a href={telHref(props.helpline.number)} className="flex min-h-12 items-center gap-2 rounded-xl bg-white/15 px-3 text-sm font-semibold">
           <Icon name="phone" size={18} /> {props.helpline.name}: {props.helpline.number}
         </a>
-        <p className="text-xs text-white/70">{t("notGov", lang)}</p>
       </div>
       <Fields className="h-28 w-full opacity-90" />
     </aside>
@@ -621,7 +620,6 @@ function Welcome(props: { lang: Lang; languages: Lang[]; onLang: (l: Lang) => vo
       >
         {t("continue", lang)} <Icon name="next" size={20} />
       </button>
-      <p className="text-center text-sm text-muted">{t("notGov", lang)}</p>
     </div>
   );
 }
@@ -685,7 +683,6 @@ function Home(props: {
         <button type="button" onClick={shareApp} className="flex min-h-11 items-center gap-2 rounded-full bg-[#1f9d55] px-5 text-sm font-bold text-white shadow">
           <Icon name="whatsapp" size={18} /> {t("shareWa", lang)}
         </button>
-        <p className="text-center text-xs text-muted">{t("notGov", lang)}</p>
       </div>
     </>
   );
